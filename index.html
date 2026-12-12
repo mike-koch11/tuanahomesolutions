@@ -72,6 +72,7 @@
         <div class="hero-buttons">
           <a href="#contact" class="btn btn-gold">Request a Free Estimate</a>
           <a href="/gallery" class="btn btn-outline">View Our Work</a>
+          <a class="btn btn-outline" href="tel:+12146170969">Call (214) 617-0969</a>
         </div>
       </div>
       <div class="hero-scroll">Scroll</div>
@@ -265,21 +266,21 @@
               <div class="form-row">
                 <div class="form-group">
                   <label for="first-name">First Name *</label>
-                  <input type="text" id="first-name" name="first_name" required placeholder="John">
+                  <input type="text" id="first-name" autocomplete="given-name" name="first_name" required placeholder="John">
                 </div>
                 <div class="form-group">
                   <label for="last-name">Last Name *</label>
-                  <input type="text" id="last-name" name="last_name" required placeholder="Smith">
+                  <input type="text" id="last-name" autocomplete="family-name" name="last_name" required placeholder="Smith">
                 </div>
               </div>
               <div class="form-row">
                 <div class="form-group">
                   <label for="email">Email *</label>
-                  <input type="email" id="email" name="email" required placeholder="john@example.com">
+                  <input type="email" id="email" autocomplete="email" name="email" required placeholder="john@example.com">
                 </div>
                 <div class="form-group">
                   <label for="phone">Phone *</label>
-                  <input type="tel" id="phone" name="phone" required placeholder="(214) 000-0000">
+                  <input type="tel" id="phone" autocomplete="tel" name="phone" required placeholder="(214) 000-0000">
                 </div>
               </div>
               <div class="form-group">
@@ -292,6 +293,9 @@
                   <option>Room Addition</option>
                   <option>Water Damage Restoration</option>
                   <option>Roof Replacement</option>
+                  <option>Move-In or Pre-Sale Renovation</option>
+                  <option>Rental Property Renovation</option>
+                  <option>Commercial Remodeling</option>
                   <option>Other</option>
                 </select>
               </div>
@@ -300,8 +304,8 @@
                 <textarea id="message" name="message" placeholder="Example: Plano, kitchen and floors, moving in March."></textarea>
               </div>
               <p class="form-note">We'll respond within 24 hours. Consultations are always free.</p>
-              <button type="submit" class="btn btn-gold form-submit">Send Message</button>
-              <p id="form-error" role="alert" hidden>We could not send your message. Please call (214) 617-0969 or email mike@tuanahomesolutions.com.</p>
+              <button type="submit" class="btn btn-gold form-submit">Request My Free Estimate</button>
+              <p id="form-error" role="alert" hidden>We could not send your message. Please <a href="tel:+12146170969">call (214) 617-0969</a> or <a href="mailto:mike@tuanahomesolutions.com">email Mike</a>.</p>
               <div role="status" class="form-success" id="form-success">
                 ✓ Thank you! We'll be in touch within 24 hours.
               </div>
@@ -335,6 +339,7 @@
             <li><a href="/about">About Us</a></li>
             <li><a href="#services">Our Services</a></li>
             <li><a href="/gallery">Before &amp; After Gallery</a></li>
+            <li><a href="https://g.page/r/Ce6Tzn7Xo4vvEBM/review" target="_blank" rel="noopener noreferrer">Leave a Google Review</a></li>
             <li><a href="#contact">Contact Us</a></li>
           </ul>
         </div>
