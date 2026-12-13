@@ -372,7 +372,7 @@ dialog.thsZoom button{display:block;margin-left:auto;padding:10px 18px;color:whi
       </div>
     </section>
 
-<section class="seo-band"><div class="container"><section class="seo-section"><h2>Remodeling Across Dallas–Fort Worth</h2><p>Based in Allen, we serve homeowners and investors in Plano, McKinney, Richardson, Wylie, Garland, Dallas, Heath, Keller and surrounding DFW communities. For a walkthrough, share your city, the rooms you want to change and your target date. If you’re comparing options, tell us which features you want to keep.</p></section><h2>Moving In or Getting Ready to Sell?</h2><p>We can coordinate painting, flooring, kitchen updates and bathroom repairs while the home is vacant. Tell us your move-in or listing date so we can prioritize the work.</p><a href="#contact">Plan a walkthrough</a><h2>Renovating an Investment Property?</h2><p>Define the repairs and finish updates for your next resale or rental renovation.</p><a href="/investment-property-renovation">Explore investment property renovation</a></div></section>
+<section class="seo-band"><div class="container"><section class="seo-section"><h2>Remodeling Across Dallas–Fort Worth</h2><p>Based in Allen, we serve homeowners and investors in Plano, McKinney, Richardson, Wylie, Garland, Dallas, Heath, Keller and surrounding DFW communities. For a walkthrough, share your city, the rooms you want to change and your target date. If you’re comparing options, tell us which features you want to keep.</p><a href="/allen-home-remodeling">Explore home remodeling in Allen, TX →</a></section><h2>Moving In or Getting Ready to Sell?</h2><p>We can coordinate painting, flooring, kitchen updates and bathroom repairs while the home is vacant. Tell us your move-in or listing date so we can prioritize the work.</p><a href="#contact">Plan a walkthrough</a><h2>Renovating an Investment Property?</h2><p>Define the repairs and finish updates for your next resale or rental renovation.</p><a href="/investment-property-renovation">Explore investment property renovation</a></div></section>
   </main>
 
   <!-- ═══ FOOTER ═══ -->
@@ -487,6 +487,8 @@ dialog.thsZoom button{display:block;margin-left:auto;padding:10px 18px;color:whi
   </script>
 
 <script>
+  const cityField = document.getElementById('project-city');
+  if (cityField && !cityField.value && new URLSearchParams(location.search).get('city') === 'Allen') cityField.value = 'Allen';
   const idea = new URLSearchParams(location.search).get('inspiration');
   const note = document.getElementById('message');
   if(note && !note.value && ["Vaulted living room with a dark fireplace surround","Built-in shelving under a wood ceiling","Open stair landing with dark railings","Stacked stone fireplace wall","Dark hardwood floors and new lighting","Double vanity with round mirrors","Open kitchen with a contrasting island","Entry and living room with continuous flooring","Exposed beams and a lighter living space","Glass shower with white subway tile","Compact vanity beside a glass shower","Tub surround with dark hex floor tile","Bright kitchen with a white island","Backyard pool and patio","Dining space with a wide glass door","Covered patio with evening lighting"].includes(idea)) note.value = 'I liked this project in your gallery: ' + idea + '. I’d like an estimate for a similar project. ';
