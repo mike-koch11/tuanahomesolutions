@@ -16,6 +16,11 @@
       "source": "/index_1",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/gallery",
+      "statusCode": 301
     }
   ]
 }
