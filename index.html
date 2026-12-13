@@ -52,7 +52,26 @@
       #home .hero-buttons{justify-content:flex-start;gap:22px}
     }
     </style>
-</head>
+<style>.thsCases{padding-block:54px;text-align:center}.thsCases>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:24px;margin:28px auto}.thsCases a{color:#483517;font-weight:600}.thsCases a:hover{text-decoration:underline}.thsCases ths-photo{margin-bottom:14px}</style><style>
+ths-photo{display:block;position:relative;container-type:inline-size;width:100%;aspect-ratio:3/4;margin:auto;overflow:hidden;--x:44.4%;--y:49.4%;--s:23%;--b:5%;--f:4.9cqw}
+ths-photo:has(img[src*="w_900"]){aspect-ratio:3/2;--x:47%;--y:49.3%;--s:12%;--b:5%;--f:2.5cqw}
+ths-photo:has(img[src*="6c2816ec"]){--x:51.3%;--y:12.8%;--b:14%}
+ths-photo:has(img[src*="3c95f2d3"]){--x:50.4%;--y:12.8%;--b:13%}
+ths-photo img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:fill!important;transform:none!important;border-radius:0!important;margin:0!important}
+ths-photo:before,ths-photo:after{position:absolute;display:grid;place-items:center;pointer-events:none;z-index:1;text-align:center;letter-spacing:0;text-transform:none}
+ths-photo:before{content:"TUANA";left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:var(--s);aspect-ratio:1;box-sizing:border-box;padding-bottom:calc(var(--s)*.19);background:#101010;color:white;font:600 var(--f)/1 Georgia,serif}
+ths-photo b{position:absolute;z-index:2;left:var(--x);top:var(--y);transform:translate(-50%,50%);white-space:nowrap;color:#ecd299;font:600 calc(var(--f)*.46)/1 Arial,sans-serif;letter-spacing:0;pointer-events:none}
+ths-photo:after{content:"tuanahomesolutions.com";bottom:0;left:0;width:100%;height:var(--b);color:#161616;background:#f6f4ef;font:500 calc(var(--f)*.86)/1 Arial,sans-serif}
+.gallery-item ths-photo{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:75%}
+.gallery-item ths-photo:has(img[src*="w_900"]){width:100%}
+.gallery-item-overlay{z-index:3}
+.lightbox ths-photo,dialog.thsZoom ths-photo{width:min(90vw,63vh)}
+.lightbox ths-photo:has(img[src*="w_900"]),dialog.thsZoom ths-photo:has(img[src*="w_900"]){width:min(94vw,126vh)}
+.workH ths-photo{max-width:390px}
+dialog.thsZoom{margin:auto;padding:0;border:none;background:#111;color:white;cursor:zoom-out}
+dialog.thsZoom::backdrop{background:#000d}
+dialog.thsZoom button{display:block;margin-left:auto;padding:10px 18px;color:white;background:#111;border:none;cursor:pointer}
+</style></head>
 <body>
 
   <!-- ═══ HEADER ═══ -->
@@ -116,7 +135,7 @@
       <a href="/investment-property-renovation"><small>Investors &amp; property managers</small>Plan a resale or rental rehab <span>↗</span></a>
       <a href="#contact" data-project="Move-In or Pre-Sale Renovation"><small>Agents &amp; sellers</small>Prepare a home for listing <span>↗</span></a>
     </nav>
-    <section class="services" id="services">
+    <section class="container thsCases"><span class="eyebrow">Dallas–Fort Worth projects</span><h2 class="section-title">Before &amp; after</h2><div><a href="/kitchen-remodeling"><ths-photo><img loading="lazy" src="https://static.wixstatic.com/media/1df29c_90ae7301f592441da4690e9f37723e69~mv2.png/v1/fill/w_600,h_800,al_c,q_90/1df29c_90ae7301f592441da4690e9f37723e69~mv2.png" alt="Kitchen rebuilt with white cabinets and an island"><b aria-hidden="true">HOME SOLUTIONS</b></ths-photo>Kitchen remodeling →</a><a href="/bathroom-remodeling"><ths-photo><img loading="lazy" src="https://static.wixstatic.com/media/1df29c_6c2816ec03964147b84b2c2f48ac9324~mv2.png/v1/fill/w_600,h_800,al_c,q_90/1df29c_6c2816ec03964147b84b2c2f48ac9324~mv2.png" alt="Tub surround replaced with a glass shower"><b aria-hidden="true">HOME SOLUTIONS</b></ths-photo>Bathroom remodeling →</a><a href="/full-home-remodeling"><ths-photo><img loading="lazy" src="https://static.wixstatic.com/media/1df29c_2e1b3d49ce304a1e886815e113b13811~mv2.png/v1/fill/w_600,h_800,al_c,q_90/1df29c_2e1b3d49ce304a1e886815e113b13811~mv2.png" alt="Living room opened up around the fireplace"><b aria-hidden="true">HOME SOLUTIONS</b></ths-photo>Whole-home remodeling →</a></div><a href="/gallery">View the full project gallery →</a></section><section class="services" id="services">
       <div class="container">
         <div class="services-header">
           <span class="eyebrow">What We Do</span>
