@@ -326,8 +326,8 @@ dialog.thsZoom button{display:block;margin-left:auto;padding:10px 18px;color:whi
                   <input type="text" id="first-name" autocomplete="given-name" name="first_name" required placeholder="John">
                 </div>
                 <div class="form-group">
-                  <label for="last-name">Last Name *</label>
-                  <input type="text" id="last-name" autocomplete="family-name" name="last_name" required placeholder="Smith">
+                  <label for="last-name">Last Name (optional)</label>
+                  <input type="text" id="last-name" autocomplete="family-name" name="last_name" placeholder="Smith">
                 </div>
               </div>
               <div class="form-row">
@@ -336,12 +336,12 @@ dialog.thsZoom button{display:block;margin-left:auto;padding:10px 18px;color:whi
                   <input type="email" id="email" autocomplete="email" name="email" required placeholder="john@example.com">
                 </div>
                 <div class="form-group">
-                  <label for="phone">Phone *</label>
-                  <input type="tel" id="phone" autocomplete="tel" name="phone" required placeholder="(214) 000-0000">
+                  <label for="phone">Phone (optional)</label>
+                  <input type="tel" id="phone" autocomplete="tel" name="phone" placeholder="(214) 000-0000">
                 </div>
               </div>
               <div class="form-group">
-                <label for="service">Service Needed</label>
+                <label for="project-city">Project City (optional)</label><input id="project-city" type="text" name="project_city" placeholder="Allen, TX" maxlength="80"></div><div class="form-group"><label for="service">Service Needed</label>
                 <select id="service" name="service">
                   <option value="">Choose a service…</option>
                   <option>Full Home Remodeling</option>
@@ -456,11 +456,19 @@ dialog.thsZoom button{display:block;margin-left:auto;padding:10px 18px;color:whi
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         document.getElementById('form-error').hidden = true;
+        const submit = form.querySelector('button[type="submit"]');
+        if (submit.disabled) return;
+        const label = submit.textContent;
         const data = new FormData(form);
+        success.style.display = 'none';
+        submit.disabled = true;
+        submit.textContent = 'Sending…';
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 25000);
         try {
           const response = await fetch(form.action, {
             method: 'POST',
-            body: data,
+            body: data, signal: controller.signal,
             headers: { 'Accept': 'application/json' }
           });
           if (!response.ok) throw new Error('Submission failed');
@@ -471,6 +479,8 @@ dialog.thsZoom button{display:block;margin-left:auto;padding:10px 18px;color:whi
           }
         } catch (err) {
           document.getElementById('form-error').hidden = false;
+        } finally {
+          clearTimeout(timer); submit.disabled = false; submit.textContent = label;
         }
       });
     }
