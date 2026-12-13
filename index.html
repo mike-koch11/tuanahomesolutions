@@ -153,7 +153,7 @@
             <img src="https://static.wixstatic.com/media/1df29c_ff680980b8f64d619cfe0c58fd183fe6~mv2.webp/v1/fill/w_800,h_600,al_c,q_90/1df29c_ff680980b8f64d619cfe0c58fd183fe6~mv2.webp" alt="Room Additions" loading="lazy">
             <div class="service-overlay">
               <div class="service-tag">Our Services</div>
-              <h3>Room Additions</h3>
+              <h3><a href="/room-additions">Room Additions</a></h3>
               <p>Seamless home additions — bedroom, office, or living area — that match your existing structure and meet today's lifestyle needs.</p>
             </div>
           </div>
@@ -161,7 +161,7 @@
             <img src="https://static.wixstatic.com/media/1df29c_7c2cddfbe3b446bc86b126cecadeec7e~mv2.jpg/v1/fill/w_800,h_600,al_c,q_90/1df29c_7c2cddfbe3b446bc86b126cecadeec7e~mv2.jpg" alt="Water Damage Restoration" loading="lazy">
             <div class="service-overlay">
               <div class="service-tag">Our Services</div>
-              <h3>Water Damage Restoration</h3>
+              <h3><a href="/water-damage-restoration">Water Damage Restoration</a></h3>
               <p>Discuss repairs to affected flooring, walls and finishes after the water source and any drying or remediation needs have been addressed.</p>
             </div>
           </div>
@@ -169,7 +169,7 @@
             <img src="https://static.wixstatic.com/media/1df29c_3ecdfc4e83ab472bae293fca43af942c~mv2.webp/v1/fill/w_800,h_600,al_c,q_90/1df29c_3ecdfc4e83ab472bae293fca43af942c~mv2.webp" alt="Roof Replacement" loading="lazy">
             <div class="service-overlay">
               <div class="service-tag">Our Services</div>
-              <h3>Roof Replacement</h3>
+              <h3><a href="/roof-replacement">Roof Replacement</a></h3>
               <p>Full roof replacements using high-quality materials and expert installation. Storm damage? We can help with that, too.</p>
             </div>
           </div>
@@ -366,9 +366,9 @@
             <li><a href="/kitchen-remodeling">Kitchen Remodeling</a></li>
             <li><a href="/bathroom-remodeling">Bathroom Remodeling</a></li>
             <li><a href="/full-home-remodeling">Full Home Remodeling</a></li>
-            <li><a href="#services">Room Additions</a></li>
-            <li><a href="#services">Water Damage Restoration</a></li>
-            <li><a href="#services">Roof Replacement</a></li>
+            <li><a href="/room-additions">Room Additions</a></li>
+            <li><a href="/water-damage-restoration">Water Damage Restoration</a></li>
+            <li><a href="/roof-replacement">Roof Replacement</a></li>
 <li><a href="/investment-property-renovation">Investor Renovations</a></li>
           </ul>
         </div>
@@ -436,5 +436,13 @@
     }
   </script>
 
+<script>
+  const requestedService = new URLSearchParams(location.search).get('service');
+  const servicePicker = document.getElementById('service');
+  if (servicePicker && !servicePicker.value && requestedService) {
+    const match = Array.from(servicePicker.options).find(o => o.value.toLowerCase().replace(/ +/g, '-') === requestedService);
+    if (match) servicePicker.value = match.value;
+  }
+</script>
 </body>
 </html>
