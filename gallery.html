@@ -37,6 +37,24 @@ ths-photo:after{content:"tuanahomesolutions.com";bottom:0;left:0;width:100%;heig
 dialog.thsZoom{margin:auto;padding:0;border:none;background:#111;color:white;cursor:zoom-out}
 dialog.thsZoom::backdrop{background:#000d}
 dialog.thsZoom button{display:block;margin-left:auto;padding:10px 18px;color:white;background:#111;border:none;cursor:pointer}
+</style><style>
+.gallery-page .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:28px 20px;align-items:start}
+.gallery-grid .gallery-item{aspect-ratio:auto!important;height:auto!important;background:#f5f3ef;cursor:zoom-in;border-radius:5px}
+.gallery-grid .gallery-item ths-photo{position:relative;top:auto;left:auto;transform:none}
+.gallery-grid .gallery-item-overlay{display:none!important}
+.gallery-item:focus-visible{outline:3px solid #987435}
+.gallery-item .caseTitle{display:block;min-height:74px;padding:15px 17px;color:#201e19;background:#f5f3ef;font:500 16px/1.4 Inter,sans-serif;text-align:left}
+.caseTitle:after{content:' ↗';color:#866224}
+.gallery-filters{flex-wrap:wrap}
+#viewer{margin:auto;padding:0;background:#141414;color:white;border:0;max-width:98vw;max-height:98dvh;overflow:auto;text-align:center}
+#viewer::backdrop{background:#000e}
+#viewer ths-photo{width:min(94vw,52dvh)}
+#viewer ths-photo:has(img[src*="w_900"]){width:min(94vw,103dvh)}
+#viewer header{display:flex;align-items:center;justify-content:space-between;padding:0 8px;position:static;background:#141414}
+#viewer button,#viewer a{font:600 14px/1.3 Inter,sans-serif;cursor:pointer;min-height:44px;padding:12px 10px;color:white;background:none;border:none}
+#viewer a{display:block;background:#e1bc75;color:#17140f}
+#viewer p{margin:0;padding:12px;color:white;font:16px/1.4 Georgia,serif}
+#viewer button:hover{color:#e1bc75}
 </style></head>
 <body>
 
@@ -228,10 +246,7 @@ dialog.thsZoom button{display:block;margin-left:auto;padding:10px 18px;color:whi
   </main>
 
   <!-- Lightbox -->
-  <div class="lightbox" id="lightbox">
-    <button class="lightbox-close" id="lightbox-close">&times;</button>
-    <ths-photo><img src="" alt="" id="lightbox-img"><b aria-hidden="true">HOME SOLUTIONS</b></ths-photo>
-  </div>
+  <dialog id="viewer" aria-label="Project comparison"><header><button>← Prev</button><output aria-live="polite"></output><button>Next →</button><button aria-label="Close">✕</button></header><ths-photo><img alt=""><b aria-hidden="true">HOME SOLUTIONS</b></ths-photo><p></p><a>Get a free estimate for a similar project →</a></dialog>
 
   <!-- ═══ FOOTER ═══ -->
   <footer class="site-footer">
@@ -307,26 +322,30 @@ dialog.thsZoom button{display:block;margin-left:auto;padding:10px 18px;color:whi
       });
     });
 
-    // Lightbox
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    galleryItems.forEach(item => {
-      item.addEventListener('click', () => {
-        const src = item.querySelector('img').src;
-        lightboxImg.src = src;
-        lightboxImg.alt = item.querySelector('img').alt;
-        lightbox.classList.add('open');
-        document.body.style.overflow = 'hidden';
-      });
-    });
-    document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
-    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
-    function closeLightbox() {
-      lightbox.classList.remove('open');
-      document.body.style.overflow = '';
-    }
-  </script>
+    const viewer=document.getElementById('viewer'), all=Array.from(galleryItems);
+let group=[],pos=0;
+function displayCase(delta){
+ pos=(pos+delta+group.length)%group.length;
+ const item=group[pos],pic=item.querySelector('img'),dest=viewer.querySelector('img');
+ dest.src=pic.src;dest.alt=pic.alt;
+ const label=item.querySelector('.caseTitle').textContent;
+ viewer.querySelector('p').textContent=label;
+ viewer.querySelector('output').textContent=(pos+1)+' / '+group.length;
+ const service={home:'full-home-remodeling',kitchen:'kitchen-remodeling',bathroom:'bathroom-remodeling'}[item.dataset.category];
+ viewer.querySelector('a').href='/?service='+service+'&inspiration='+encodeURIComponent(label)+'#contact';
+}
+all.forEach(item=>{
+ const title=document.createElement('span');title.className='caseTitle';title.textContent=item.querySelector('img').alt.replace('Before and after: ','');item.append(title);
+ item.tabIndex=0;item.setAttribute('role','button');item.setAttribute('aria-label','View comparison: '+title.textContent);
+ item.onclick=()=>{group=all.filter(el=>el.style.display!=='none');pos=group.indexOf(item);displayCase(0);viewer.showModal();document.body.style.overflow='hidden'};
+ item.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();item.click()}};
+});
+viewer.onclose=()=>document.body.style.overflow='';
+viewer.onclick=e=>{if(e.target===viewer)viewer.close()};
+viewer.onkeydown=e=>{if(e.key==='ArrowLeft')displayCase(-1);if(e.key==='ArrowRight')displayCase(1)};
+const controls=viewer.querySelectorAll('button');
+controls[0].onclick=()=>displayCase(-1);controls[1].onclick=()=>displayCase(1);controls[2].onclick=()=>viewer.close();
+</script>
   <style>
     @keyframes fadeIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
   </style>
