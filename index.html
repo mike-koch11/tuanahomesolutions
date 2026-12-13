@@ -19,6 +19,39 @@
 <meta property="og:url" content="https://www.tuanahomesolutions.com/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.tuanahomesolutions.com/#organization", "name": "Tuana Home Solutions", "url": "https://www.tuanahomesolutions.com/", "telephone": "+1-214-617-0969", "email": "mike@tuanahomesolutions.com", "description": "Kitchen, bathroom and full home remodeling for homeowners and real estate investors in Dallas–Fort Worth, Texas.", "areaServed": {"@type": "Place", "name": "Dallas–Fort Worth, Texas"}}, {"@type": "WebSite", "@id": "https://www.tuanahomesolutions.com/#website", "url": "https://www.tuanahomesolutions.com/", "name": "Tuana Home Solutions", "publisher": {"@id": "https://www.tuanahomesolutions.com/#organization"}}]}</script>
 <link rel="stylesheet" href="/seo-content.css">
+<style>
+    #home {height:auto;min-height:clamp(600px,79svh,830px);padding:124px 0 64px;background:#161915}
+    #home .hero-bg{animation:none;transform:none;background-position:62% center}
+    #home .hero-overlay{background:linear-gradient(90deg,rgba(12,17,16,.93),rgba(12,17,16,.78) 35%,rgba(12,17,16,.10) 85%)}
+    #home .hero-content{animation:none;max-width:690px;margin-left:max(3vw,calc((100vw - 1180px)/2))}
+    #home h1{font-size:clamp(42px,4.8vw,74px);line-height:1.02;letter-spacing:-.025em;margin:0 0 24px}
+    #home h1 em,#home .hero-eyebrow{color:#f4cf8b}
+    #home p{color:#f5f4ee;margin-bottom:26px;max-width:470px;font-size:1rem}
+    #home .hero-buttons{align-items:center;gap:20px;flex-direction:row}
+    #home .direct-call{color:white;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:5px}
+    .project-paths{background:#f6f3ec;display:grid;grid-template-columns:repeat(3,1fr);padding:32px max(4vw,calc((100vw - 1180px)/2))}
+    .project-paths a{padding:8px 1.6vw;color:#202420;font:600 clamp(20px,1.65vw,27px)/1.2 var(--font-display);text-decoration:none}
+    .project-paths a+a{border-left:1px solid #d8cfbc}
+    .project-paths small{display:block;font:600 11px/1.5 system-ui;text-transform:uppercase;letter-spacing:.11em;color:#78541d;margin-bottom:7px}
+    .project-paths span{color:#865919;font:18px system-ui}
+    .project-paths a:hover,.project-paths a:focus-visible{background:#eee6d6}
+    #services .service-card{cursor:default}
+    #services h3 a{color:white;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+    #services h3 a::after{content:"";position:absolute;inset:0}
+    #services .service-overlay{background:linear-gradient(transparent 5%,rgba(10,12,10,.9))}
+    #contact,#services{scroll-margin-top:80px}
+    @media(max-width:850px){
+      .project-paths{grid-template-columns:1fr;padding:12px 6%}
+      .project-paths a{padding:17px 0;font-size:23px}
+      .project-paths a+a{border-left:none;border-top:1px solid #d8cfbc}
+      #home .hero-overlay{background:linear-gradient(0deg,rgba(10,14,13,.95),rgba(10,14,13,.68) 70%,rgba(10,14,13,.35))}
+      #home .hero-content{margin:0;padding:0 6%}
+      #home{min-height:590px;padding:118px 0 48px}
+      #home h1{font-size:clamp(38px,9vw,54px)}
+      #home .hero-eyebrow{font-size:10px;letter-spacing:.14em}
+      #home .hero-buttons{justify-content:flex-start;gap:22px}
+    }
+    </style>
 </head>
 <body>
 
@@ -67,94 +100,28 @@
       <div class="hero-overlay"></div>
       <div class="hero-content">
         <span class="hero-eyebrow">Based in Allen, TX · Serving DFW</span>
-        <h1>Kitchen, Bathroom &amp; <em>Full Home Remodeling</em> in Dallas–Fort Worth</h1>
-        <p>Tuana Home Solutions renovates kitchens, bathrooms and entire homes for DFW homeowners and real estate investors. Start with a clear scope, practical material choices and a written estimate.</p>
+        <h1>Kitchen, Bath &amp; Whole‑Home Remodeling <em>in DFW</em></h1>
+        <p>For over 10 years, we’ve helped Dallas–Fort Worth homeowners and investors renovate. Walk the property with us and get a written estimate for the work and materials.</p>
         <div class="hero-buttons">
           <a href="#contact" class="btn btn-gold">Request a Free Estimate</a>
-          <a href="/gallery" class="btn btn-outline">View Our Work</a>
-          <a class="btn btn-outline" href="tel:+12146170969">Call (214) 617-0969</a>
+          <a class="direct-call" href="tel:+12146170969">Call (214) 617-0969</a>
         </div>
       </div>
-      <div class="hero-scroll">Scroll</div>
+      
     </section>
 
-    <!-- ═══ STATS ═══ -->
-    <section class="stats-bar">
-      <div class="container">
-        <div class="stats-grid">
-          <div class="stat-item">
-            <div class="stat-number">DFW</div><div class="stat-label">Local Remodeling Services</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">10+</div>
-            <div class="stat-label">Years of Experience</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">Homes</div><div class="stat-label">Homeowners &amp; Investors</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ WHY CHOOSE US ═══ -->
-    <section class="features" id="why-us">
-      <div class="container">
-        <div class="features-header">
-          <div>
-            <span class="eyebrow">Why Choose Us</span>
-            <h2 class="section-title">What to Expect<br>Before Work Begins</h2>
-          </div>
-          <p>During your walkthrough, we’ll discuss what you want to keep, what needs to change and which upgrades can wait. Your written estimate will outline the work and the materials it covers.</p>
-        </div>
-
-        <div class="features-grid">
-          <div class="feature-card">
-            <div class="feature-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M9 12l2 2 4-4"/>
-              </svg>
-            </div>
-            <h3>Detailed Estimates</h3>
-            <p>Review the proposed work and material assumptions in a written, project-specific estimate.</p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
-              </svg>
-            </div>
-            <h3>In-Home Consultations</h3>
-            <p>Our experts visit your home, discuss your ideas, and provide personalized recommendations — at no cost.</p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-              </svg>
-            </div>
-            <h3>Investor Renovations</h3>
-            <p>Plan improvements for a home being prepared for resale or rental, with the scope matched to the property.</p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-              </svg>
-            </div>
-            <h3>Defined Project Scope</h3>
-            <p>Identify included work, material choices and project responsibilities before construction begins.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ SERVICES ═══ -->
+    <!-- ═══ PROJECT LINKS ═══ -->
+    <nav class="project-paths" aria-label="Plan your renovation">
+      <a href="/gallery"><small>Homeowners</small>See before &amp; after photos <span>↗</span></a>
+      <a href="/investment-property-renovation"><small>Investors &amp; property managers</small>Plan a resale or rental rehab <span>↗</span></a>
+      <a href="#contact" data-project="Move-In or Pre-Sale Renovation"><small>Agents &amp; sellers</small>Prepare a home for listing <span>↗</span></a>
+    </nav>
     <section class="services" id="services">
       <div class="container">
         <div class="services-header">
           <span class="eyebrow">What We Do</span>
           <h2 class="section-title">Our Services</h2>
-          <p>From single-room updates to full home transformations — we handle every detail with precision and care.</p>
+          <p>Explore kitchen, bathroom and whole-home projects, or ask about repairs after water damage.</p>
         </div>
 
         <div class="services-grid">
@@ -210,7 +177,57 @@
       </div>
     </section>
 
-    <!-- ═══ CONTACT ═══ -->
+    <section class="features" id="why-us">
+      <div class="container">
+        <div class="features-header">
+          <div>
+            <span class="eyebrow">Why Choose Us</span>
+            <h2 class="section-title">What to Expect<br>Before Work Begins</h2>
+          </div>
+          <p>During your walkthrough, we’ll discuss what you want to keep, what needs to change and which upgrades can wait. Your written estimate will outline the work and the materials it covers.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M9 12l2 2 4-4"/>
+              </svg>
+            </div>
+            <h3>Detailed Estimates</h3>
+            <p>Review the proposed work and material assumptions in a written, project-specific estimate.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </div>
+            <h3>In-Home Consultations</h3>
+            <p>Our experts visit your home, discuss your ideas, and provide personalized recommendations — at no cost.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            </div>
+            <h3>Investor Renovations</h3>
+            <p>Plan improvements for a home being prepared for resale or rental, with the scope matched to the property.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <h3>Defined Project Scope</h3>
+            <p>Identify included work, material choices and project responsibilities before construction begins.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="contact" id="contact">
       <div class="container">
         <div class="contact-grid">
@@ -386,6 +403,12 @@
       });
     });
 
+    document.querySelectorAll('[data-project]').forEach(link => {
+      link.addEventListener('click', () => {
+        const select = document.getElementById('service');
+        if (select && !select.value) select.value = link.dataset.project;
+      });
+    });
     // ── Form handling ──────────────────────────────
     const form = document.getElementById('contact-form');
     const success = document.getElementById('form-success');
