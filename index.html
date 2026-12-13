@@ -456,6 +456,9 @@ dialog.thsZoom button{display:block;margin-left:auto;padding:10px 18px;color:whi
   </script>
 
 <script>
+  const idea = new URLSearchParams(location.search).get('inspiration');
+  const note = document.getElementById('message');
+  if(note && !note.value && ["Vaulted living room with a dark fireplace surround","Built-in shelving under a wood ceiling","Open stair landing with dark railings","Stacked stone fireplace wall","Dark hardwood floors and new lighting","Double vanity with round mirrors","Open kitchen with a contrasting island","Entry and living room with continuous flooring","Exposed beams and a lighter living space","Glass shower with white subway tile","Compact vanity beside a glass shower","Tub surround with dark hex floor tile","Bright kitchen with a white island","Backyard pool and patio","Dining space with a wide glass door","Covered patio with evening lighting"].includes(idea)) note.value = 'I liked this project in your gallery: ' + idea + '. I’d like an estimate for a similar project. ';
   const requestedService = new URLSearchParams(location.search).get('service');
   const servicePicker = document.getElementById('service');
   if (servicePicker && !servicePicker.value && requestedService) {
