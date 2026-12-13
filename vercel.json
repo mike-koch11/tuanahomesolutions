@@ -2,7 +2,20 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/about", "destination": "/about.html" },
-    { "source": "/gallery", "destination": "/gallery.html" }
+    {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/gallery",
+      "destination": "/gallery.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/index_1",
+      "destination": "/",
+      "permanent": true
+    }
   ]
 }
