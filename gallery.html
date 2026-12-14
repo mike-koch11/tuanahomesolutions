@@ -64,6 +64,15 @@ dialog.thsZoom button{display:block;margin-left:auto;padding:10px 18px;color:whi
 #viewer.single ths-photo{width:min(92vw,48dvh);aspect-ratio:2/3}
 #viewer.single ths-photo>*:not(img),#viewer.single ths-photo:before,#viewer.single ths-photo:after{display:none}
 #viewer img{touch-action:pan-y pinch-zoom}
+</style><style>
+#work{scroll-margin-top:110px}#choices{display:flex;flex-wrap:wrap;gap:8px}#choices button,#lang{cursor:pointer;border:1px solid #cec4b6;border-radius:24px;padding:10px 16px;min-height:44px;background:white;color:#25231e;font:500 14px Inter,sans-serif}
+#choices button[aria-pressed=true],#choices button:hover{background:#201f1c;color:white}
+#count{margin:18px 0;color:#625d54}
+#feature{background:#1f201e;color:white;padding:clamp(20px,4vw,46px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;margin-bottom:38px}
+#feature h2{color:white;margin:12px 0;font-size:clamp(26px,4vw,42px)}#feature p{color:#eee;line-height:1.7}
+#feature small,#feature a{color:#edc172;letter-spacing:1px}
+#pairs{margin:0 0 22px}#lang{margin-top:18px}#viewer #related{color:#fff;background:#272622}
+#feature[hidden],#pairs[hidden],#ideas[hidden],.gallery-item[hidden],#related[hidden],#gallery-grid[hidden]{display:none!important}
 </style></head>
 <body>
 
@@ -109,7 +118,7 @@ dialog.thsZoom button{display:block;margin-left:auto;padding:10px 18px;color:whi
         <span class="eyebrow">Our Portfolio</span>
         <h1>Remodeling Gallery</h1>
         <p>Real transformations from real Dallas–Fort Worth homes. Explore before &amp; after photos or <a style="color:inherit;text-decoration:underline" href="#ideas">browse design ideas</a>.</p>
-        <div class="gold-line"></div>
+        <div class="gold-line"></div><button id="lang">Türkçe</button>
       </div>
     </section>
 
@@ -117,39 +126,34 @@ dialog.thsZoom button{display:block;margin-left:auto;padding:10px 18px;color:whi
     <section class="gallery-page">
       <div class="container">
 
-        <div class="gallery-filters">
-          <button class="filter-btn active" data-filter="all">All Rooms</button>
-          <button class="filter-btn" data-filter="kitchen">Kitchen Makeovers</button>
-          <button class="filter-btn" data-filter="bathroom">Bathroom Renovations</button>
-          <button class="filter-btn" data-filter="home">Home Remodeling</button>
-        </div>
-
-        <h2 style="margin-bottom:22px">Before &amp; After</h2>
+        <div id="work"><div id="choices" role="group" aria-label="Gallery filters"></div><p id="count" aria-live="polite"></p>
+<article id="feature"><div><small>FEATURED PROJECT · LUCAS, TX</small><h2>Whole-home renovation</h2><p>4,416 sq ft &nbsp; · &nbsp; $150,000 renovation budget &nbsp; · &nbsp; 10 weeks</p></div><a href="/investors">Explore the project →</a></article>
+<h2 id="pairs">Before &amp; After</h2></div>
 <div class="gallery-grid" id="gallery-grid">
 
           <!-- Kitchen -->
-          <div class="gallery-item" data-category="home">
+          <div class="gallery-item" data-category="home" data-tags="living">
             <ths-photo><img src="https://static.wixstatic.com/media/1df29c_c1c955dcd3b1485bb925486b277768ba~mv2.png/v1/fill/w_600,h_800,al_c,q_90/1df29c_c1c955dcd3b1485bb925486b277768ba~mv2.png" alt="Before and after: Vaulted living room with a dark fireplace surround" loading="lazy"><b aria-hidden="true">HOME SOLUTIONS</b></ths-photo>
             <div class="gallery-item-overlay">
               <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
             </div>
           </div>
 
-          <div class="gallery-item" data-category="home">
+          <div class="gallery-item" data-category="home" data-tags="wood living">
             <ths-photo><img src="https://static.wixstatic.com/media/1df29c_b8962aa042914a8fb5b3ec528213accb~mv2.png/v1/fill/w_900,h_600,al_c,q_90/1df29c_b8962aa042914a8fb5b3ec528213accb~mv2.png" alt="Before and after: Built-in shelving under a wood ceiling" loading="lazy"><b aria-hidden="true">HOME SOLUTIONS</b></ths-photo>
             <div class="gallery-item-overlay">
               <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
             </div>
           </div>
 
-          <div class="gallery-item" data-category="home">
+          <div class="gallery-item" data-category="home" data-tags="floors">
             <ths-photo><img src="https://static.wixstatic.com/media/1df29c_357b162011384dd8a3f66e517371f622~mv2.png/v1/fill/w_900,h_600,al_c,q_90/1df29c_357b162011384dd8a3f66e517371f622~mv2.png" alt="Before and after: Open stair landing with dark railings" loading="lazy"><b aria-hidden="true">HOME SOLUTIONS</b></ths-photo>
             <div class="gallery-item-overlay">
               <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
             </div>
           </div>
 
-          <div class="gallery-item" data-category="home">
+          <div class="gallery-item" data-category="home" data-tags="living">
             <ths-photo><img src="https://static.wixstatic.com/media/1df29c_9d225e57c95344008f1d8bb53c475dc0~mv2.png/v1/fill/w_600,h_800,al_c,q_90/1df29c_9d225e57c95344008f1d8bb53c475dc0~mv2.png" alt="Before and after: Stacked stone fireplace wall" loading="lazy"><b aria-hidden="true">HOME SOLUTIONS</b></ths-photo>
             <div class="gallery-item-overlay">
               <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
@@ -157,28 +161,28 @@ dialog.thsZoom button{display:block;margin-left:auto;padding:10px 18px;color:whi
           </div>
 
           <!-- Bathroom -->
-          <div class="gallery-item" data-category="home">
+          <div class="gallery-item" data-category="home" data-tags="floors">
             <ths-photo><img src="https://static.wixstatic.com/media/1df29c_bc44f4db618b4fff8c921dd63dbe1e2c~mv2.png/v1/fill/w_600,h_800,al_c,q_90/1df29c_bc44f4db618b4fff8c921dd63dbe1e2c~mv2.png" alt="Before and after: Dark hardwood floors and new lighting" loading="lazy"><b aria-hidden="true">HOME SOLUTIONS</b></ths-photo>
             <div class="gallery-item-overlay">
               <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
             </div>
           </div>
 
-          <div class="gallery-item" data-category="bathroom">
+          <div class="gallery-item" data-category="bathroom" data-tags="bathroom">
             <ths-photo><img src="https://static.wixstatic.com/media/1df29c_e3ca3abf9634478fbb55eecb1498aaa8~mv2.png/v1/fill/w_900,h_600,al_c,q_90/1df29c_e3ca3abf9634478fbb55eecb1498aaa8~mv2.png" alt="Before and after: Double vanity with round mirrors" loading="lazy"><b aria-hidden="true">HOME SOLUTIONS</b></ths-photo>
             <div class="gallery-item-overlay">
               <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
             </div>
           </div>
 
-          <div class="gallery-item" data-category="kitchen">
+          <div class="gallery-item" data-category="kitchen" data-tags="kitchen">
             <ths-photo><img src="https://static.wixstatic.com/media/1df29c_3c95f2d320d24e49ae41dcc18c614137~mv2.png/v1/fill/w_900,h_600,al_c,q_90/1df29c_3c95f2d320d24e49ae41dcc18c614137~mv2.png" alt="Before and after: Open kitchen with a contrasting island" loading="lazy"><b aria-hidden="true">HOME SOLUTIONS</b></ths-photo>
             <div class="gallery-item-overlay">
               <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
             </div>
           </div>
 
-          <div class="gallery-item" data-category="home">
+          <div class="gallery-item" data-category="home" data-tags="living floors">
             <ths-photo><img src="https://static.wixstatic.com/media/1df29c_2e1b3d49ce304a1e886815e113b13811~mv2.png/v1/fill/w_600,h_800,al_c,q_90/1df29c_2e1b3d49ce304a1e886815e113b13811~mv2.png" alt="Before and after: Entry and living room with continuous flooring" loading="lazy"><b aria-hidden="true">HOME SOLUTIONS</b></ths-photo>
             <div class="gallery-item-overlay">
               <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
@@ -186,56 +190,56 @@ dialog.thsZoom button{display:block;margin-left:auto;padding:10px 18px;color:whi
           </div>
 
           <!-- Home Remodeling -->
-          <div class="gallery-item" data-category="home">
+          <div class="gallery-item" data-category="home" data-tags="living wood">
             <ths-photo><img src="https://static.wixstatic.com/media/1df29c_3b23c88c079d46fbb11a8ac23db6a764~mv2.png/v1/fill/w_600,h_800,al_c,q_90/1df29c_3b23c88c079d46fbb11a8ac23db6a764~mv2.png" alt="Before and after: Exposed beams and a lighter living space" loading="lazy"><b aria-hidden="true">HOME SOLUTIONS</b></ths-photo>
             <div class="gallery-item-overlay">
               <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
             </div>
           </div>
 
-          <div class="gallery-item" data-category="bathroom">
+          <div class="gallery-item" data-category="bathroom" data-tags="bathroom">
             <ths-photo><img src="https://static.wixstatic.com/media/1df29c_8188afca1c624628be13156904902f64~mv2.png/v1/fill/w_900,h_600,al_c,q_90/1df29c_8188afca1c624628be13156904902f64~mv2.png" alt="Before and after: Glass shower with white subway tile" loading="lazy"><b aria-hidden="true">HOME SOLUTIONS</b></ths-photo>
             <div class="gallery-item-overlay">
               <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
             </div>
           </div>
 
-          <div class="gallery-item" data-category="bathroom">
+          <div class="gallery-item" data-category="bathroom" data-tags="bathroom">
             <ths-photo><img src="https://static.wixstatic.com/media/1df29c_8d8d4a7904ac411586b05129041c9d43~mv2.png/v1/fill/w_900,h_600,al_c,q_90/1df29c_8d8d4a7904ac411586b05129041c9d43~mv2.png" alt="Before and after: Compact vanity beside a glass shower" loading="lazy"><b aria-hidden="true">HOME SOLUTIONS</b></ths-photo>
             <div class="gallery-item-overlay">
               <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
             </div>
           </div>
 
-          <div class="gallery-item" data-category="bathroom">
+          <div class="gallery-item" data-category="bathroom" data-tags="bathroom">
             <ths-photo><img src="https://static.wixstatic.com/media/1df29c_6c2816ec03964147b84b2c2f48ac9324~mv2.png/v1/fill/w_600,h_800,al_c,q_90/1df29c_6c2816ec03964147b84b2c2f48ac9324~mv2.png" alt="Before and after: Tub surround with dark hex floor tile" loading="lazy"><b aria-hidden="true">HOME SOLUTIONS</b></ths-photo>
             <div class="gallery-item-overlay">
               <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
             </div>
           </div>
 
-          <div class="gallery-item" data-category="kitchen">
+          <div class="gallery-item" data-category="kitchen" data-tags="kitchen">
             <ths-photo><img src="https://static.wixstatic.com/media/1df29c_90ae7301f592441da4690e9f37723e69~mv2.png/v1/fill/w_600,h_800,al_c,q_90/1df29c_90ae7301f592441da4690e9f37723e69~mv2.png" alt="Before and after: Bright kitchen with a white island" loading="lazy"><b aria-hidden="true">HOME SOLUTIONS</b></ths-photo>
             <div class="gallery-item-overlay">
               <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
             </div>
           </div>
 
-          <div class="gallery-item" data-category="home">
+          <div class="gallery-item" data-category="home" data-tags="outside">
             <ths-photo><img src="https://static.wixstatic.com/media/1df29c_c1a632128dae4abf914d844518ca2ce2~mv2.png/v1/fill/w_900,h_600,al_c,q_90/1df29c_c1a632128dae4abf914d844518ca2ce2~mv2.png" alt="Before and after: Backyard pool and patio" loading="lazy"><b aria-hidden="true">HOME SOLUTIONS</b></ths-photo>
             <div class="gallery-item-overlay">
               <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
             </div>
           </div>
 
-          <div class="gallery-item" data-category="home">
+          <div class="gallery-item" data-category="home" data-tags="living">
             <ths-photo><img src="https://static.wixstatic.com/media/1df29c_061e6bd187e942588ab7a406780abf23~mv2.png/v1/fill/w_900,h_600,al_c,q_90/1df29c_061e6bd187e942588ab7a406780abf23~mv2.png" alt="Before and after: Dining space with a wide glass door" loading="lazy"><b aria-hidden="true">HOME SOLUTIONS</b></ths-photo>
             <div class="gallery-item-overlay">
               <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
             </div>
           </div>
 
-          <div class="gallery-item" data-category="home">
+          <div class="gallery-item" data-category="home" data-tags="outside">
             <ths-photo><img src="https://static.wixstatic.com/media/1df29c_eccf66167f2e449087698473aa3bee83~mv2.png/v1/fill/w_600,h_800,al_c,q_90/1df29c_eccf66167f2e449087698473aa3bee83~mv2.png" alt="Before and after: Covered patio with evening lighting" loading="lazy"><b aria-hidden="true">HOME SOLUTIONS</b></ths-photo>
             <div class="gallery-item-overlay">
               <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
@@ -245,10 +249,10 @@ dialog.thsZoom button{display:block;margin-left:auto;padding:10px 18px;color:whi
         </div><!-- /gallery-grid -->
 <!-- Add verified project singles to a separate completed-work grid using .gallery-item.single and data-stage="completed". Check original source, rights, room, stage, orientation, no names, GPS, addresses or faces. Use full resolution web files with intrinsic dimensions. Never pair different rooms. -->
 <section id="ideas"><h2>Design Inspiration</h2><p>Explore finishes and layouts for your home. These illustrations are design references, not completed Tuana projects.</p>
-<div class="gallery-grid"><div class="gallery-item single" data-category="kitchen" data-stage="concept"><img loading="lazy" decoding="async" width="1024" height="1536" src="https://static.wixstatic.com/media/1df29c_2cf8d92c2ca34e6a88e18855ce8c6274~mv2.webp" alt="Natural oak cabinetry and a waterfall island"></div>
-<div class="gallery-item single" data-category="bathroom" data-stage="concept"><img loading="lazy" decoding="async" width="1024" height="1536" src="https://static.wixstatic.com/media/1df29c_8b82ab37ebec4edaa4c692bdc124316b~mv2.webp" alt="Walk-in shower with matte black fixtures"></div>
-<div class="gallery-item single" data-category="home" data-stage="concept"><img loading="lazy" decoding="async" width="1024" height="1536" src="https://static.wixstatic.com/media/1df29c_b7dcc953c74a442697769877d3053fff~mv2.webp" alt="Double-height living room with a stone fireplace"></div>
-<div class="gallery-item single" data-category="home" data-stage="concept"><img loading="lazy" decoding="async" width="1024" height="1536" src="https://static.wixstatic.com/media/1df29c_ff680980b8f64d619cfe0c58fd183fe6~mv2.webp" alt="Attic lounge with recessed lighting"></div></div></section>
+<div class="gallery-grid"><div class="gallery-item single" data-category="kitchen" data-tags="kitchen" data-stage="concept"><img loading="lazy" decoding="async" width="1024" height="1536" src="https://static.wixstatic.com/media/1df29c_2cf8d92c2ca34e6a88e18855ce8c6274~mv2.webp" alt="Natural oak cabinetry and a waterfall island"></div>
+<div class="gallery-item single" data-category="bathroom" data-tags="bathroom" data-stage="concept"><img loading="lazy" decoding="async" width="1024" height="1536" src="https://static.wixstatic.com/media/1df29c_8b82ab37ebec4edaa4c692bdc124316b~mv2.webp" alt="Walk-in shower with matte black fixtures"></div>
+<div class="gallery-item single" data-category="home" data-tags="living" data-stage="concept"><img loading="lazy" decoding="async" width="1024" height="1536" src="https://static.wixstatic.com/media/1df29c_b7dcc953c74a442697769877d3053fff~mv2.webp" alt="Double-height living room with a stone fireplace"></div>
+<div class="gallery-item single" data-category="home" data-tags="living" data-stage="concept"><img loading="lazy" decoding="async" width="1024" height="1536" src="https://static.wixstatic.com/media/1df29c_ff680980b8f64d619cfe0c58fd183fe6~mv2.webp" alt="Attic lounge with recessed lighting"></div></div></section>
 
         <div style="text-align:center;margin-top:64px;">
           <p style="color:var(--gray);margin-bottom:24px;">Ready to start your own transformation?</p>
@@ -262,7 +266,7 @@ dialog.thsZoom button{display:block;margin-left:auto;padding:10px 18px;color:whi
   </main>
 
   <!-- Lightbox -->
-  <dialog id="viewer" aria-label="Project comparison"><header><button>← Prev</button><output aria-live="polite"></output><button>Next →</button><button aria-label="Close">✕</button></header><ths-photo><img alt=""><b aria-hidden="true">HOME SOLUTIONS</b></ths-photo><p></p><a>Get a free estimate for a similar project →</a></dialog>
+  <dialog id="viewer" aria-label="Project comparison"><header><button>← Prev</button><output aria-live="polite"></output><button>Next →</button><button aria-label="Close">✕</button></header><ths-photo><img alt=""><b aria-hidden="true">HOME SOLUTIONS</b></ths-photo><p></p><a id="estimate">Get a free estimate for a similar project →</a><a id="related">Explore this service →</a></dialog>
 
   <!-- ═══ FOOTER ═══ -->
   <footer class="site-footer">
@@ -322,23 +326,8 @@ dialog.thsZoom button{display:block;margin-left:auto;padding:10px 18px;color:whi
       hamburger.setAttribute('aria-expanded', String(mobileMenu.classList.contains('visible')));
     });
 
-    // Gallery filter
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const galleryItems = document.querySelectorAll('.gallery-item');
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
-        galleryItems.forEach(item => {
-          const match = filter === 'all' || item.dataset.category === filter;
-          item.style.display = match ? 'block' : 'none';
-          item.style.animation = match ? 'fadeIn 0.4s ease' : 'none';
-        });
-      });
-    });
-
-    const viewer=document.getElementById('viewer'), all=Array.from(galleryItems);
+const galleryItems=document.querySelectorAll('.gallery-item');
+const viewer=document.getElementById('viewer'), all=Array.from(galleryItems);
 let group=[],pos=0;
 function displayCase(delta){
  pos=(pos+delta+group.length)%group.length;
@@ -346,16 +335,16 @@ function displayCase(delta){
  viewer.classList.toggle('single',item.classList.contains('single'));
  viewer.setAttribute('aria-label',item.dataset.stage==='concept'?'Design inspiration':'Project photos');
  dest.src=pic.src;dest.alt=pic.alt;
- const label=(item.dataset.stage==='concept'?'Design idea · ':'')+item.querySelector('.caseTitle').textContent;
+ const label=(item.dataset.stage==='concept'?(tr?'Tasarım fikri · ':'Design idea · '):'')+item.querySelector('.caseTitle').textContent;
  viewer.querySelector('p').textContent=label;
  viewer.querySelector('output').textContent=(pos+1)+' / '+group.length;
  const service={home:'full-home-remodeling',kitchen:'kitchen-remodeling',bathroom:'bathroom-remodeling'}[item.dataset.category];
- viewer.querySelector('a').href='/?service='+service+'&inspiration='+encodeURIComponent(label)+'#contact';
+ document.getElementById('related').href='/'+service;document.getElementById('related').hidden=item.dataset.tags==='outside';viewer.querySelector('a').href='/?service='+service+'&inspiration='+encodeURIComponent(label)+'#contact';
 }
 all.forEach(item=>{
  const title=document.createElement('span');title.className='caseTitle';title.textContent=item.querySelector('img').alt.replace('Before and after: ','');item.append(title);
  item.tabIndex=0;item.setAttribute('role','button');item.setAttribute('aria-label','View photo: '+title.textContent);
- item.onclick=()=>{group=all.filter(el=>el.style.display!=='none'&&el.closest('.gallery-grid')===item.closest('.gallery-grid'));pos=group.indexOf(item);displayCase(0);viewer.showModal();document.body.style.overflow='hidden'};
+ item.onclick=()=>{group=all.filter(el=>!el.hidden&&el.closest('.gallery-grid')===item.closest('.gallery-grid'));pos=group.indexOf(item);displayCase(0);viewer.showModal();viewer.scrollTop=0;document.body.style.overflow='hidden'};
  item.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();item.click()}};
 });
 let startTouch;
@@ -366,6 +355,34 @@ viewer.onclick=e=>{if(e.target===viewer)viewer.close()};
 viewer.onkeydown=e=>{if(e.key==='ArrowLeft')displayCase(-1);if(e.key==='ArrowRight')displayCase(1)};
 const controls=viewer.querySelectorAll('button');
 controls[0].onclick=()=>displayCase(-1);controls[1].onclick=()=>displayCase(1);controls[2].onclick=()=>viewer.close();
+const $=s=>document.querySelector(s);
+const labels={all:['All Projects','Tüm projeler'],kitchen:['Kitchens','Mutfak'],bathroom:['Bathrooms','Banyo'],whole:['Full Home Remodeling','Komple ev yenileme'],living:['Living Spaces','Yaşam alanları'],floors:['Flooring & Stairs','Zemin ve merdiven'],wood:['Custom Carpentry','Özel ahşap işleri'],outside:['Exteriors','Dış mekân'],additions:['Room Additions','Oda eklemeleri'],roof:['Roofing','Çatı'],water:['Water Damage','Su hasarı'],pairs:['Before & After','Öncesi ve sonrası'],ideas:['Design Inspiration','Tasarım fikirleri']};
+const turkish='Yüksek tavanlı salon ve koyu şömine|Ahşap tavan altında gömme raflar|Koyu korkuluklu merdiven sahanlığı|Taş kaplama şömine|Koyu ahşap zemin ve yeni aydınlatma|Yuvarlak aynalı çift lavabo|Kontrast renkli adaya sahip açık mutfak|Girişten salona kesintisiz zemin|Ahşap kirişli aydınlık salon|Beyaz seramik ve cam duşakabin|Cam duşakabin yanında lavabo dolabı|Altıgen yer karoları ve küvet|Beyaz adalı aydınlık mutfak|Bahçe havuzu ve teras|Geniş cam kapılı yemek alanı|Aydınlatmalı kapalı teras|Meşe dolaplar ve yan yüzeyleri kaplı ada|Siyah armatürlü duş|İki kat yüksekliğinde salon ve taş şömine|Çatı katında dinlenme alanı'.split('|');
+let tr=new URLSearchParams(location.search).get('lang')==='tr',active='all';
+const translate=(s,t)=>{const e=$(s);if(!e)return;e.dataset.en??=e.innerHTML;e.innerHTML=tr?t:e.dataset.en};
+const matches=(e,k)=>k==='all'||(k==='ideas'?e.dataset.stage==='concept':k==='pairs'?!!e.querySelector('ths-photo'):e.dataset.tags.split(' ').includes(k));
+function renderGallery(){
+const t=(en,local)=>tr?local:en;
+$('.gallery-page').lang=t('en','tr');viewer.lang=t('en','tr');
+$('#lang').textContent=t('Türkçe','English');
+translate('.page-hero h1','Tadilat galerisi');translate('.page-hero .eyebrow','Projelerimiz');
+translate('.page-hero p','Dallas–Fort Worth bölgesindeki dönüşümleri ve <a style="color:inherit;text-decoration:underline" href="#ideas">tasarım fikirlerini</a> inceleyin.');
+translate('#feature small','ÖNE ÇIKAN PROJE · LUCAS, TX');translate('#feature h2','Komple ev yenileme');translate('#feature p','4.416 ft² (yaklaşık 410 m²) · 150.000 $ tadilat bütçesi · 10 hafta');translate('#feature a','Projeyi incele →');$('#feature a').href=t('/investors','/yatirimci');
+translate('#ideas h2','Tasarım fikirleri');translate('#ideas p','Bu görseller tasarım örneğidir. Tuana tarafından tamamlanmış projeler bölümünden ayrı sunulmuştur.');
+translate('#pairs','Öncesi ve sonrası');translate('#estimate','Benzer bir iş için teklif iste →');translate('#related','Hizmeti incele →');
+controls[0].textContent=t('← Prev','← Önceki');controls[1].textContent=t('Next →','Sonraki →');
+let real=0,ideas=0;
+all.forEach((e,i)=>{const title=e.querySelector('.caseTitle');title.dataset.en??=title.textContent;title.textContent=tr&&turkish[i]?turkish[i]:title.dataset.en;e.setAttribute('aria-label',t('View photo: ','Fotoğrafı aç · ')+title.textContent);e.hidden=!matches(e,active);if(!e.hidden)e.dataset.stage==='concept'?ideas++:real++});
+$('#feature').hidden=!['whole','all'].includes(active);$('#ideas').hidden=!ideas;$('#pairs').hidden=$('#gallery-grid').hidden=!real;
+$('#count').textContent=[!$('#feature').hidden&&t('1 featured project','1 proje hikâyesi'),real&&real+t(' comparisons',' karşılaştırma'),ideas&&ideas+t(ideas===1?' design idea':' design ideas',' tasarım örneği')].filter(Boolean).join(' · ');
+$('#choices').replaceChildren();
+for(const [k,v] of Object.entries(labels)){
+if(k!=='whole'&&!all.some(e=>matches(e,k)))continue;
+const b=document.createElement('button');b.textContent=v[+tr];b.setAttribute('aria-pressed',String(k===active));b.onclick=()=>{active=k;renderGallery();$('#choices [aria-pressed=true]').focus({preventScroll:true})};$('#choices').append(b)}
+}
+$('#lang').onclick=()=>{tr=!tr;renderGallery()};
+$('.page-hero p').addEventListener('click',e=>{if(e.target.closest('a')){active='ideas';renderGallery()}});
+renderGallery();
 </script>
   <style>
     @keyframes fadeIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
