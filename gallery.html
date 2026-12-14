@@ -77,6 +77,28 @@ dialog.thsZoom button{display:block;margin-left:auto;padding:10px 18px;color:whi
 ths-photo .stage-before{display:none}
 ths-photo:has(img:is([src*="c1c955dc"],[src*="bc44f4db"],[src*="2e1b3d49"],[src*="3b23c88c"],[src*="90ae7301"],[src*="eccf6616"]))>.stage-before{
 display:grid;place-items:center;position:absolute;z-index:3;left:0;top:2%;width:34%;height:9%;background:#22221e;color:white;font:700 5.8cqw/1 Arial,sans-serif;letter-spacing:0;white-space:nowrap;pointer-events:none}
+</style><style>#homes{padding-bottom:42px;border-bottom:1px solid #ddd5c7;margin-bottom:36px;scroll-margin-top:100px;color:#191919}
+#homes small{font:600 11px Inter,sans-serif;letter-spacing:2px;color:#805918}
+#homes h2{font:600 clamp(32px,4vw,56px)/1.1 'Cormorant Garamond',Georgia,serif;margin:8px 0}
+.prcontrols,.prtop,#przoom>div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.prcontrols{justify-content:flex-start;margin:20px 0 14px}
+#homes :is(button,select),#prskip{font:500 14px Inter,sans-serif;cursor:pointer;color:inherit}
+#homes select,.prcontrols button{padding:12px 16px;border:1px solid #cfc5b4;min-height:46px;background:#faf9f6;border-radius:4px;max-width:100%}
+#homes .prcontrols button{color:white;background:#181818}
+#prskip{text-decoration:underline;text-underline-offset:5px}
+#homes #prnote{max-width:840px;line-height:1.65;margin:0 0 22px;text-align:left}
+#prgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#prgrid button{display:block;position:relative;padding:0;border:0;background:#f2efe9;overflow:hidden;border-radius:4px}
+#prgrid img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+#prgrid span{position:absolute;left:8px;bottom:8px;padding:6px 9px;background:#121212e8;color:white;font-size:12px}
+#prgrid .duo{display:grid;grid-column:1/-1;grid-template-columns:1fr 1fr;gap:10px}
+#prgrid .duo img{object-fit:contain;background:#171717}
+#przoom{margin:auto;width:min(94vw,1140px);border:0;background:#151515;color:white;padding:10px;max-height:94dvh}
+#przoom::backdrop{background:#000d}
+#przoom img{display:block;width:100%;height:72dvh;object-fit:contain}
+#przoom button{background:transparent;border:none;min-width:42px;min-height:44px;font-size:22px}
+#przoom span{flex:1;text-align:center;font-size:13px}
+@media(max-width:720px){#prgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.prcontrols>*{flex:1 1 auto}#prgrid .duo{grid-template-columns:1fr}#prgrid span{font-size:11px;left:4px;bottom:4px}#przoom>div{gap:2px}}
 </style></head>
 <body>
 
@@ -130,7 +152,12 @@ display:grid;place-items:center;position:absolute;z-index:3;left:0;top:2%;width:
     <section class="gallery-page">
       <div class="container">
 
-        <div id="work"><div id="choices" role="group" aria-label="Gallery filters"></div><p id="count" aria-live="polite"></p>
+        <section id="homes" aria-labelledby="homesHeading">
+<div class="prtop"><div><small>DFW &nbsp; / &nbsp; TUANA HOME SOLUTIONS</small><h2 id="homesHeading"></h2></div><a href="#work" id="prskip"></a></div>
+<div class="prcontrols"><select id="prhome"></select><select id="prtype"></select><button id="prnext"></button></div>
+<p id="prnote"></p><div id="prgrid" aria-live="polite"></div>
+<dialog id="przoom"><div><button>←</button><span></span><button>→</button><button>×</button></div><img alt=""></dialog></section>
+<div id="work"><div id="choices" role="group" aria-label="Gallery filters"></div><p id="count" aria-live="polite"></p>
 <article id="feature"><div><small>FEATURED PROJECT · LUCAS, TX</small><h2>Whole-home renovation</h2><p>4,416 sq ft &nbsp; · &nbsp; $150,000 renovation budget &nbsp; · &nbsp; 10 weeks</p></div><a href="/investors">Explore the project →</a></article>
 <h2 id="pairs">Before &amp; After</h2></div>
 <div class="gallery-grid" id="gallery-grid">
@@ -387,9 +414,58 @@ const b=document.createElement('button');b.textContent=v[+tr];b.setAttribute('ar
 $('#lang').onclick=()=>{tr=!tr;renderGallery()};
 $('.page-hero p').addEventListener('click',e=>{if(e.target.closest('a')){active='ideas';renderGallery()}});
 renderGallery();
+;(()=>{
+const [names,notes,rooms]=[["Colleyville", "Dallas I", "Lewisville", "Dallas II", "Fairview", "Plano I", "McKinney", "Benbrook", "Heath", "Garland I", "Denton", "Garland II", "Plano II"], [["Ada etraf\u0131ndaki gri dolaplar ve beyaz duvarlar, salondaki y\u00fcksek pencerelerden gelen \u0131\u015f\u0131\u011f\u0131 mutfa\u011fa ta\u015f\u0131yor.", "Gray cabinetry frames the island. Tall living room windows bring daylight into the open interior."], ["Beyaz dolaplar\u0131n aras\u0131ndaki koyu renkli tezg\u00e2h, mutfa\u011f\u0131n iki yan\u0131n\u0131 da belirginle\u015ftiriyor.", "Dark counters trace both sides of the kitchen against white cabinets."], ["Mutfakta pencereli evye k\u00f6\u015fesi ve oturma alan\u0131na a\u00e7\u0131lan geni\u015f ge\u00e7i\u015f \u00f6ne \u00e7\u0131k\u0131yor.", "A window above the sink and a wide opening toward the living area define the kitchen."], ["Ah\u015fap tavan ve koyu renkli pencere \u00e7er\u00e7eveleri, a\u00e7\u0131k renkli salonun en belirgin detaylar\u0131.", "A wood ceiling and dark window frames give the bright living room its character."], ["Giri\u015fte k\u0131vr\u0131lan merdiven, ah\u015fap zemin ve arka bah\u00e7eye uzanan g\u00f6r\u00fc\u015f hatt\u0131 ayn\u0131 karede bulu\u015fuyor.", "From the entry, the curved staircase frames a view across the wood floor toward the backyard."], ["Ta\u015f \u015f\u00f6mine duvar\u0131 salonun odak noktas\u0131. Mutfakta geni\u015f ada, \u00e7al\u0131\u015fma ve oturma alanlar\u0131n\u0131 bir araya getiriyor.", "A stone fireplace anchors the living room. A generous kitchen island combines prep space and seating."], ["Salon, ana banyo ve havuz teras\u0131ndaki de\u011fi\u015fimi g\u00f6rmek i\u00e7in \u00d6ncesi ve sonras\u0131 se\u00e7ene\u011fini kullan\u0131n.", "Choose Before & after to compare the living room, primary bath and pool deck."], ["Bu yat\u0131r\u0131m evinin plan\u0131n\u0131 Tuana tasarlad\u0131 ve t\u00fcm tadilat\u0131 \u00fcstlendi. Mutfakla salon aras\u0131ndaki ta\u015f\u0131y\u0131c\u0131 duvar\u0131 kald\u0131rd\u0131k. Al\u00e7ak salon d\u00f6\u015femesini betonla di\u011fer odalarla ayn\u0131 seviyeye getirdik. Ana banyadaki b\u00f6lmeleri a\u00e7t\u0131k. \u0130ki banyolu evi, her yatak odas\u0131na \u00f6zel birer banyo ve misafirler i\u00e7in ayr\u0131 bir tuvalet olacak \u015fekilde yeniden d\u00fczenledik.", "Tuana designed and built this renovation for an investor preparing to resell. We removed the load-bearing wall between the kitchen and living room and raised the sunken floor with concrete. We opened up the primary bath and reworked the two-bath layout into three en suite bathrooms and a guest powder room."], ["Mutfak adas\u0131ndan yemek alan\u0131na ve \u015f\u00f6mineye kadar a\u00e7\u0131k bir g\u00f6r\u00fc\u015f hatt\u0131 var. Ana banyoda ba\u011f\u0131ms\u0131z k\u00fcvet ile cam du\u015f yan yana.", "The island looks across the dining space toward the fireplace. In the primary bath, a freestanding tub sits beside a glass shower."], ["Ah\u015fap zemin, beyaz dolapl\u0131 mutfa\u011f\u0131 yemek alan\u0131na ba\u011fl\u0131yor. Banyoda duvar karolar\u0131 ve yuvarlak ayna \u00f6ne \u00e7\u0131k\u0131yor.", "Wood flooring connects the white kitchen to the dining space. A round mirror and patterned wall tile draw the eye in the bath."], ["Sat\u0131\u015f i\u00e7in yeniledi\u011fimiz evde salonun koyu tavan kiri\u015fleriyle mutfak adas\u0131 ayn\u0131 renk kontrast\u0131n\u0131 ta\u015f\u0131yor.", "In this renovation for resale, the dark kitchen island echoes the exposed beams in the living room."], ["Sat\u0131\u015fa haz\u0131rlanan evde mutfak adas\u0131, a\u00e7\u0131k ya\u015fam alan\u0131yla \u00e7al\u0131\u015fma b\u00f6l\u00fcm\u00fcn\u00fcn s\u0131n\u0131r\u0131n\u0131 \u00e7iziyor.", "In this home renovated for resale, the kitchen island separates the prep area from the open living space."], ["Bu yat\u0131r\u0131m projesinde mutfa\u011f\u0131n bah\u00e7eye bakan evyesini ve iki farkl\u0131 banyo d\u00fczenini yak\u0131ndan inceleyebilirsiniz.", "This renovation for resale features a kitchen sink overlooking the yard and two distinct bathroom layouts."]], [0, 0, 0, 0, 0, 0, 2, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 4, 4, 4, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 4, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 4, 4, 0, 0, 0, 1, 1, 1, 2, 2, 2, 2, 3, 4, 4, 0, 0, 0, 1, 1, 1, 2, 2, 3, 3, 4, 4, 0, 0, 0, 0, 1, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 5, 5, 5, 5]];
+const get=id=>document.getElementById(id),home=get('prhome'),type=get('prtype'),grid=get('prgrid'),zoom=get('przoom'),buttons=zoom.querySelectorAll('button'),cache=new Map(),T=(en,turk)=>tr?turk:en;
+let id=7,seq=0,list=[],pos=0;
+const cats=()=>T(['Kitchen','Bathroom','Living & dining','Rooms','Exterior','Before & after'],['Mutfak','Banyo','Yaşam ve yemek alanı','Odalar','Dış mekân','Öncesi ve sonrası']);
+function view(i){
+ pos=(i+list.length)%list.length;
+ const img=list[pos].querySelector('img');
+ zoom.querySelector('img').src=img.src;zoom.querySelector('img').alt=img.alt;
+ zoom.querySelector('span').textContent=img.alt+' · '+(pos+1)+' / '+list.length;
+}
+buttons[0].onclick=()=>view(pos-1);buttons[1].onclick=()=>view(pos+1);buttons[2].onclick=()=>zoom.close();
+zoom.onkeydown=e=>{if(e.key==='ArrowLeft')view(pos-1);if(e.key==='ArrowRight')view(pos+1)};
+zoom.onclick=e=>{if(e.target===zoom)zoom.close()};
+function paint(){
+ const data=cache.get(id);if(!data)return;
+ list=[];grid.replaceChildren();let row;
+ for(const [key,src] of Object.entries(data)){
+ const j=+key,k=rooms[j];if(type.value!=='all'&&+type.value!==k)continue;
+ const b=document.createElement('button'),img=new Image(),caption=document.createElement('span');
+ const name=k===5?[cats()[2],cats()[1],T('Pool','Havuz')][Math.floor((j-122)/2)]+' · '+(j%2?T('After','Sonrası'):T('Before','Öncesi')):cats()[k];
+ img.alt=names[id]+' · '+name;img.src=src;caption.textContent=name;caption.setAttribute('aria-hidden','true');b.append(img,caption);
+ b.onclick=()=>{view(list.indexOf(b));zoom.showModal()};list.push(b);
+ if(k===5&&j%2===0){row=document.createElement('div');row.className='duo';grid.append(row)}
+ (k===5?row:grid).append(b)
+ }
+}
+async function showProject(keep=false){
+ const version=++seq,current=id,choice=keep?type.value:'all';
+ get('homesHeading').textContent=T('13 homes · 128 photos','13 ev · 128 fotoğraf');
+ get('prskip').textContent=T('Before & after ↓','Öncesi ve sonrası ↓');
+ get('prnext').textContent=T('Next home →','Sonraki ev →');
+ home.setAttribute('aria-label',T('Project','Proje'));type.setAttribute('aria-label',T('Room','Oda'));
+ buttons.forEach((b,i)=>b.setAttribute('aria-label',T(['Previous','Next','Close'],['Önceki','Sonraki','Kapat'])[i]));
+ home.replaceChildren(...names.map((s,i)=>new Option(s+'  ·  '+counts[i],i)));home.value=id;
+ type.replaceChildren(new Option(T('All photos','Tüm fotoğraflar'),'all'));
+ cats().forEach((s,i)=>{if(groups[id].includes(i))type.add(new Option(s,i))});type.value=choice||'all';
+ get('prnote').textContent=notes[id][tr?0:1];
+ grid.textContent=T('Loading photos…','Fotoğraflar yükleniyor…');
+ try{
+ if(!cache.has(current)){const r=await fetch('/dfw-'+String(current).padStart(2,'0')+'.txt');if(!r.ok)throw Error();const data=await r.json();if(Object.keys(data).length!==counts[current])throw Error();cache.set(current,data)}
+ if(version===seq)paint()
+ }catch{if(version===seq){const retry=document.createElement('button');retry.textContent=T('Try loading photos again','Fotoğrafları tekrar yükle');retry.onclick=()=>showProject(true);grid.replaceChildren(retry)}}
+}
+const counts=[8, 5, 4, 6, 10, 5, 10, 15, 14, 13, 13, 12, 13],groups=[[0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 4], [0, 1, 2, 3, 4], [1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 3, 4, 5], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4]];
+home.onchange=()=>{id=+home.value;showProject()};type.onchange=paint;get('prnext').onclick=()=>{id=(id+1)%names.length;showProject()};
+get('lang').addEventListener('click',()=>showProject(true));showProject()
+})();
 </script>
   <style>
     @keyframes fadeIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
   </style>
 </body>
 </html>
+
