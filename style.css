@@ -215,7 +215,7 @@ ul { list-style: none; }
 }
 .mobile-menu a:hover { color: var(--gold); }
 .mobile-menu .btn { margin-top: 16px; width: 100%; text-align: center; }
-.mobile-menu.visible { display: flex; }
+@media (max-width: 768px) { .mobile-menu.visible { display: flex; } }
 
 /* ═══════════════════════════════
    PAGE HERO (inner pages)
