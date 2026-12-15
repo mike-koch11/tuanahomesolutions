@@ -455,7 +455,7 @@ async function showProject(keep=false){
  get('prnote').textContent=notes[id][tr?0:1];
  grid.textContent=T('Loading photos…','Fotoğraflar yükleniyor…');
  try{
- if(!cache.has(current)){const r=await fetch('/dfw-'+String(current).padStart(2,'0')+'.txt');if(!r.ok)throw Error();const data=await r.json();if(current===6){for(let I=1;i<=9;i++)data[127+I]='mckinney-extra-%20-%20'+I+'.jpeg';}if(Object.keys(data).length!==counts[current])throw Error();cache.set(current,data)}
+ if(!cache.has(current)){const r=await fetch('/dfw-'+String(current).padStart(2,'0')+'.txt');if(!r.ok)throw Error();const data=await r.json();if(current===6){for(let I=1;I<=9;I++)data[127+I]='mckinney-extra-%20-%20'+I+'.jpeg';}if(Object.keys(data).length!==counts[current])throw Error();cache.set(current,data)}
  if(version===seq)paint()
  }catch{if(version===seq){const retry=document.createElement('button');retry.textContent=T('Try loading photos again','Fotoğrafları tekrar yükle');retry.onclick=()=>showProject(true);grid.replaceChildren(retry)}}
 }
