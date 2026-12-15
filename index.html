@@ -52,7 +52,7 @@
       #home .hero-buttons{justify-content:flex-start;gap:22px}
     }
     #why-us .features-grid{gap:16px} #why-us .feature-card{background:#f8f5ef;border:1px solid #e8dfcf;border-radius:6px;box-shadow:0 8px 24px rgba(32,26,18,.06);transition:background .2s,transform .2s,box-shadow .2s} #why-us .feature-card:hover{background:#151515;transform:translateY(-4px);box-shadow:0 14px 30px rgba(32,26,18,.16)} #why-us .feature-icon{width:64px;height:64px;display:flex;align-items:center;justify-content:center;border:1px solid #d5b674;border-radius:18px;background:linear-gradient(135deg,#fbf4e4,#ead7ac);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)} #why-us .feature-icon svg{width:30px;height:30px;stroke:#9b6b1d;stroke-width:1.7} #why-us .feature-card:hover .feature-icon{background:#2b2419;border-color:#bd9249} #why-us .feature-card:hover .feature-icon svg{stroke:#e3bd70}
-</style>
+.project-paths{gap:16px}.project-paths .path-card{background:#fff;border:1px solid #e2d9c9;border-radius:8px;overflow:hidden}.project-paths .path-main{display:block;padding:24px;color:#282420}.project-paths .path-main strong{display:block;font:600 clamp(22px,1.8vw,28px)/1.16 var(--font-display)}.project-paths .path-copy{display:block;margin:12px 0 16px;color:#5c554b;font:400 15px/1.55 system-ui}.project-paths .path-cta{display:block;color:#78541d;font:700 13px/1.4 system-ui}.project-paths .path-card a.path-secondary{display:block;margin:0 24px 24px;padding:0;border:0;color:#78541d;font:600 13px/1.4 system-ui;text-decoration:underline}.project-paths .path-secondary:hover,.project-paths .path-secondary:focus-visible{background:transparent}.project-paths .path-main:focus-visible,.project-paths .path-secondary:focus-visible{outline:2px solid #78541d;outline-offset:-3px}@media(max-width:850px){.project-paths .path-main{padding:20px}.project-paths .path-card a.path-secondary{margin:0 20px 20px}}</style>
 <style>.thsCases{padding-block:54px;text-align:center}.thsCases>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:24px;margin:28px auto}.thsCases a{color:#483517;font-weight:600}.thsCases a:hover{text-decoration:underline}.thsCases ths-photo{margin-bottom:14px}</style><style>
 ths-photo{display:block;position:relative;container-type:inline-size;width:100%;aspect-ratio:3/4;margin:auto;overflow:hidden;--x:44.4%;--y:49.4%;--s:23%;--b:5%;--f:4.9cqw}
 ths-photo:has(img[src*="w_900"]){aspect-ratio:3/2;--x:47%;--y:49.3%;--s:12%;--b:5%;--f:2.5cqw}
@@ -135,9 +135,9 @@ display:grid;place-items:center;position:absolute;z-index:3;left:0;top:2%;width:
       <div class="hero-bg"></div>
       <div class="hero-overlay"></div>
       <div class="hero-content">
-        <span class="hero-eyebrow">Homeowners · Investors · Property managers</span>
+        <span class="hero-eyebrow">Homeowners · Investors · Property managers · Agents</span>
         <h1>Kitchen, Bath &amp; Whole‑Home Remodeling <em>in DFW</em></h1>
-        <p>Based in Allen, TX, we’ve spent over 10 years remodeling kitchens, bathrooms and entire homes across Dallas–Fort Worth. Schedule a walkthrough for a free written estimate.</p>
+              <p>Move-in remodels, rental upkeep and pre-sale updates across DFW. Based in Allen, TX, we bring over 10 years of remodeling experience to your project.</p>
         <div class="hero-buttons">
           <a href="#contact" class="btn btn-gold">Request a Free Estimate</a>
           <a href="tel:+14698094232" class="direct-call">Call (469) 809-4232</a>
@@ -148,9 +148,9 @@ display:grid;place-items:center;position:absolute;z-index:3;left:0;top:2%;width:
 
     <!-- ═══ PROJECT LINKS ═══ -->
     <nav class="project-paths" aria-label="Plan your renovation">
-      <a href="/gallery"><small>Homeowners</small>See before &amp; after photos <span>↗</span></a>
-      <a href="/investment-property-renovation"><small>Investors &amp; property managers</small>Plan a resale or rental rehab <span>↗</span></a>
-      <a href="#contact" data-project="Move-In or Pre-Sale Renovation"><small>Agents &amp; sellers</small>Prepare a home for listing <span>↗</span></a>
+      <div class="path-card"><a class="path-main" href="/full-home-remodeling"><small>Homeowners</small><strong>Move-in remodels</strong><span class="path-copy">Refresh a kitchen, bath or entire home before you settle in.</span><span class="path-cta">Explore remodeling →</span></a></div>
+      <div class="path-card"><a class="path-main" href="/investment-property-renovation"><small>Investors &amp; property managers</small><strong>Rental upkeep &amp; renovations</strong><span class="path-copy">From repairs to rental or resale updates, plan work for your property.</span><span class="path-cta">Explore investment projects →</span></a><a class="path-secondary" href="/investors">International investors →</a></div>
+      <div class="path-card"><a class="path-main" href="#contact" data-project="Move-In or Pre-Sale Renovation"><small>Agents &amp; sellers</small><strong>Pre-sale updates</strong><span class="path-copy">Prepare a home for listing with targeted repairs and updates.</span><span class="path-cta">Discuss a listing →</span></a></div>
     </nav>
     <section class="services" id="services">
       <div class="container">
