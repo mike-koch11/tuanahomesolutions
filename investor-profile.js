@@ -2,15 +2,12 @@
  const form=document.getElementById('investor-intake');
  const details=document.getElementById('ip-details');
  if (!form || !details) return;
- function openProfile() {
-   if (location.hash==='#investor-profile') {
-     details.open=true;
-     document.querySelectorAll('.languages a').forEach(a=>{a.hash='#investor-profile';});
-   } else {
-     document.querySelectorAll('.languages a').forEach(a=>{if(a.hash==='#investor-profile') a.hash=['#walkthrough','#proje','#talep','#hesap'].includes(location.hash)?location.hash:'';});
-   }
+ function syncProfileLinks() {
+   const current=location.hash;
+   const target=['#walkthrough','#talep','#investor-profile'].includes(current)?'#investor-profile':(['#proje','#hesap'].includes(current)?current:'');
+   document.querySelectorAll('.languages a').forEach(a=>{a.hash=target;});
  }
- openProfile();window.addEventListener('hashchange',openProfile);
+ syncProfileLinks();window.addEventListener('hashchange',syncProfileLinks);
  // Same endpoint as the existing consultation form; no private data is stored in browser storage.
  const status=form.querySelector('[role=status]'),button=form.querySelector('[type=submit]');
  function showError() {
@@ -25,7 +22,7 @@
      const response=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
      const result=await response.json().catch(()=>null);
      if (!response.ok || !result || result.errors || result.ok===false) throw Error('Submission not confirmed');
-     form.reset();status.textContent=form.dataset.sent;
+     form.reset();details.open=false;status.textContent=form.dataset.sent;
    } catch {showError();}
    finally{button.disabled=false;}
  });
