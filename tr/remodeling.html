@@ -479,7 +479,6 @@ display:grid;place-items:center;position:absolute;z-index:3;left:0;top:2%;width:
           if (response.ok) {
             success.style.display = 'block';
             form.reset();
-            setTimeout(() => success.style.display = 'none', 5000);
           }
         } catch (err) {
           document.getElementById('form-error').hidden = false;
