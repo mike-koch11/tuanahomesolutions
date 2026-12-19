@@ -19,9 +19,21 @@
    if (button.disabled) return;
    button.disabled=true;status.textContent=form.dataset.sending;
    try {
-     const response=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
+     const submitted=new FormData(form);
+     const response=await fetch(form.action,{method:'POST',body:submitted,headers:{Accept:'application/json'}});
      const result=await response.json().catch(()=>null);
      if (!response.ok || !result || result.errors || result.ok===false) throw Error('Submission not confirmed');
+     // Email delivery was confirmed. CRM sync is separate and idempotent.
+     const payload=JSON.stringify(Object.fromEntries(submitted));
+     // Keep email success independent from any CRM outage.
+     try {
+       const sync=async()=>fetch('/api/investor-intake',{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:true,signal:AbortSignal.timeout(6500)});
+       let synced=false;
+       for(let attempt=0;attempt<2&&!synced;attempt++){
+         try {const r=await sync();synced=r.ok&&(await r.json()).ok===true;if(r.status>=400&&r.status<500)break;} catch {/* Retry a temporary interruption once. */}
+       }
+       if(!synced)console.warn('Inquiry emailed; CRM sync not confirmed. Tuana can reconcile from email.');
+     }catch{/* Existing email delivery remains confirmed. */}
      form.reset();details.open=false;status.textContent=form.dataset.sent;
    } catch {showError();}
    finally{button.disabled=false;}
