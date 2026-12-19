@@ -10,7 +10,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
   <link rel="icon" href="https://static.wixstatic.com/media/1df29c_fe2f57ca298d4d35bf0a8bcefc9378db~mv2.png" type="image/png">
-<link rel="canonical" href="https://www.tuanahomesolutions.com/gallery">
 <meta name="robots" content="index,follow">
 <meta property="og:url" content="https://www.tuanahomesolutions.com/gallery">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.tuanahomesolutions.com/#organization", "name": "Tuana Home Solutions", "url": "https://www.tuanahomesolutions.com/", "email": "mike@tuanahomesolutions.com", "description": "Kitchen, bathroom and full home remodeling for homeowners and real estate investors in Dallas–Fort Worth, Texas.", "areaServed": {"@type": "Place", "name": "Dallas–Fort Worth, Texas"}}, {"@type": "WebSite", "@id": "https://www.tuanahomesolutions.com/#website", "url": "https://www.tuanahomesolutions.com/", "name": "Tuana Home Solutions", "publisher": {"@id": "https://www.tuanahomesolutions.com/#organization"}}]}</script>
@@ -99,7 +98,14 @@ display:grid;place-items:center;position:absolute;z-index:3;left:0;top:2%;width:
 #przoom button{background:transparent;border:none;min-width:42px;min-height:44px;font-size:22px}
 #przoom span{flex:1;text-align:center;font-size:13px}
 @media(max-width:720px){#prgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.prcontrols>*{flex:1 1 auto}#prgrid .duo{grid-template-columns:1fr}#prgrid span{font-size:11px;left:4px;bottom:4px}#przoom>div{gap:2px}}
-</style></head>
+</style><link rel="canonical" href="https://www.tuanahomesolutions.com/gallery">
+<link rel="alternate" hreflang="en" href="https://www.tuanahomesolutions.com/gallery">
+<link rel="alternate" hreflang="tr" href="https://www.tuanahomesolutions.com/tr/gallery">
+<link rel="alternate" hreflang="es" href="https://www.tuanahomesolutions.com/es/gallery">
+<link rel="alternate" hreflang="x-default" href="https://www.tuanahomesolutions.com/gallery">
+<link rel="stylesheet" href="/site-language.css">
+<script defer src="/site-language.js"></script>
+</head>
 <body>
 
   <!-- ═══ HEADER ═══ -->
@@ -116,12 +122,12 @@ display:grid;place-items:center;position:absolute;z-index:3;left:0;top:2%;width:
         <ul class="nav-links">
           <li><a href="/">Home</a></li>
           <li><a href="/about">About</a></li>
-          <li><a href="/#services">Our Services</a></li>
+          <li><a href="/remodeling#services">Our Services</a></li>
           <li><a href="/gallery" class="active">Gallery</a></li>
-          <li><a href="/investors">Investors</a></li><li><a href="/#contact">Contact Us</a></li>
+          <li><a href="/investors">Investors</a></li><li><a href="/remodeling#contact">Contact Us</a></li>
         </ul>
-        <a href="/#contact" class="btn btn-gold nav-cta">Free Consultation</a>
-        <button class="nav-hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <a href="/remodeling#contact" class="btn btn-gold nav-cta">Free Consultation</a>
+        <details class="ths-languages"><summary aria-label="Language">EN · English</summary><div><a href="/gallery" hreflang="en" lang="en" data-site-language="en" aria-current="page">English</a><a href="/tr/gallery" hreflang="tr" lang="tr" data-site-language="tr">Türkçe</a><a href="/es/gallery" hreflang="es" lang="es" data-site-language="es">Español</a></div></details><button class="nav-hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
           <span></span><span></span><span></span>
         </button>
       </nav>
@@ -129,10 +135,10 @@ display:grid;place-items:center;position:absolute;z-index:3;left:0;top:2%;width:
     <div class="mobile-menu" id="mobile-menu">
       <a href="/">Home</a>
       <a href="/about">About</a>
-      <a href="/#services">Our Services</a>
+      <a href="/remodeling#services">Our Services</a>
       <a href="/gallery">Gallery</a><a href="/investors">Investors</a>
-      <a href="/#contact">Contact Us</a>
-      <a href="/#contact" class="btn btn-gold">Free Consultation</a>
+      <a href="/remodeling#contact">Contact Us</a>
+      <a href="/remodeling#contact" class="btn btn-gold">Free Consultation</a>
     </div>
   </header>
 
@@ -287,13 +293,13 @@ display:grid;place-items:center;position:absolute;z-index:3;left:0;top:2%;width:
 
         <div style="text-align:center;margin-top:64px;">
           <p style="color:var(--gray);margin-bottom:24px;">Ready to start your own transformation?</p>
-          <a href="/#contact" class="btn btn-gold">Get a Free Consultation</a>
+          <a href="/remodeling#contact" class="btn btn-gold">Get a Free Consultation</a>
         </div>
 
       </div>
     </section>
 
-<section class="seo-band"><div class="container"><h2>Discuss a Similar Renovation</h2><p>Tell us which photos interest you, the city where your property is located and the changes you have in mind.</p><a href="/#contact" class="btn btn-gold">Request a Consultation</a></div></section>
+<section class="seo-band"><div class="container"><h2>Discuss a Similar Renovation</h2><p>Tell us which photos interest you, the city where your property is located and the changes you have in mind.</p><a href="/remodeling#contact" class="btn btn-gold">Request a Consultation</a></div></section>
   </main>
 
   <!-- Lightbox -->
@@ -318,9 +324,9 @@ display:grid;place-items:center;position:absolute;z-index:3;left:0;top:2%;width:
           <ul>
             <li><a href="/">Home</a></li>
             <li><a href="/about">About Us</a></li>
-            <li><a href="/#services">Our Services</a></li>
+            <li><a href="/remodeling#services">Our Services</a></li>
             <li><a href="/gallery">Gallery</a></li>
-            <li><a href="/investors">Investors</a></li><li><a href="/#contact">Contact Us</a></li>
+            <li><a href="/investors">Investors</a></li><li><a href="/remodeling#contact">Contact Us</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -389,7 +395,7 @@ controls[0].onclick=()=>displayCase(-1);controls[1].onclick=()=>displayCase(1);c
 const $=s=>document.querySelector(s);
 const labels={all:['All Projects','Tüm projeler'],kitchen:['Kitchens','Mutfak'],bathroom:['Bathrooms','Banyo'],whole:['Full Home Remodeling','Komple ev yenileme'],living:['Living Spaces','Yaşam alanları'],floors:['Flooring & Stairs','Zemin ve merdiven'],wood:['Custom Carpentry','Özel ahşap işleri'],outside:['Exteriors','Dış mekân'],additions:['Room Additions','Oda eklemeleri'],roof:['Roofing','Çatı'],water:['Water Damage','Su hasarı'],pairs:['Before & After','Öncesi ve sonrası'],ideas:['Design Inspiration','Tasarım fikirleri']};
 const turkish='Yüksek tavanlı salon ve koyu şömine|Ahşap tavan altında gömme raflar|Koyu korkuluklu merdiven sahanlığı|Taş kaplama şömine|Koyu ahşap zemin ve yeni aydınlatma|Yuvarlak aynalı çift lavabo|Kontrast renkli adaya sahip açık mutfak|Girişten salona kesintisiz zemin|Ahşap kirişli aydınlık salon|Beyaz seramik ve cam duşakabin|Cam duşakabin yanında lavabo dolabı|Altıgen yer karoları ve küvet|Beyaz adalı aydınlık mutfak|Bahçe havuzu ve teras|Geniş cam kapılı yemek alanı|Aydınlatmalı kapalı teras|Meşe dolaplar ve yan yüzeyleri kaplı ada|Siyah armatürlü duş|İki kat yüksekliğinde salon ve taş şömine|Çatı katında dinlenme alanı'.split('|');
-let tr=new URLSearchParams(location.search).get('lang')==='tr',active='all';
+let tr=false,active='all';
 const translate=(s,t)=>{const e=$(s);if(!e)return;e.dataset.en??=e.innerHTML;e.innerHTML=tr?t:e.dataset.en};
 const matches=(e,k)=>k==='all'||(k==='ideas'?e.dataset.stage==='concept':k==='pairs'?!!e.querySelector('ths-photo'):e.dataset.tags.split(' ').includes(k));
 function renderGallery(){
@@ -411,7 +417,7 @@ for(const [k,v] of Object.entries(labels)){
 if(k!=='whole'&&!all.some(e=>matches(e,k)))continue;
 const b=document.createElement('button');b.textContent=v[+tr];b.setAttribute('aria-pressed',String(k===active));b.onclick=()=>{active=k;renderGallery();$('#choices [aria-pressed=true]').focus({preventScroll:true})};$('#choices').append(b)}
 }
-$('#lang').onclick=()=>{tr=!tr;renderGallery()};
+$('#lang').hidden=true;
 $('.page-hero p').addEventListener('click',e=>{if(e.target.closest('a')){active='ideas';renderGallery()}});
 renderGallery();
 ;(()=>{
@@ -436,7 +442,7 @@ function paint(){
  const j=+key,k=rooms[j];if(type.value!=='all'&&+type.value!==k)continue;
  const b=document.createElement('button'),img=new Image(),caption=document.createElement('span');
  const name=k===5?[cats()[2],cats()[1],T('Pool','Havuz')][Math.floor((j-122)/2)]+' · '+(j%2?T('After','Sonrası'):T('Before','Öncesi')):cats()[k];
- img.alt=names[id]+' · '+name;img.src=src;caption.textContent=name;caption.setAttribute('aria-hidden','true');b.append(img,caption);
+ img.alt=names[id]+' · '+name;img.src=/^(?:https?:|data:|\/)/.test(src)?src:'/'+src;caption.textContent=name;caption.setAttribute('aria-hidden','true');b.append(img,caption);
  b.onclick=()=>{view(list.indexOf(b));zoom.showModal()};list.push(b);
  if(k===5&&j%2===0){row=document.createElement('div');row.className='duo';grid.append(row)}
  (k===5?row:grid).append(b)
