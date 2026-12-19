@@ -34,3 +34,15 @@
 .ip-short-link a,.ip-hero-link a {font-weight:600;color:#183b33}
 @media(max-width:760px){.ip-heading{gap:14px}.ip-grid,.ip-check-grid{grid-template-columns:minmax(0,1fr)}#investor-intake{padding:16px}.ip-details>summary{padding:16px}.ip-panel{padding:14px 12px 17px}.ip-field input,.ip-field select,.ip-field textarea{font-size:16px}}
 @media print{.ip-section,.ip-short-link,.ip-hero-link{display:none!important}}
+/* Unified investor inquiry */
+.ip-section {position:relative}
+.ip-anchor {position:absolute;top:0;scroll-margin-top:22px}
+.ip-card {max-width:1060px;margin:auto;background:#faf8f3;border:1px solid #c6bfae}
+#investor-intake {padding:26px}
+#investor-intake .ip-details {margin:0 0 22px}
+.ip-detail-body {padding:20px 20px 0}
+.ip-privacy {margin-top:18px}
+.ip-offline {border-top:1px solid #d2caba;padding:16px 26px;margin:0;font-size:13px;max-width:none}
+.ip-submit {text-decoration:none}
+@media(max-width:760px){#investor-intake{padding:16px}.ip-detail-body{padding:14px 12px 0}.ip-offline{padding:14px 16px}}
+
