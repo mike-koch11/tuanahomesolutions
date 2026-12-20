@@ -1,0 +1,23 @@
+#myT{width:min(920px,95vw);max-height:92dvh;border:0;padding:0;margin:auto;color:#173d34;background:#faf9f4;box-shadow:0 16px 70px #001c1844;border-radius:14px;font:15px/1.55 Inter,Arial,sans-serif;text-align:left}
+#myT::backdrop{background:#092b24cc}
+#myT *{box-sizing:border-box}
+#myT .mast{background:#133b32;color:#fff;padding:22px 5%}
+#myT h2{font:36px Georgia;margin:0;color:inherit}
+#myT h3{font:25px Georgia;color:#16382f;margin:0 0 12px}
+#myT small{display:block;font:13px/1.6 Arial;letter-spacing:0;color:inherit}
+#myT .inner{padding:20px 5% 32px}
+#myT button,#myT a,.myOpen,#folio .myOpen,#tour .myOpen{display:inline-block;width:auto;cursor:pointer;background:white;color:#143b33;border:1px solid #d5ded7;border-radius:7px;font:600 14px/1.4 Arial;padding:10px 14px;text-decoration:none}
+#myT button:disabled{opacity:.5}
+#myT .main,#myT button[aria-pressed=true],#myT button:hover,.myOpen,#folio .myOpen{background:#143b33;color:white}
+#myT .rowT{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:15px}
+#myT .itemT{padding:14px;background:white;margin:10px 0;border:1px solid #dedfd5;border-radius:10px;overflow-wrap:anywhere}
+#myT .picsT{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(155px,100%),1fr));gap:12px}
+#myT .picsT img{display:block;height:145px;width:100%;object-fit:contain;background:#e9eee8;margin-bottom:8px}
+#myT .picsT button{width:100%;margin-bottom:4px}
+#myT input{padding:11px;border:1px solid #abc2b6;border-radius:6px;max-width:100%;font-size:16px}
+#myT .moneyT{color:#815d20;font-size:20px;font-weight:bold}
+#myT [role=status]{color:#943f17}
+#myT progress{display:block;width:100%;accent-color:#1b5342;margin:10px 0}
+#myT [hidden]{display:none!important}
+body:has(#myT[open]){overflow:hidden}
+@media print{.myOpen,#myT{display:none!important}}

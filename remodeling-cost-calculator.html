@@ -133,6 +133,7 @@ const groupsToCheck=[[1,2,3,4,5,6,7,8,144,145],[25,26,27,39,40,171],[28,30,165,1
 
 function render(){
 $('hero').innerHTML='<small style="color:#ebce99;letter-spacing:2px">DALLAS – FORT WORTH &nbsp; / &nbsp; USD</small><h1>'+tr('Tadilatım ne kadara mal olur?','What will my remodel cost?','¿Cuánto costará mi remodelación?')+'</h1>'+btn(tr('Oda oda planla','Plan by room','Planear por habitación'),'selectRoom(a,true)',pick||a?'on':'')+btn(tr('İşleri tek tek seç','Choose individual services','Elegir trabajos uno por uno'),'selectRoom(0)',!pick&&!a?'on':'')
+$('hero').insertAdjacentHTML('beforeend',' <button class="myOpen" onclick="myTuana(1)">My Tuana ↗</button>')
 let r=room()
 $('top').innerHTML='<div class=rooms>'+R.map((v,j)=>btn(j?esc(title(v)):tr("İşleri tek tek seç","Choose individual services","Elegir trabajos uno por uno"), 'selectRoom('+j+')',!pick&&a===j?'on':'')).join('')+'</div>'+(pick?'<h2 style="margin-top:20px">'+tr('Hangi alanı ekleyelim?','Which space would you like to add?','¿Qué espacio desea agregar?')+'</h2><small>'+concept()+'</small><div class=grid>'+types[L].slice(1).map((n,j)=>btn(photo(j)+'<span>'+String(j+1).padStart(2,'0')+'</span>'+n,'create('+(j+1)+')')).join('')+'</div>':(a?measureBox(r)+starterBox():'')+compareLook()+'<input class=wide id=q type=search value="'+esc(search)+'" placeholder="'+tr('350 iş içinde ara','Search 350 services','Buscar entre 350 servicios')+'" oninput="search=this.value;catalog()">')
 $('tools').innerHTML='<div class=row><h2>'+tr('Projem','My project','Mi proyecto')+'</h2>'+btn(tr('Temizle','Clear','Borrar'),'resetAll()','link')+'</div><label>'+tr('Hedef bütçe · isteğe bağlı','Target budget · optional','Presupuesto · opcional')+' <input style="width:115px" type=number min=0 placeholder="USD" value="'+(budget||'')+'" oninput="budget=Math.max(0,+this.value);totals()"></label>'
@@ -197,4 +198,10 @@ const requestLang=['tr','en','es'].indexOf(new URLSearchParams(location.search).
 language(L)
 const requestedRoom=Number(new URLSearchParams(location.search).get('room'));
 if([1,2,3,4,5,6,7,10,11,14,15].includes(requestedRoom)&&R.length===1&&!R[0].k&&!Object.keys(R[0].items).length)create(requestedRoom)
-</script></html>
+
+window.plannerT={take:()=>({R:structuredClone(R),budget,total:sum(rows())}),load:p=>{
+ if(rows().length&&!confirm(tr('Mevcut taslak değiştirilsin mi?','Replace current draft?','¿Reemplazar el borrador actual?')))return false;
+ R=structuredClone(p.R);budget=p.budget;fold.clear();selectRoom(R.length-1);return true
+}};
+try{let id=new URLSearchParams(location.search).get('plan'),p=JSON.parse(localStorage.myTuanaV1).plans.find(v=>v.id===id);if(p)plannerT.load(p)}catch{}
+</script><link rel="stylesheet" href="/my-tuana.css"><script defer src="/my-cloud.js"></script><script defer src="/my-tuana.js"></script></html>
