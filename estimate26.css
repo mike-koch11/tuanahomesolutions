@@ -1,0 +1,7 @@
+#plan26{border:1px solid #d6ded6;background:#f7f6ef;padding:clamp(16px,3vw,40px);border-radius:14px;margin:0 auto 56px;color:#173b34}
+#plan26 .pick26{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+#plan26 label{font:600 15px/1.6 Inter,Arial,sans-serif;color:inherit;min-width:0}
+#plan26 [hidden]{display:none}
+#plan26 select,#plan26 input{box-sizing:border-box;width:100%;min-width:0;background:#fff;color:#163930;font:400 16px/1.4 Inter,Arial,sans-serif;border:1px solid #acb9ae;padding:12px 8px;border-radius:6px;margin:6px 0}
+#plan26 output{margin:16px 0 8px;font:500 clamp(21px,3vw,38px)/1.2 Georgia,serif;overflow-wrap:anywhere}
+#plan26 small{font-size:14px}#plan26 p{font-size:16px;color:#40584d}
