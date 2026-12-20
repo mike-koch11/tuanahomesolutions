@@ -33,7 +33,7 @@ function renderAuth(){
  const submit=el("button","primary",busy?u().busy:mode==="login"?u().login:u().activate);submit.type="submit";submit.disabled=busy;form.append(submit);
  form.addEventListener("submit",async e=>{e.preventDefault();if(busy)return;const fd=new FormData(form),op=mode==="login"?"login":"register";if(op==="register"&&fd.get("password")!==fd.get("confirm")){err="confirmError";renderAuthError();return}busy=true;err="";submit.disabled=true;submit.textContent=u().busy;renderAuthError();try{const r=await request({op,email:fd.get("email"),password:fd.get("password"),code:fd.get("code")||undefined});if(r.ok&&r.snapshot){setData(r);render()}else{err=r.error==="rate-limit"?"limit":r.error==="unavailable"?"unavailable":r.error==="activation"?"activation":r.error==="invalid"?"invalid":"credentials";renderAuthError();}}catch{err="unavailable";renderAuthError()}finally{busy=false;submit.disabled=false;submit.textContent=mode==="login"?u().login:u().activate;form.querySelectorAll("input[type=password]").forEach(n=>n.value="");}});
  const error=el("p","error");error.id="auth-error";error.setAttribute("role","alert");
- attach(card,form,error,btn(mode==="login"?u().newAccount:u().back,()=>{mode=mode==="login"?"register":"login";err="";render()},"text-link"),el("p","support",u().support));root.replaceChildren(card);renderAuthError();
+ attach(card,form,error,btn(mode==="login"?u().newAccount:u().back,()=>{mode=mode==="login"?"register":"login";err="";render()},"text-link"),el("p","support",u().support));if(mode==="login")form.after(document.createElement("tuana-access"));root.replaceChildren(card);renderAuthError();
 }
 function renderAuthError(){const node=document.getElementById("auth-error");if(node)node.textContent=err?(u()[err]||t()[err]||t().unavailable):""}
 function dataRows(keys,h,percentKeys=[]){const grid=el("div","fields");for(const k of keys){const v=percentKeys.includes(k)?percent(h[k]):money(h[k]);attach(grid,attach(el("div","datum"),el("span","",t()[k]+(k==="tax"&&h.taxYear?" ("+h.taxYear+")":"")),el("strong","",v)))}return grid}
@@ -66,6 +66,7 @@ function render(){
  for(const l of ["en","tr","es"]){const b=btn(l.toUpperCase(),()=>{lang=l;render()},l===lang?"chosen":"");b.setAttribute("aria-pressed",String(l===lang));controls.append(b)}
  if(current){controls.append(btn(t().refresh,()=>refresh(),"secondary"));controls.append(btn(t().signOut,async()=>{if(busy)return;busy=true;const result=await request({op:"logout"}).catch(()=>null);busy=false;if(!result?.ok){alert(t().unavailable);return}current=null;mode="login";err="";render()},"secondary"))}
  document.getElementById("home-link").textContent=u().home;
- if(current)renderDashboard();else renderAuth()
+ if(current){renderDashboard();const access=document.createElement("tuana-access");access.setAttribute("link","");root.prepend(access)}else renderAuth()
 }
 render();refresh(true);
+

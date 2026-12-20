@@ -1,3 +1,4 @@
+const bridge=require("../server/bridge.cjs");
 // Public project URL + publishable key only. The project service role and CRM
 // publication key never enter the website repository or visitor's browser.
 const PROJECT = "https://taumjnvcmtekrebmgsyd.supabase.co";
@@ -20,6 +21,7 @@ module.exports=async function handler(req,res){
   if(!PROJECT.startsWith("https://")||PUBLIC_KEY.startsWith("__"))return reply(res,{error:"unavailable"},503);
   if(req.method==="GET"){
    const token=session(req);if(!token)return reply(res,{error:"sign-in"},401);
+   if(token.startsWith("p_")){try{return reply(res,await bridge({scope:"investor",step:"snapshot",token}))}catch{return reply(res,{error:"sign-in"},401)}}
    const r=await sendEdge({op:"data"},token);
    if(!r.ok){if(r.status===401||r.status===403)res.setHeader("Set-Cookie",cookie("",0));return reply(res,{error:r.status===401||r.status===403?"sign-in":"unavailable"},r.status===401||r.status===403?401:503);}
    return reply(res,{snapshot:r.data.snapshot,updatedAt:r.data.updatedAt});
@@ -31,7 +33,7 @@ module.exports=async function handler(req,res){
   if(!b||typeof b!=="object"||Array.isArray(b)||JSON.stringify(b).length>4096)return reply(res,{error:"invalid"},400);
   if(b.op==="logout"){
    const token=session(req);res.setHeader("Set-Cookie",cookie("",0));
-   if(token)await remote("/auth/v1/logout?scope=local",{},token).catch(()=>null);
+   if(token.startsWith("p_"))await bridge({scope:"investor",step:"end",token}).catch(()=>null);else if(token)await remote("/auth/v1/logout?scope=local",{},token).catch(()=>null);
    return reply(res,{ok:true});
   }
   if(!["login","register"].includes(b.op))return reply(res,{error:"invalid"},400);
@@ -52,3 +54,4 @@ module.exports=async function handler(req,res){
   return reply(res,{snapshot:access.data.snapshot,updatedAt:access.data.updatedAt});
  }catch{return reply(res,{error:"unavailable"},503)}
 };
+

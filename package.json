@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@simplewebauthn/server": "^13.2.2",
+    "jose": "^6.3.1"
+  }
+}
