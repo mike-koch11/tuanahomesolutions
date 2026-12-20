@@ -195,4 +195,6 @@ try{let o=JSON.parse(localStorage.getItem('tuanaRooms1'));if(o){R=o.R;budget=o.b
 function language(l){L=l;$('lang').setAttribute('aria-label',tr('Dil','Language','Idioma'));for(let b of $('lang').children)b.setAttribute('aria-pressed',String(b.lang===['tr','en','es'][L]));document.documentElement.lang=['tr','en','es'][L];localized();search='';msg='';render()}
 const requestLang=['tr','en','es'].indexOf(new URLSearchParams(location.search).get('lang'));if(requestLang>=0)L=requestLang;else if(location.protocol==='https:'&&!R.some(r=>Object.keys(r.items).length))L=1;
 language(L)
+const requestedRoom=Number(new URLSearchParams(location.search).get('room'));
+if([1,2,3,4,14,15].includes(requestedRoom)&&R.length===1&&!R[0].k&&!Object.keys(R[0].items).length)create(requestedRoom)
 </script></html>

@@ -105,7 +105,7 @@ display:grid;place-items:center;position:absolute;z-index:3;left:0;top:2%;width:
 <link rel="alternate" hreflang="x-default" href="https://www.tuanahomesolutions.com/gallery">
 <link rel="stylesheet" href="/site-language.css">
 <script defer src="/site-language.js"></script>
-</head>
+<link rel="stylesheet" href="/portfolio.css"><script defer src="/portfolio.js"></script></head>
 <body>
 
   <!-- ═══ HEADER ═══ -->
@@ -158,12 +158,7 @@ display:grid;place-items:center;position:absolute;z-index:3;left:0;top:2%;width:
     <section class="gallery-page">
       <div class="container">
 
-        <section id="homes" aria-labelledby="homesHeading">
-<div class="prtop"><div><small>DFW   /   TUANA HOME SOLUTIONS</small><h2 id="homesHeading"></h2></div><a href="#work" id="prskip"></a></div>
-<div class="prcontrols"><select id="prhome"></select><select id="prtype"></select><button id="prnext"></button></div>
-<p id="prnote"></p><div id="prgrid" aria-live="polite"></div>
-<dialog id="przoom"><div><button>←</button><span></span><button>→</button><button>×</button></div><img alt=""></dialog></section>
-<div id="work"><div id="choices" role="group" aria-label="Galeri filtreleri"></div><p id="count" aria-live="polite"></p>
+        <section id="homes"><div id="folio"></div><dialog id="tour"></dialog></section><div id="work"><div id="choices" role="group" aria-label="Galeri filtreleri"></div><p id="count" aria-live="polite"></p>
 <article id="feature"><div><small>ÖNE ÇIKAN PROJE · FAIRVIEW, TX</small><h2>Komple ev yenileme</h2><p>4.416 ft² · 150.000 $ tadilat bütçesi · 10 hafta</p></div><a href="/yatirimci">Projeyi inceleyin →</a></article>
 <h2 id="pairs">Öncesi ve Sonrası</h2></div>
 <div class="gallery-grid" id="gallery-grid">
@@ -420,55 +415,6 @@ const b=document.createElement('button');b.textContent=v[+tr];b.setAttribute('ar
 $('#lang').hidden=true;
 $('.page-hero p').addEventListener('click',e=>{if(e.target.closest('a')){active='ideas';renderGallery()}});
 renderGallery();
-;(()=>{
-const [names,notes,rooms]=[["Colleyville", "Dallas I", "Lewisville", "Dallas II", "Fairview", "Plano I", "McKinney", "Benbrook", "Heath", "Garland I", "Denton", "Garland II", "Plano II"], [["Ada etraf\u0131ndaki gri dolaplar ve beyaz duvarlar, salondaki y\u00fcksek pencerelerden gelen \u0131\u015f\u0131\u011f\u0131 mutfa\u011fa ta\u015f\u0131yor.", "Gray cabinetry frames the island. Tall living room windows bring daylight into the open interior."], ["Beyaz dolaplar\u0131n aras\u0131ndaki koyu renkli tezg\u00e2h, mutfa\u011f\u0131n iki yan\u0131n\u0131 da belirginle\u015ftiriyor.", "Dark counters trace both sides of the kitchen against white cabinets."], ["Mutfakta pencereli evye k\u00f6\u015fesi ve oturma alan\u0131na a\u00e7\u0131lan geni\u015f ge\u00e7i\u015f \u00f6ne \u00e7\u0131k\u0131yor.", "A window above the sink and a wide opening toward the living area define the kitchen."], ["Ah\u015fap tavan ve koyu renkli pencere \u00e7er\u00e7eveleri, a\u00e7\u0131k renkli salonun en belirgin detaylar\u0131.", "A wood ceiling and dark window frames give the bright living room its character."], ["Giri\u015fte k\u0131vr\u0131lan merdiven, ah\u015fap zemin ve arka bah\u00e7eye uzanan g\u00f6r\u00fc\u015f hatt\u0131 ayn\u0131 karede bulu\u015fuyor.", "From the entry, the curved staircase frames a view across the wood floor toward the backyard."], ["Ta\u015f \u015f\u00f6mine duvar\u0131 salonun odak noktas\u0131. Mutfakta geni\u015f ada, \u00e7al\u0131\u015fma ve oturma alanlar\u0131n\u0131 bir araya getiriyor.", "A stone fireplace anchors the living room. A generous kitchen island combines prep space and seating."], ["Salon, ana banyo ve havuz teras\u0131ndaki de\u011fi\u015fimi g\u00f6rmek i\u00e7in \u00d6ncesi ve sonras\u0131 se\u00e7ene\u011fini kullan\u0131n.", "Choose Before & after to compare the living room, primary bath and pool deck."], ["Bu yat\u0131r\u0131m evinin plan\u0131n\u0131 Tuana tasarlad\u0131 ve t\u00fcm tadilat\u0131 \u00fcstlendi. Mutfakla salon aras\u0131ndaki ta\u015f\u0131y\u0131c\u0131 duvar\u0131 kald\u0131rd\u0131k. Al\u00e7ak salon d\u00f6\u015femesini betonla di\u011fer odalarla ayn\u0131 seviyeye getirdik. Ana banyadaki b\u00f6lmeleri a\u00e7t\u0131k. \u0130ki banyolu evi, her yatak odas\u0131na \u00f6zel birer banyo ve misafirler i\u00e7in ayr\u0131 bir tuvalet olacak \u015fekilde yeniden d\u00fczenledik.", "Tuana designed and built this renovation for an investor preparing to resell. We removed the load-bearing wall between the kitchen and living room and raised the sunken floor with concrete. We opened up the primary bath and reworked the two-bath layout into three en suite bathrooms and a guest powder room."], ["Mutfak adas\u0131ndan yemek alan\u0131na ve \u015f\u00f6mineye kadar a\u00e7\u0131k bir g\u00f6r\u00fc\u015f hatt\u0131 var. Ana banyoda ba\u011f\u0131ms\u0131z k\u00fcvet ile cam du\u015f yan yana.", "The island looks across the dining space toward the fireplace. In the primary bath, a freestanding tub sits beside a glass shower."], ["Ah\u015fap zemin, beyaz dolapl\u0131 mutfa\u011f\u0131 yemek alan\u0131na ba\u011fl\u0131yor. Banyoda duvar karolar\u0131 ve yuvarlak ayna \u00f6ne \u00e7\u0131k\u0131yor.", "Wood flooring connects the white kitchen to the dining space. A round mirror and patterned wall tile draw the eye in the bath."], ["Sat\u0131\u015f i\u00e7in yeniledi\u011fimiz evde salonun koyu tavan kiri\u015fleriyle mutfak adas\u0131 ayn\u0131 renk kontrast\u0131n\u0131 ta\u015f\u0131yor.", "In this renovation for resale, the dark kitchen island echoes the exposed beams in the living room."], ["Sat\u0131\u015fa haz\u0131rlanan evde mutfak adas\u0131, a\u00e7\u0131k ya\u015fam alan\u0131yla \u00e7al\u0131\u015fma b\u00f6l\u00fcm\u00fcn\u00fcn s\u0131n\u0131r\u0131n\u0131 \u00e7iziyor.", "In this home renovated for resale, the kitchen island separates the prep area from the open living space."], ["Bu yat\u0131r\u0131m projesinde mutfa\u011f\u0131n bah\u00e7eye bakan evyesini ve iki farkl\u0131 banyo d\u00fczenini yak\u0131ndan inceleyebilirsiniz.", "This renovation for resale features a kitchen sink overlooking the yard and two distinct bathroom layouts."]], [0, 0, 0, 0, 0, 0, 2, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 4, 4, 4, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 4, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 4, 4, 0, 0, 0, 1, 1, 1, 2, 2, 2, 2, 3, 4, 4, 0, 0, 0, 1, 1, 1, 2, 2, 3, 3, 4, 4, 0, 0, 0, 0, 1, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 5, 5, 5, 5]];
-const get=id=>document.getElementById(id),home=get('prhome'),type=get('prtype'),grid=get('prgrid'),zoom=get('przoom'),buttons=zoom.querySelectorAll('button'),cache=new Map(),T=(en,turk)=>tr?turk:en;
-const projectKey=new URLSearchParams(location.search).get('project');
-let id=projectKey!==null && projectKey!=='' && Number.isInteger(+projectKey) && +projectKey>=0 && +projectKey<=12 ? +projectKey : projectKey==='mckinney'?6:7,seq=0,list=[],pos=0;
-const cats=()=>T(['Kitchen','Bathroom','Living & dining','Rooms','Exterior','Before & after'],['Mutfak','Banyo','Yaşam ve yemek alanı','Odalar','Dış mekân','Öncesi ve sonrası']);
-function view(i){
- pos=(i+list.length)%list.length;
- const img=list[pos].querySelector('img');
- zoom.querySelector('img').src=img.src;zoom.querySelector('img').alt=img.alt;
- zoom.querySelector('span').textContent=img.alt+' · '+(pos+1)+' / '+list.length;
-}
-buttons[0].onclick=()=>view(pos-1);buttons[1].onclick=()=>view(pos+1);buttons[2].onclick=()=>zoom.close();
-zoom.onkeydown=e=>{if(e.key==='ArrowLeft')view(pos-1);if(e.key==='ArrowRight')view(pos+1)};
-zoom.onclick=e=>{if(e.target===zoom)zoom.close()};
-function paint(){
- const data=cache.get(id);if(!data)return;
- list=[];grid.replaceChildren();let row;
- for(const [key,src] of Object.entries(data)){
- const j=+key,k=rooms[j];if(type.value!=='all'&&+type.value!==k)continue;
- const b=document.createElement('button'),img=new Image(),caption=document.createElement('span');
- const name=k===5?[cats()[2],cats()[1],T('Pool','Havuz')][Math.floor((j-122)/2)]+' · '+(j%2?T('After','Sonrası'):T('Before','Öncesi')):cats()[k];
- img.alt=names[id]+' · '+name;img.src=/^(?:https?:|data:|\/)/.test(src)?src:'/'+src;caption.textContent=name;caption.setAttribute('aria-hidden','true');b.append(img,caption);
- b.onclick=()=>{view(list.indexOf(b));zoom.showModal()};list.push(b);
- if(k===5&&j%2===0){row=document.createElement('div');row.className='duo';grid.append(row)}
- (k===5?row:grid).append(b)
- }
-}
-async function showProject(keep=false){
- const version=++seq,current=id,choice=keep?type.value:'all';
- get('homesHeading').textContent=T('13 homes · 161 photos','13 ev · 161 fotoğraf');
- get('prskip').textContent=T('Before & after ↓','Öncesi ve sonrası ↓');
- get('prnext').textContent=T('Next home →','Sonraki ev →');
- home.setAttribute('aria-label',T('Project','Proje'));type.setAttribute('aria-label',T('Room','Oda'));
- buttons.forEach((b,i)=>b.setAttribute('aria-label',T(['Previous','Next','Close'],['Önceki','Sonraki','Kapat'])[i]));
- home.replaceChildren(...names.map((s,i)=>new Option(s+'  ·  '+counts[i],i)));home.value=id;
- type.replaceChildren(new Option(T('All photos','Tüm fotoğraflar'),'all'));
- cats().forEach((s,i)=>{if(groups[id].includes(i))type.add(new Option(s,i))});type.value=choice||'all';
- get('prnote').textContent=notes[id][tr?0:1];
- grid.textContent=T('Loading photos…','Fotoğraflar yükleniyor…');
- try{
- if(!cache.has(current)){const r=await fetch('/dfw-'+String(current).padStart(2,'0')+'.txt');if(!r.ok)throw Error();const data=await r.json();if(current===6){for(let I=1;I<=9;I++)data[127+I]='mckinney-extra-%20-%20'+I+'.jpeg';}if(current===4){for(let n=1;n<=8;n++)data[136+n]='fairview-local%20-%20'+n+'.jpeg';}if(current===5){for(let n=1;n<=7;n++)data[144+n]='plano-i%20-%20'+n+'.jpeg';}if(current===3){for(let n=1;n<=9;n++)data[151+n]='dallas-ii%20-%20'+n+'.jpeg';}if(Object.keys(data).length!==counts[current])throw Error();cache.set(current,data)}
- if(version===seq)paint()
- }catch{if(version===seq){const retry=document.createElement('button');retry.textContent=T('Try loading photos again','Fotoğrafları tekrar yükle');retry.onclick=()=>showProject(true);grid.replaceChildren(retry)}}
-}
-const counts=[8, 5, 4, 6, 10, 5, 10, 15, 14, 13, 13, 12, 13],groups=[[0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 4], [0, 1, 2, 3, 4], [1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 3, 4, 5], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4]];
-Object.assign(rooms,{128:1,129:1,130:1,131:3,132:0,133:2,134:1,135:1,136:1});counts[6]=19;Object.assign(rooms,{137:2,138:2,139:1,140:1,141:3,142:2,143:3,144:3});counts[4]=18;Object.assign(rooms,{145:2,146:1,147:4,148:1,149:1,150:1,151:0});Object.assign(rooms,{152:4,153:2,154:3,155:0,156:2,157:1,158:1,159:3,160:1});counts[3]=15;counts[5]=12;[0,1,2,4].forEach(k=>{if(!groups[5].includes(k))groups[5].push(k)});[1,2,3].forEach(k=>{if(!groups[4].includes(k))groups[4].push(k)});if(!groups[6].includes(2))groups[6].push(2);if(!groups[6].includes(3))groups[6].push(3);home.onchange=()=>{id=+home.value;showProject()};type.onchange=paint;get('prnext').onclick=()=>{id=(id+1)%names.length;showProject()};
-get('lang').addEventListener('click',()=>showProject(true));showProject()
-})();
 </script>
   <style>
     @keyframes fadeIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
