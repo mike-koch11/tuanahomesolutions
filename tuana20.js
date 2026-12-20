@@ -57,7 +57,7 @@ if(form){
  const next=document.createElement('button'),prev=document.createElement('button'),submit=form.querySelector('[type=submit]'),note=document.createElement('p');
  let step=0;next.type=prev.type='button';next.className=prev.className='btn btn-gold';next.textContent=T('Next','Devam','Siguiente');prev.textContent=T('Back','Geri','Atrás');form.prepend(note);submit.before(prev,next);
  const show=()=>{groups.forEach((g,i)=>g.style.display=(Math.floor(i*3/groups.length)===step?'':'none'));note.textContent=(step+1)+' / 3';prev.style.display=step?'':'none';next.style.display=step===2?'none':'';submit.style.display=step===2?'':'none'};
- next.onclick=()=>{for(const x of form.elements)if(x.offsetWidth&&!x.reportValidity())return;step++;show()};prev.onclick=()=>{step--;show()};form.addEventListener('submit',e=>{if(step<2){e.preventDefault();e.stopImmediatePropagation();next.click()}},true);form.addEventListener('reset',()=>{step=0;show()});show()
+ note.setAttribute('role','status');note.tabIndex=-1;const move28=()=>{show();note.focus({preventScroll:true});form.scrollIntoView({block:'start'})};next.onclick=()=>{for(const x of form.elements)if(x.offsetWidth&&!x.reportValidity())return;step++;move28()};prev.onclick=()=>{step--;move28()};form.addEventListener('submit',e=>{if(step<2){e.preventDefault();e.stopImmediatePropagation();next.click()}},true);form.addEventListener('reset',()=>{step=0;show()});show()
  }}
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const event=a.protocol==='tel:'?'call':a.pathname==='/portal'?'portal':a.hash==='#contact'?'estimate':a.hash==='#investor-profile'?'investor':null;if(event&&Array.isArray(window.dataLayer))window.dataLayer.push({event:'tuana_'+event,language:lang})})
 })();
@@ -73,4 +73,13 @@ if(field&&!field.value&&Object.hasOwn(projects,source)){
 const name=projects[source];
 field.value=({en:'I liked the '+name+' project. I’d like an estimate for similar work.',tr:name+' projesini beğendim. Benzer bir tadilat için teklif almak istiyorum.',es:'Me gustó el proyecto de '+name+'. Quisiera una cotización para un trabajo similar.'})[document.documentElement.lang]||'';
 }
+})();
+
+(()=>{
+ const menu=document.querySelector('#mobile-menu'),button=document.querySelector('#hamburger');
+ if(!menu||!button)return;
+ document.addEventListener('click',e=>{
+ if(menu.classList.contains('visible')&&!button.contains(e.target)&&(e.target.closest('a')||!menu.contains(e.target))){
+ menu.classList.remove('visible');button.classList.remove('open');button.setAttribute('aria-expanded','false')
+ }});
 })();
