@@ -29,3 +29,15 @@ body:has(.top20) main{padding-top:0}body:has(.top20) .page-hero{padding-top:72px
 @media(max-width:1000px){#site-header.top20{padding:15px 4%;gap:9px}#site-header .nav20{display:none}#site-header .nav20.visible{display:flex;width:100%;order:4;flex-direction:column;align-items:flex-start;padding:18px 0}.tools20 button{display:block}#site-header .logo20 strong{font-size:30px}#site-header .logo20 span{font-size:8px}.tools20{gap:8px}#site-header .tools20 a{font-size:12px}}
 @media(max-width:650px){.cover20{padding:44px 6%;min-height:510px}.cover20 h1{font-size:clamp(38px,10vw,54px)}.cover20 p{font-size:15px}.cover20:before{background:linear-gradient(90deg,#0b2a23e8,#102d256a),linear-gradient(0deg,#112c25a8,transparent)}.buttons20 a{width:100%;box-sizing:border-box}.block20{padding:36px 6%}.rail20{gap:9px 16px;font-size:13px}.foot20 div{align-items:flex-start;flex-direction:column}.tools20 select{padding:6px}#site-header.top20{gap:5px}}
 @media print{.top20,.foot20,.rail20{display:none!important}}
+
+.tools25{display:flex;justify-content:center;gap:0;background:#f5f2e9;flex-wrap:wrap;padding:10px 3%;border-bottom:1px solid #ded9cb}
+.tools25 a,.act25 button{font:600 15px/1.45 Inter,Arial,sans-serif;text-transform:none;letter-spacing:0;padding:13px 22px;text-decoration:none;color:#153b33}
+.tools25 a:hover{text-decoration:underline;text-underline-offset:5px}
+.act25{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:18px 0}
+.act25 button{background:#153b33;color:white;border:1px solid #153b33;border-radius:7px;cursor:pointer;height:auto;white-space:normal}
+.act25 button+button{background:transparent;color:#153b33}
+.act25 button:disabled{opacity:.55;cursor:default}
+.act25 span{font-size:14px;color:#853623}
+#budget20,#rent20,#satis,#kira,#cost{scroll-margin-top:105px}
+#rent20 output,#budget20 output{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+@media(max-width:650px){.tools25{display:grid;grid-template-columns:repeat(3,1fr);padding:4px}.tools25 a{display:flex;align-items:center;justify-content:center;font-size:13px;padding:12px 5px;text-align:center}.act25 button{width:100%}#rent20 output{font-size:16px;padding:16px}}

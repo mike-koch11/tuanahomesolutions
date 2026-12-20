@@ -5,12 +5,41 @@ const menu=q('#hamburger'),nav=q('#mobile-menu');
 if(!document.body.dataset.legacy)menu.onclick=()=>{menu.setAttribute('aria-expanded',String(nav.classList.toggle('visible')))};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('visible'))menu.click()});
 const money=x=>x.toLocaleString({tr:'tr-TR',en:'en-US',es:'es-US'}[lang],{style:'currency',currency:'USD',maximumFractionDigits:0});
+function bindNote(send,target,status,fields,names,out,intro,budget){
+ let previous='';
+ send.onclick=()=>{
+ if(!fields.every(x=>x.validity.valid)){fields.find(x=>!x.validity.valid).reportValidity();return}
+ const summary=intro+' (USD)\n'+fields.map((x,i)=>names.split('|')[i]+' '+x.value).join(' · ')+'\n'+out.innerText;
+ const old=target.value,updated=previous&&old.includes(previous)?old.replace(previous,summary):[old,summary].filter(Boolean).join('\n\n');
+ if(target.maxLength>0&&updated.length>target.maxLength){status.textContent=T('Shorten the note to fit the calculation.','Hesabı eklemek için notunuzu kısaltın.','Acorta la nota para incluir el cálculo.');return}
+ target.value=updated;previous=summary;target.dispatchEvent(new Event('input',{bubbles:true}));
+ const dest=q(budget?'#contact':'#investor-profile');dest.scrollIntoView({block:'start'});dest.setAttribute('tabindex','-1');dest.focus({preventScroll:true});
+ };
+}
+for(const id of ['satis','kira']){
+ const el=q('#'+id),target=q('#investor-intake textarea[name=notes]');if(!el||!target)continue;
+ const row=document.createElement('div'),send=document.createElement('button'),status=document.createElement('span');
+ row.className='act25';send.type='button';send.textContent=T('Add to investor inquiry','Yatırım talebime ekle','Añadir a mi consulta');status.setAttribute('role','status');row.append(send,status);el.append(row);
+ const fields=[...el.querySelectorAll('input')];
+ if(fields.length)bindNote(send,target,status,fields,fields.map(x=>x.parentElement.textContent).join('|'),el.querySelector('output'),el.querySelector('h3').textContent,false)
+}
 function model(id,names,values,run){
  const el=q('#'+id);if(!el)return;
  const form=el.querySelector('.grid20'),out=el.querySelector('output');
  const fields=names.split('|').map((n,i)=>{const l=document.createElement('label'),a=document.createElement('input');l.textContent=n;a.type='number';a.min=0;a.step='any';a.required=true;a.max=n.includes('%')?100:999999999;a.value=values[i];l.append(a);form.append(l);return a});
  function update(){out.innerText=fields.every(a=>a.validity.valid)?run(...fields.map(a=>a.valueAsNumber)):T('Check all fields','Alanları kontrol edin','Revise los campos')}
- form.oninput=update;update()
+
+ const budget=id==='budget20',target=q(budget?'#contact-form textarea[name=message]':'#investor-intake textarea[name=notes]');
+ const row=document.createElement('div'),send=document.createElement('button'),reset=document.createElement('button'),status=document.createElement('span');
+ row.className='act25';send.type=reset.type='button';status.setAttribute('role','status');
+ send.textContent=budget?T('Add range to estimate request','Aralığı teklif talebime ekle','Añadir el rango a mi solicitud'):T('Add scenario to investor inquiry','Senaryoyu yatırım talebime ekle','Añadir el escenario a mi consulta');
+ reset.textContent=T('Reset example','Örneği sıfırla','Restablecer ejemplo');
+ if(target)row.append(send);row.append(reset,status);el.append(row);
+ const refresh=()=>{update();send.disabled=!fields.every(a=>a.validity.valid)||fields[0].valueAsNumber<=0||(budget&&fields[1].valueAsNumber>fields[2].valueAsNumber);status.textContent=''};
+ reset.onclick=()=>{fields.forEach((x,i)=>x.value=values[i]);refresh()};
+ const intro=budget?T('Remodeling scenario','Tadilat senaryosu','Escenario de obra'):T('Cash purchase scenario','Peşin alım senaryosu','Escenario de compra al contado');
+ if(target)bindNote(send,target,status,fields,names,out,intro,budget);
+ form.oninput=refresh;refresh()
 }
 model('budget20',T('Area (ft²)|Low quote ($/ft²)|High quote ($/ft²)|Other costs ($)|Contingency (%)','Alan (ft²)|Düşük teklif ($/ft²)|Yüksek teklif ($/ft²)|Diğer giderler ($)|Beklenmeyen gider (%)','Superficie (ft²)|Presupuesto bajo ($/ft²)|Presupuesto alto ($/ft²)|Otros costos ($)|Imprevistos (%)'),[1000,20,30,0,10],(a,b,c,d,e)=>c<b||!a?T('Check the range','Aralığı kontrol edin','Revise el rango'):money((a*b+d)*(1+e/100))+' – '+money((a*c+d)*(1+e/100)));
 model('rent20',T('Purchase price|Closing (%)|Coordination (%)|Renovation|Monthly rent|Vacancy (%)|Management (%)|Annual tax|Annual insurance|Monthly HOA|Monthly maintenance|Tenant placement, year 1|Other annual costs','Alım fiyatı|Tapu ve kapanış (%)|Organizasyon (%)|Tadilat|Aylık kira|Boş kalma (%)|Yönetim (%)|Yıllık emlak vergisi|Yıllık sigorta|Aylık aidat|Aylık bakım|İlk yıl kiracı bulma|Diğer yıllık giderler','Precio de compra|Cierre (%)|Coordinación (%)|Renovación|Alquiler mensual|Vacancia (%)|Administración (%)|Impuesto anual|Seguro anual|HOA mensual|Mantenimiento mensual|Colocación inicial|Otros gastos anuales'),[250000,2,1,25000,2300,5,8,5000,3000,0,100,1000,0],(p,c,a,r,m,v,g,t,i,h,b,l,o)=>{
