@@ -381,7 +381,8 @@ display:grid;place-items:center;position:absolute;z-index:3;left:0;top:2%;width:
             body: data, signal: controller.signal,
             headers: { 'Accept': 'application/json' }
           });
-          if (!response.ok) throw new Error('Submission failed');
+          const receipt=await response.json().catch(()=>null);
+          if (!response.ok || !receipt || receipt.ok===false || receipt.errors || receipt.error) throw new Error('Submission failed');
           if (response.ok) {
             success.style.display = 'block';
             try { (window.dataLayer = window.dataLayer || []).push({event:'tuana_form_success',form_type:'remodeling',language:document.documentElement.lang}); } catch {}
