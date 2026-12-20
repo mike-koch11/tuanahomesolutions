@@ -5,3 +5,4 @@
 #plan26 select,#plan26 input{box-sizing:border-box;width:100%;min-width:0;background:#fff;color:#163930;font:400 16px/1.4 Inter,Arial,sans-serif;border:1px solid #acb9ae;padding:12px 8px;border-radius:6px;margin:6px 0}
 #plan26 output{margin:16px 0 8px;font:500 clamp(21px,3vw,38px)/1.2 Georgia,serif;overflow-wrap:anywhere}
 #plan26 small{font-size:14px}#plan26 p{font-size:16px;color:#40584d}
+#plan26 p.free27{font-weight:600;color:#154638;border-left:3px solid #a48349;padding-left:14px;margin:16px 0;line-height:1.55}
