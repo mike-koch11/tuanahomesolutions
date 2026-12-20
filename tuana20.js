@@ -32,3 +32,16 @@ if(form){
  }}
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const event=a.protocol==='tel:'?'call':a.pathname==='/portal'?'portal':a.hash==='#contact'?'estimate':a.hash==='#investor-profile'?'investor':null;if(event&&Array.isArray(window.dataLayer))window.dataLayer.push({event:'tuana_'+event,language:lang})})
 })();
+
+;(()=>{
+const projects={"colleyville-project": "Colleyville", "dallas-i-project": "Dallas I", "lewisville-project": "Lewisville", "dallas-ii-project": "Dallas II", "fairview-project": "Fairview", "plano-i-project": "Plano I", "mckinney-project": "McKinney", "benbrook-project": "Benbrook", "heath-project": "Heath", "garland-i-project": "Garland I", "denton-project": "Denton", "garland-ii-project": "Garland II", "plano-ii-project": "Plano II"},slug=location.pathname.split('/').pop().replace(/\.html$/,'');
+if(Object.hasOwn(projects,slug)){
+ for(const a of document.querySelectorAll('main a[href$="remodeling#contact"]')){
+ const u=new URL(a.href);u.searchParams.set('project',slug);a.href=u.href
+ }}
+const source=new URLSearchParams(location.search).get('project'),field=document.querySelector('#contact-form textarea[name=message]');
+if(field&&!field.value&&Object.hasOwn(projects,source)){
+const name=projects[source];
+field.value=({en:'I liked the '+name+' project. I’d like an estimate for similar work.',tr:name+' projesini beğendim. Benzer bir tadilat için teklif almak istiyorum.',es:'Me gustó el proyecto de '+name+'. Quisiera una cotización para un trabajo similar.'})[document.documentElement.lang]||'';
+}
+})();
