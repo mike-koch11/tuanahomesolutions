@@ -4,13 +4,16 @@ const local=location.protocol==='file:',query=new URLSearchParams(location.searc
 const cat=t(['Kitchens','Bathrooms','Living & dining','Bedrooms & more','Outdoors','Before & after'],['Mutfak','Banyo','Yaşam ve yemek alanı','Yatak odası ve diğer','Dış mekân','Öncesi ve sonrası'],['Cocinas','Baños','Salas y comedores','Dormitorios y más','Exteriores','Antes y después']),all=t('All homes','Tüm evler','Todas las casas'),like=t('Saved','Favoriler','Favoritos'),photos=t('photos','fotoğraf','fotos'),open=t('Explore the home','Evi gez','Recorrer la casa'),before=t('Before','Önce','Antes'),after=t('After','Sonra','Después'),plan=t('Estimate my remodel','Tadilat bütçemi hesapla','Calcular mi presupuesto'),contact=t('Request an estimate','Teklif iste','Pedir presupuesto');
 let fav=new Set(),mode=-1,current=0,idx=0,list=[],cache={},touch;
 try{fav=new Set(JSON.parse(localStorage.tuanaSaved||'[]').filter(x=>Number.isInteger(x)&&x>=0&&x<=160))}catch{}
-const cover=[36,4,5,14,15,17,123,48,64,72,91,103,111],order=[4,6,7,8,0,3,5,1,2,9,10,11,12],owner=i=>groups.findIndex(g=>g.includes(i)),pair=i=>i>=122&&i<=127,label=i=>pair(i)?[cat[2],cat[1],t('Pool','Havuz','Piscina')][Math.floor((i-122)/2)]+' · '+(i%2?after:before):cat[rooms[i]],tag=i=>'<img data-p="'+i+'" alt="'+names[owner(i)]+' · '+label(i)+'">';
+const specific={15:10,33:15,34:15,35:15,39:15,131:5,141:11,142:7,143:6,144:10,154:6,159:6};
+const custom={5:t('Walk-in closet','Giyinme odası','Vestidor'),6:t('Laundry room','Çamaşır odası','Lavandería'),7:t('Dining room','Yemek odası','Comedor'),10:t('Stairs','Merdiven','Escaleras'),11:t('Entry','Giriş','Entrada'),15:t('Pool','Havuz','Piscina')};
+const cover=[1,4,5,14,137,17,123,43,64,72,91,103,111],order=[4,6,7,8,0,3,5,1,2,9,10,11,12],owner=i=>groups.findIndex(g=>g.includes(i)),pair=i=>i>=122&&i<=127,label=i=>custom[specific[i]]||(pair(i)?[cat[2],cat[1],t('Pool','Havuz','Piscina')][Math.floor((i-122)/2)]+' · '+(i%2?after:before):cat[rooms[i]]),tag=i=>'<img data-p="'+i+'" alt="'+names[owner(i)]+' · '+label(i)+'">';
 function fill(el){
  for(const im of el.querySelectorAll('[data-p]')){
  let i=+im.dataset.p,h=owner(i);
- im.onerror=()=>{im.alt+=' · '+t('Image unavailable','Fotoğraf yüklenemedi','Foto no disponible')};
- if(i>127){let [s,n]=i<137?['mckinney-extra-',127]:i<145?['fairview-local',136]:i<152?['plano-i',144]:['dallas-ii',151];im.src=base+'/'+s+'%20-%20'+(i-n)+'.jpeg'}
- else if(window.pics)im.src=window.pics[i];
+ if(i>127&&!window.pics&&el!==d)im.loading='lazy'; im.onerror=()=>{im.alt+=' · '+t('Image unavailable','Fotoğraf yüklenemedi','Foto no disponible')};
+ if(window.pics)im.src=window.pics[i];
+ else if(i>127){let [s,n]=i<137?['mckinney-extra-',127]:i<145?['fairview-local',136]:i<152?['plano-i',144]:['dallas-ii',151];im.src=base+'/'+s+'%20-%20'+(i-n)+'.jpeg'}
+
  else observer.observe(im)
  }}
 const observer=new IntersectionObserver(entries=>entries.forEach(async e=>{
@@ -37,13 +40,18 @@ function show(i,whole=false){
 }
 function move(n){idx=(idx+n+list.length)%list.length;paint()}
 function paint(){
- let i=list[idx],h=current=owner(i),duo=pair(i)&&list.length===3&&list[0]===123,room=pair(i)?(i<124?3:i<126?2:15):[1,2,3,4,14][rooms[i]];
+ let i=list[idx],h=current=owner(i),duo=pair(i)&&list.length===3&&list[0]===123,room=specific[i]||(pair(i)?(i<124?3:i<126?2:15):[1,2,3,4,14][rooms[i]]);
  d.innerHTML=`<div class="bar"><b style="margin-right:auto">${names[h]} · ${idx+1} / ${list.length}</b><button id="prev" aria-label="${t('Previous','Önceki','Anterior')}">←</button><button id="next" aria-label="${t('Next','Sonraki','Siguiente')}">→</button><button id="exit">${t('Close','Kapat','Cerrar')} ×</button></div>
  <div class="stage ${duo?'duo':''}">${duo?[i-i%2,i-i%2+1].map(j=>'<div class="pair">'+tag(j)+'<b>'+label(j)+'</b></div>').join(''):tag(i)}</div>
  <div class="strip">${list.map((j,k)=>'<button aria-current="'+(idx===k)+'">'+tag(j)+'</button>').join('')}</div>
  <div class="story"><h2>${names[h]} · ${label(i)}</h2>${notes[l][h]}<div class="bar">${heart(i)}<button id="homeTour">${open}</button><a href="${base}/remodeling-cost-calculator?lang=${lang}&room=${room}">${plan} →</a><a href="${base+prefix}/remodeling#contact">${contact}</a></div></div>`;
+ if(local&&window.calc){
+ const button=q('#tour .story a');
+ button.onclick=e=>{e.preventDefault();const w=window.open('','_blank');if(!w){location.href=button.href;return}w.document.open();w.document.write(window.calc.replace('<html lang=en>', '<html lang=en><base href="https://www.tuanahomesolutions.com/">').replaceAll('new URLSearchParams(location.search)',"new URLSearchParams('lang="+lang+"&room="+room+"')"));w.document.close()}
+ }
+ if(h===6&&!duo){const cmp=document.createElement('button');cmp.textContent=cat[5];cmp.onclick=()=>{list=[123,125,127];idx=pair(i)?Math.floor((i-122)/2):room===2?1:room===15?2:0;paint()};q('#homeTour').after(cmp)}
  q('#prev').onclick=()=>move(-1);q('#next').onclick=()=>move(1);q('#exit').onclick=()=>d.close();q('#homeTour').onclick=()=>{list=groups[h];idx=list.indexOf(i);paint()};
- q('#tour .heart').onclick=()=>{toggle(i);paint()};[...q('#tour .strip').children].forEach((b,k)=>b.onclick=()=>{idx=k;paint()});fill(d);let s=q('#tour .strip');s.scrollLeft=s.children[idx].offsetLeft-s.clientWidth/2;d.scrollTop=0;q('#exit').focus({preventScroll:true})
+ q('#tour .heart').onclick=e=>{toggle(i);e.currentTarget.setAttribute('aria-pressed',fav.has(i));e.currentTarget.textContent=fav.has(i)?'♥':'♡'};[...q('#tour .strip').children].forEach((b,k)=>b.onclick=()=>{idx=k;paint()});fill(d);let s=q('#tour .strip');s.scrollLeft=s.children[idx].offsetLeft-s.clientWidth/2;d.scrollTop=0;q('#exit').focus({preventScroll:true})
 }
 d.onkeydown=e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)};
 d.onclick=e=>{if(e.target===d)d.close()};
