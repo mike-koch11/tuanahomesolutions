@@ -23,7 +23,7 @@
      const response=await fetch(form.action,{method:'POST',body:submitted,headers:{Accept:'application/json'}});
      const result=await response.json().catch(()=>null);
      if (!response.ok || !result || result.errors || result.ok===false) throw Error('Submission not confirmed');
-     // Email delivery was confirmed. CRM sync is separate and idempotent.
+     try { (window.dataLayer = window.dataLayer || []).push({event:'tuana_form_success',form_type:'investor',language:document.documentElement.lang}); } catch {}
      const payload=JSON.stringify(Object.fromEntries(submitted));
      // Keep email success independent from any CRM outage.
      try {
