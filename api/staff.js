@@ -10,6 +10,9 @@ module.exports=async(req,res)=>{
  if(!site||!key)return fail(503);
  if(req.method!=='POST'||req.headers.origin!=='https://www.tuanahomesolutions.com'||!req.headers['content-type']?.startsWith('application/json')||req.headers['sec-fetch-site']==='cross-site')return fail(403);
  const {action,email,password,code,body}=req.body||{};
+ if(action==='remodel-intake'){
+ try{return await require('../server/remodel.cjs').intake(req,res)}catch{console.warn('Remodel intake unavailable. Check Formspree.');return fail(503)}
+ }
  const token=(req.headers.cookie||'').match(/(?:^|;\s*)__Host-tuana-staff=([a-f0-9]{64})(?:;|$)/)?.[1];
  const cookie=(v)=>res.setHeader('Set-Cookie',name+'='+v+'; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age='+(v?3600:0));
  async function call(route,b,owner=false){
@@ -30,6 +33,7 @@ module.exports=async(req,res)=>{
  const r=await call('staff',{op:action==='logout'?'logout':'status',token});
  if(!r.ok)return fail(r.status>=500?503:401);
  const a=await r.json();if(action==='status'||action==='logout')return res.json(a);
+ if(a.admin===true&&action==='remodel-admin')return await require('../server/remodel.cjs').admin(body,res);
  if(!a.admin||!['crm','portal-admin','staff'].includes(action)||action==='staff'&&!['list','issue','disable'].includes(body?.op))return fail(403);
  const result=await call(action,body,true);return res.status(result.status).json(await result.json());
  }catch{return fail(503)}

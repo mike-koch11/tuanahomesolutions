@@ -34,7 +34,7 @@ function draw(){
  }
  if(tab===2){
  const file=el('input');file.type='file';file.accept='image/jpeg,image/png,image/webp';file.multiple=true;
- ui.append(el('p',tr('Private previews on this device. Nothing is sent to Tuana.','Önizlemeler bu cihazda kalır. Tuana’ya fotoğraf gönderilmez.','Las vistas previas se quedan en este dispositivo. No se envían a Tuana.')),file);
+ ui.append(el('p',tr('Private previews on this device. Uploading is optional.','Önizlemeler bu cihazda kalır. Hesaba yüklemek isteğe bağlıdır.','Las vistas previas se quedan en este dispositivo. Subirlas es opcional.')),file);
  file.onchange=async()=>{file.disabled=true;try{for(const f of file.files){if(!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size>16000000||get().photos.length>=12)throw Error();
  const img=await createImageBitmap(f),s=Math.min(1,900/Math.max(img.width,img.height)),c=el('canvas');c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);img.close();let v=get();v.photos.push({id:crypto.randomUUID(),src:c.toDataURL('image/jpeg',.76)});store('myTuanaV1',v)}draw()}catch{draw();notice.textContent=fail()+' JPEG / PNG / WebP · 16 MB · max 12'}};
  let grid=el('div',null,'picsT');for(let p of data.photos){let box=el('div'),im=el('img');im.src=p.src;im.alt=tabs[2];box.append(im,btn(remove(),()=>change(v=>v.photos=v.photos.filter(x=>x.id!==p.id))));grid.append(box)}ui.append(grid)

@@ -24,7 +24,7 @@ window.customerPanel=async function({mast,ui,tab,btn,el,tr,notice,read,store,dra
  });box.append(login);return
  }
  const {data:{user},error}=await db.auth.getUser();if(error||!user)throw Error();
- mast.querySelector('small').textContent=user.email+' · '+tr('Only saved plans and favorites sync on request. Photos stay here.','Yalnızca kaydedilen planlar ve favoriler isteğinizle aktarılır. Fotoğraflar cihazda kalır.','Solo se transfieren planes guardados y favoritos cuando lo solicites. Las fotos quedan en el dispositivo.');
+ mast.querySelector('small').textContent=user.email+' · '+tr('Only saved plans and favorites sync on request. Photo uploads are optional.','Yalnızca kaydedilen planlar ve favoriler isteğinizle aktarılır. Fotoğraf yüklemek isteğe bağlıdır.','Solo se transfieren planes guardados y favoritos cuando lo solicites. Subir fotos es opcional.');
  const own=()=>db.from('remodel_plans').select('revision,snapshot').eq('owner_id',user.id).maybeSingle();
  const {data:existing,error:err}=await own();if(err)throw err;
  const confirmSync=()=>confirm(tr('Replace the cloud copy with this browser’s saved plans and favorites?','Buluttaki kopya bu tarayıcıdaki kayıtlı plan ve favorilerle değiştirilsin mi?','¿Reemplazar la copia en la nube con los planes y favoritos de este navegador?'));
@@ -45,6 +45,29 @@ window.customerPanel=async function({mast,ui,tab,btn,el,tr,notice,read,store,dra
  box.append(action(tr('Sign out','Çıkış yap','Cerrar sesión'),async()=>{const {error}=await db.auth.signOut({scope:'local'});if(error)throw error;
  if(confirm(tr('Also clear My Tuana favorites, drafts, plans and photos on this browser?','Bu tarayıcıdaki My Tuana favorileri, taslakları, planları ve fotoğrafları da silinsin mi?','¿Borrar también favoritos, borradores, planes y fotos de My Tuana de este navegador?')))for(const key of ['tuanaSaved','tuanaRooms1','myTuanaV1'])localStorage.removeItem(key);
  location.reload()}));
+  if(tab===2){
+ const gallery=el('div',null,'picsT');ui.append(el('h3',tr('Account photos','Hesap fotoğrafları','Fotos de la cuenta')),el('small',tr('Only shared photos are visible to the remodeling team.','Tadilat ekibi yalnızca paylaştığınız hesap fotoğraflarını görebilir.','El equipo solo ve las fotos que compartes.')),gallery);
+ const {data:photos,error}=await db.from('remodel_photos').select('slot,image,shared,photo_id').eq('owner_id',user.id).order('slot');
+ if(error)throw error;
+ for(const row of photos){
+ const div=el('div'),im=el('img');im.src=row.image;im.alt='My Tuana '+row.slot;
+ div.append(im,action(row.shared?tr('Stop sharing','Paylaşımı durdur','Dejar de compartir'):tr('Share with Tuana','Tuana ile paylaş','Compartir con Tuana'),async()=>{
+ const {error}=await db.from('remodel_photos').update({shared:!row.shared}).eq('owner_id',user.id).eq('photo_id',row.photo_id).select('slot').single();if(error)throw error;draw()
+ }),action(tr('Delete from account','Hesaptan sil','Eliminar de la cuenta'),async()=>{
+ if(!confirm(tr('Delete account copy?','Hesaptaki kopya silinsin mi?','¿Eliminar la copia de la cuenta?')))return;
+ const {error}=await db.from('remodel_photos').delete().eq('owner_id',user.id).eq('photo_id',row.photo_id);if(error)throw error;draw()
+ }));gallery.append(div)
+ }
+ const local=read('myTuanaV1',{}).photos||[];
+ for(const [k,photo] of local.entries()){
+ const cell=ui.querySelector('.picsT').children[k];if(!cell||photos.some(r=>r.image===photo.src))continue;
+ cell.append(action(tr('Save privately','Hesabıma özel kaydet','Guardar en privado'),async()=>{
+ const slot=Array.from({length:12},(_,j)=>j+1).find(n=>!photos.some(p=>p.slot===n));if(!slot||photo.src.length>420000){notice.textContent=tr('Limit: 12 photos, 300 KB each.','Sınır 12 fotoğraf, her biri 300 KB.','Máximo 12 fotos de 300 KB.');return}
+ const {error}=await db.from('remodel_photos').insert({owner_id:user.id,slot,image:photo.src,shared:false});if(error)throw error;draw()
+ }))
+ }
+ }
+
  if(tab>=3){
  const {data,error}=await db.from('remodel_updates').select('details').eq('owner_id',user.id).eq('kind',['estimate','appointment','progress'][tab-3]).order('created_at',{ascending:false});if(error)throw error;
  ui.lastChild.remove();if(!data.length)ui.append(el('p',tr('No records yet.','Henüz kayıt yok.','Sin registros.')));for(const x of data)ui.append(el('div',x.details,'itemT'))

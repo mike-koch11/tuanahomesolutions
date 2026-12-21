@@ -94,7 +94,7 @@ display:grid;place-items:center;position:absolute;z-index:3;left:0;top:2%;width:
 <link rel="alternate" hreflang="x-default" href="https://www.tuanahomesolutions.com/remodeling">
 <link rel="stylesheet" href="/site-language.css">
 <script defer src="/site-language.js"></script>
-</head>
+<script defer src="/my-cloud.js"></script></head>
 <body>
 
   <!-- ═══ HEADER ═══ -->
@@ -366,7 +366,8 @@ display:grid;place-items:center;position:absolute;z-index:3;left:0;top:2%;width:
                 <textarea id="message" name="message" placeholder="Ejemplo: Plano, cocina y pisos, mudanza en marzo."></textarea>
               </div>
               <p class="form-note">Responderemos en 24 horas. Las consultas siempre son gratuitas.</p>
-              <button type="submit" class="btn btn-gold form-submit">Solicitar Mi Presupuesto Gratuito</button>
+              <label><input style="width:auto" type="checkbox" id="connectProject" title="Vincular con mi sesión de My Tuana usando el mismo correo"> Vincular con mi sesión de My Tuana usando el mismo correo</label>
+<button type="submit" class="btn btn-gold form-submit">Solicitar Mi Presupuesto Gratuito</button>
               <p id="form-error" role="alert" hidden>No pudimos enviar su mensaje. Por favor, <a href="mailto:mike@tuanahomesolutions.com">envíe un correo a Mike</a>.</p>
               <div role="status" class="form-success" id="form-success">
                 ✓ ¡Gracias! Nos comunicaremos en 24 horas.
@@ -471,11 +472,21 @@ display:grid;place-items:center;position:absolute;z-index:3;left:0;top:2%;width:
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 25000);
         try {
-          const response = await fetch(form.action, {
-            method: 'POST',
-            body: data, signal: controller.signal,
-            headers: { 'Accept': 'application/json' }
-          });
+          const internal=location.origin==='https://www.tuanahomesolutions.com';
+          const headers={'Accept':'application/json'};
+          let payload=data;
+          if(internal){
+            headers['Content-Type']='application/json';
+            if(document.getElementById('connectProject').checked){
+              const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2.57.4?bundle');
+              const client=createClient(window.tuanaCustomer.url,window.tuanaCustomer.key,{auth:{storageKey:'my-tuana-auth-v1',flowType:'pkce'}});
+              const {data:{session}}=await client.auth.getSession();
+              if(!session||session.user.email.toLowerCase()!==String(data.get('email')).trim().toLowerCase()){alert(document.getElementById('connectProject').title);throw Error('Account required')}
+              headers.Authorization='Bearer '+session.access_token;
+            }
+            payload=JSON.stringify({action:'remodel-intake',id:crypto.randomUUID(),fields:{...Object.fromEntries(data),locale:document.documentElement.lang.slice(0,2)}})
+          }
+          const response = await fetch(internal?'/api/staff':form.action,{method:'POST',body:payload,signal:controller.signal,headers});
           if (!response.ok) throw new Error('Submission failed');
           if (response.ok) {
             success.style.display = 'block';
