@@ -36,10 +36,16 @@ async function intake(req,res){
  const user=await api('/auth/v1/user','GET',null,req.headers.authorization.slice(7));
  if(user.email_confirmed_at&&user.email?.toLowerCase()===email&&uuid(user.id))owner_id=user.id
  }
- const sent=await fetch('https://formspree.io/f/mykqwore',{method:'POST',headers:{Accept:'application/json','Content-Type':'application/json'},body:JSON.stringify({first_name:field('first_name'),last_name:field('last_name'),email,phone:field('phone'),project_city:field('project_city'),service:field('service'),message:field('message',9000),reference:id,...(scope?{plan:JSON.stringify(scope)}:{})}),redirect:'error',signal:AbortSignal.timeout(12000)});
- if(!sent.ok)return res.status(502).json({ok:false});
- try{await rest('jobs','POST',{id,customer,email,owner_id,scope,phone:field('phone'),city:field('project_city'),service:field('service'),message:field('message',9000),locale:field('locale',2)})}catch{console.warn('Remodel CRM copy unavailable, recover from Formspree',id)}
- return res.json({ok:true})
+ const [mail,record]=await Promise.allSettled([
+ fetch('https://formspree.io/f/mykqwore',{method:'POST',headers:{Accept:'application/json','Content-Type':'application/json'},body:JSON.stringify({first_name:field('first_name'),last_name:field('last_name'),email,phone:field('phone'),project_city:field('project_city'),service:field('service'),message:field('message',9000),reference:id,...(scope?{plan:JSON.stringify(scope)}:{})}),redirect:'error',signal:AbortSignal.timeout(12000)}),
+ rest('jobs','POST',{id,customer,email,owner_id,scope,phone:field('phone'),city:field('project_city'),service:field('service'),message:field('message',9000),locale:field('locale',2)})
+ ]);
+ const notified=mail.status==='fulfilled'&&mail.value.ok;
+ const stored=record.status==='fulfilled'&&record.value?.[0]?.id===id;
+ if(!stored)console.warn('Remodel CRM write unconfirmed',id);
+ if(!notified)console.warn('Remodel notification unconfirmed',id);
+ if(!stored&&!notified)return res.status(502).json({ok:false});
+ return res.json({ok:true,reference:id})
 }
 async function admin(b,res,req){
  const rest=db(req);
