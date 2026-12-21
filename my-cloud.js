@@ -12,17 +12,38 @@ window.customerPanel=async function({mast,ui,tab,btn,el,tr,notice,read,store,dra
  const back=location.origin+location.pathname+'?lang='+document.documentElement.lang;
  const {data:{session}}=await db.auth.getSession();
  if(!session){
- const login=btn(tr('Save across devices','Cihazlarımda kullan','Usar en mis dispositivos'),()=>{
- box.replaceChildren();const email=el('input');email.type='email';email.required=true;email.placeholder=tr('Email','E-posta','Correo electrónico');
- box.append(email,action(tr('Send sign-in link','Giriş bağlantısı gönder','Enviar enlace'),async()=>{
- if(!email.reportValidity())return;
- const {error}=await db.auth.signInWithOtp({email:email.value.trim(),options:{emailRedirectTo:back}});
- if(error)throw error;box.textContent=tr('Open the email link in this browser.','E-postadaki bağlantıyı bu tarayıcıda açın.','Abre el enlace en este navegador.')
- }));
- for(const provider of cfg.providers.filter(x=>['google','apple'].includes(x)))box.append(action(provider==='google'?'Google':'Apple',async()=>{const {error}=await db.auth.signInWithOAuth({provider,options:{redirectTo:back}});if(error)throw error}));
- box.append(btn(tr('Continue as guest','Misafir olarak devam et','Continuar como invitado'),()=>draw()))
- });box.append(login);return
+ const form=el('form',null,'accessT'),email=el('input'),title=el('label',tr('Sign in by email','E-posta ile giriş','Acceder con correo electrónico'));
+ const hint=el('small',tr('No password needed. You can also keep planning as a guest.','Şifre gerekmez. Hesap açmadan da planlamaya devam edebilirsin.','No necesitas contraseña. También puedes seguir como invitado.'));
+ const send=el('button',tr('Send sign-in link','Giriş bağlantısı gönder','Enviar enlace de acceso'),'main');
+ const feedback=el('small');feedback.setAttribute('role','status');
+ const guest=btn(tr('Continue as guest','Misafir olarak devam et','Continuar como invitado'),()=>{
+ window.tuanaGuestMode=true;box.replaceChildren(btn(tr('Sign in by email','E-posta ile giriş','Acceder con correo electrónico'),()=>{window.tuanaGuestMode=false;box.replaceChildren(form);email.focus()}))
+ });
+ email.id='tuanaLoginEmail';email.type='email';email.autocomplete='email';email.required=true;email.maxLength=254;email.placeholder=tr('Email address','E-posta adresi','Correo electrónico');title.htmlFor=email.id;
+ send.type='submit';form.append(title,hint,email,send,guest,feedback);box.append(form);if(window.tuanaGuestMode&&!new URLSearchParams(location.search).has("code"))guest.click();
+ if(new URLSearchParams(location.search).has('code')||location.hash.includes('error='))feedback.textContent=tr('Sign-in was not completed. Request a new link in this browser.','Giriş tamamlanamadı. Bu tarayıcıdan yeni bir bağlantı iste.','No se completó el acceso. Solicita otro enlace en este navegador.');
+ form.onsubmit=async e=>{
+ e.preventDefault();if(send.disabled||!email.reportValidity())return;
+ const address=email.value.trim(),label=send.textContent;
+ send.disabled=email.disabled=guest.disabled=true;feedback.textContent='';
+ send.textContent=tr('Sending…','Gönderiliyor…','Enviando…');
+ try{
+ const {error}=await db.auth.signInWithOtp({email:address,options:{emailRedirectTo:back}});
+ if(error)throw error;
+ try{localStorage.setItem('tuanaReturnTab',JSON.stringify({tab,at:Date.now()}))}catch{}
+ title.textContent=tr('Check your inbox','E-postanı kontrol et','Revisa tu correo');
+ hint.textContent=address+' · '+tr('Open the link in this browser. Check spam if needed.','Bağlantıyı bu tarayıcıda aç. Gerekirse spam klasörünü kontrol et.','Abre el enlace en este navegador. Revisa también el correo no deseado.');
+ feedback.textContent=tr('Link requested.','Bağlantı talep edildi.','Enlace solicitado.');
+ const retry=btn(tr('Change email or retry','Adresi değiştir veya tekrar dene','Cambiar correo o reintentar'),()=>{draw()});
+ guest.disabled=false;form.replaceChildren(title,hint,retry,guest,feedback);
+ }catch(err){
+ send.disabled=email.disabled=guest.disabled=false;send.textContent=label;
+ feedback.textContent=err?.status===429?tr('Please wait before requesting another link.','Yeni bağlantı istemeden önce biraz bekle.','Espera antes de pedir otro enlace.'):tr('Could not send the link. Check your email address and try again.','Bağlantı gönderilemedi. E-posta adresini kontrol edip tekrar dene.','No se pudo enviar el enlace. Revisa tu correo e inténtalo de nuevo.');
  }
+ };
+ return
+ }
+ window.tuanaGuestMode=false;
  const {data:{user},error}=await db.auth.getUser();if(error||!user)throw Error();
  mast.querySelector('small').textContent=user.email+' · '+tr('Only saved plans and favorites sync on request. Photo uploads are optional.','Yalnızca kaydedilen planlar ve favoriler isteğinizle aktarılır. Fotoğraf yüklemek isteğe bağlıdır.','Solo se transfieren planes guardados y favoritos cuando lo solicites. Subir fotos es opcional.');
  const own=()=>db.from('remodel_plans').select('revision,snapshot').eq('owner_id',user.id).maybeSingle();

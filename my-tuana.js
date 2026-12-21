@@ -43,5 +43,9 @@ function draw(){
  window.customerPanel?.({mast,ui,tab,btn,el,tr,notice,read,store,draw});dlg.scrollTop=0;
 }
 window.myTuana=j=>{tab=j;draw();if(!dlg.open)dlg.showModal()};
-if(location.hash==='#my-tuana'||(window.tuanaCustomer?.url&&new URLSearchParams(location.search).has('code')))myTuana(0)
+if(window.tuanaCustomer?.url&&(new URLSearchParams(location.search).has('code')||location.hash.includes('error='))){
+ let page=0;
+ try{const x=read('tuanaReturnTab',null);if(x&&Number.isInteger(x.tab)&&x.tab>=0&&x.tab<=5&&Date.now()-x.at<3600000)page=x.tab;localStorage.removeItem('tuanaReturnTab')}catch{}
+ myTuana(page)
+}else if(location.hash==='#my-tuana')myTuana(0)
 })();
