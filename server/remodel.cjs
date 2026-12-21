@@ -29,6 +29,14 @@ async function intake(req,res){
 }
 async function admin(b,res){
  const bad=()=>res.status(400).json({ok:false});
+ if(b?.op==='book'||b?.op==='saveBook'){
+ const path='cost_book?id=eq.1',rates=require('./rates.json');
+ if(b.op==='book')return res.json({... (await rest(path))[0],catalog:Object.entries(rates).map(([id,[name,unit]])=>({id,name,unit}))});
+ const {costs,revision}=b;
+ if(!uuid(revision)||!costs||Array.isArray(costs)||typeof costs!=='object'||!Object.entries(costs).every(([k,v])=>/^[1-9]\d{0,2}_[012]$/.test(k)&&rates[k.split('_')[0]]&&Number.isFinite(v)&&v>=0&&v<=999999999&&+v.toFixed(2)===v))return bad();
+ const [row]=await rest(path+'&revision=eq.'+revision,'PATCH',{costs,revision:require('node:crypto').randomUUID(),updated_at:new Date().toISOString()});
+ return row?res.json(row):res.status(409).json({ok:false})
+ }
  if(b?.op==='list'){
  const offset=Number.isSafeInteger(b.offset)&&b.offset>=0?b.offset:0;
  return res.json(await rest('jobs?order=created_at.desc,id.desc&limit=50&offset='+offset))
