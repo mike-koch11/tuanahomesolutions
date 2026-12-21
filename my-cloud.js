@@ -27,14 +27,23 @@ window.customerPanel=async function({mast,ui,tab,btn,el,tr,notice,read,store,dra
  mast.querySelector('small').textContent=user.email+' · '+tr('Only saved plans and favorites sync on request. Photo uploads are optional.','Yalnızca kaydedilen planlar ve favoriler isteğinizle aktarılır. Fotoğraf yüklemek isteğe bağlıdır.','Solo se transfieren planes guardados y favoritos cuando lo solicites. Subir fotos es opcional.');
  const own=()=>db.from('remodel_plans').select('revision,snapshot').eq('owner_id',user.id).maybeSingle();
  const {data:existing,error:err}=await own();if(err)throw err;
- const confirmSync=()=>confirm(tr('Replace the cloud copy with this browser’s saved plans and favorites?','Buluttaki kopya bu tarayıcıdaki kayıtlı plan ve favorilerle değiştirilsin mi?','¿Reemplazar la copia en la nube con los planes y favoritos de este navegador?'));
- box.append(action(tr('Save to account','Hesaba kaydet','Guardar en la cuenta'),async()=>{
- if(!confirmSync())return;
- let snapshot={plans:read('myTuanaV1',{}).plans||[],favs:read('tuanaSaved',[])},revision=crypto.randomUUID();
- const query=existing?db.from('remodel_plans').update({revision,snapshot}).eq('owner_id',user.id).eq('revision',existing.revision):db.from('remodel_plans').insert({owner_id:user.id,revision,snapshot});
+ const remote=existing?.snapshot||{plans:[],favs:[]};
+ if(!Array.isArray(remote.plans)||!Array.isArray(remote.favs))throw Error();
+ const counts=tr('Account','Hesap','Cuenta')+' · '+remote.plans.length+' '+tr('plans','plan','planes')+' · '+remote.favs.length+' '+tr('favorites','favori','favoritos');
+ box.append(el('small',counts));
+ const saveCloud=async(replace=false)=>{
+ const local={plans:read('myTuanaV1',{}).plans||[],favs:read('tuanaSaved',[])};
+ if(!replace&&!local.plans.length&&!local.favs.length){notice.textContent=tr('Nothing saved here yet. Import your account copy first.','Bu cihazda kayıt yok. Varsa hesabındaki kayıtları bu cihaza aktar.','No hay datos locales. Importa primero la copia de tu cuenta.');return}
+ if(!confirm(user.email+'\n'+(replace?tr('Replace all account plans and favorites with this device’s list? Items missing here will be removed from your account.','Hesaptaki tüm plan ve favoriler bu cihazdaki listeyle değiştirilsin mi? Bu cihazda olmayanlar hesaptan silinecek.','¿Reemplazar todos los planes y favoritos de tu cuenta? Se eliminarán de tu cuenta los que falten en este dispositivo.'):tr('Add this browser’s plans and favorites to your account and keep existing items?','Bu tarayıcıdaki plan ve favoriler, mevcut kayıtlar korunarak hesabına eklensin mi?','¿Añadir los planes y favoritos de este navegador sin borrar los de tu cuenta?'))))return;
+ const snapshot=replace?local:{plans:[...new Map([...remote.plans,...local.plans].map(p=>[p.id,p])).values()],favs:[...new Set([...remote.favs,...local.favs])]},revision=crypto.randomUUID();
+  const query=existing?db.from('remodel_plans').update({revision,snapshot}).eq('owner_id',user.id).eq('revision',existing.revision):db.from('remodel_plans').insert({owner_id:user.id,revision,snapshot});
  const {data,error}=await query.select('revision').single();if(error||data.revision!==revision)throw Error();
  draw();alert(tr('Saved','Kaydedildi','Guardado'))
- }));
+ };
+ box.append(action(tr('Save to account','Hesaba kaydet','Guardar en la cuenta'),()=>saveCloud()));
+ if(existing){
+ const settings=el('details');settings.append(el('summary',tr('Manage account copy','Hesap kopyasını yönet','Administrar copia de la cuenta')),action(tr('Replace account copy','Hesap kopyasını değiştir','Reemplazar copia de la cuenta'),()=>saveCloud(true)));box.append(settings)
+ }
  if(existing)box.append(action(tr('Import to this browser','Bu tarayıcıya aktar','Importar al navegador'),async()=>{
  if(!confirm(tr('Merge into this browser? Imported copies remain after sign-out.','Bu tarayıcıdaki kayıtlarla birleştirilsin mi? Aktarılan kopyalar çıkıştan sonra da kalır.','¿Combinar con este navegador? Las copias permanecerán tras cerrar sesión.')))return;
  const {favs,plans}=existing.snapshot;
@@ -69,8 +78,8 @@ window.customerPanel=async function({mast,ui,tab,btn,el,tr,notice,read,store,dra
  }
 
  if(tab>=3){
- const {data,error}=await db.from('remodel_updates').select('details').eq('owner_id',user.id).eq('kind',['estimate','appointment','progress'][tab-3]).order('created_at',{ascending:false});if(error)throw error;
- ui.lastChild.remove();if(!data.length)ui.append(el('p',tr('No records yet.','Henüz kayıt yok.','Sin registros.')));for(const x of data)ui.append(el('div',x.details,'itemT'))
+ const {data,error}=await db.from('remodel_updates').select('details,created_at').eq('owner_id',user.id).eq('kind',['estimate','appointment','progress'][tab-3]).order('created_at',{ascending:false});if(error)throw error;
+ ui.lastChild.remove();if(!data.length)ui.append(el('p',tr('No records yet.','Henüz kayıt yok.','Sin registros.')));for(const x of data){const entry=el('div',null,'itemT');entry.append(el('small',new Date(x.created_at).toLocaleString(document.documentElement.lang)),el('p',x.details));ui.append(entry)}
  }
  }catch{warn()}
 };
