@@ -51,7 +51,7 @@ function paint(){
  d.innerHTML=`<div class="bar"><b style="margin-right:auto">${names[h]} · ${idx+1} / ${list.length}</b><button id="prev" aria-label="${t('Previous','Önceki','Anterior')}">←</button><button id="next" aria-label="${t('Next','Sonraki','Siguiente')}">→</button><button id="exit">${t('Close','Kapat','Cerrar')} ×</button></div>
  <div class="stage ${duo?'duo':''}">${duo?[i-i%2,i-i%2+1].map(j=>'<div class="pair">'+tag(j)+'<b>'+label(j)+'</b></div>').join(''):tag(i)}</div>
  <div class="strip">${list.map((j,k)=>'<button aria-current="'+(idx===k)+'">'+tag(j)+'</button>').join('')}</div>
- <div class="story"><h2>${names[h]} · ${label(i)}</h2>${notes[l][h]}<div class="bar">${heart(i)}<button id="homeTour">${open}</button><a href="${base}/remodeling-cost-calculator?lang=${lang}&room=${room}">${plan} →</a><a href="${base+prefix}/remodeling#contact">${contact}</a></div></div>`;
+ <div class="story"><h2>${names[h]} · ${label(i)}</h2>${notes[l][h]}<div class="bar">${heart(i)}<button id="homeTour">${open}</button><a href="${base}/remodeling-cost-calculator?lang=${lang}&room=${room}${room===1||room===2?'&inspiration='+i:''}">${plan} →</a><a href="${base+prefix}/remodeling#contact">${contact}</a></div></div>`;
  const interest=document.createElement('button');interest.className='myOpen';interest.textContent=t('I want something like this','Ben de böyle bir şey istiyorum','Quiero algo así');
 const bar=q('#tour .story .bar');bar.before(interest);
 const ask=bar.querySelectorAll('a')[1];ask.href=base+prefix+'/remodeling?tuanaPhoto='+i+'#contact';
