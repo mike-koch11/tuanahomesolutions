@@ -171,7 +171,7 @@ $('groups').innerHTML=R.map((r,j)=>{let list=all.filter(x=>x.j===j);return list.
 $('foot').innerHTML='<div class=row>'+btn(tr('+ Oda','+ Room','+ Habitación'),'selectRoom(a,true)')+btn(tr('+ İş ekle','+ Add service','+ Agregar trabajo'),'selectRoom(0)')+'</div>'+(all.length?'<details><summary>'+tr('Tahmini süreler','Estimated times','Plazos estimados')+'</summary>'+times(all).map(esc).join('<br>')+'</details>'+btn(tr('Seviyeleri karşılaştır','Compare tiers','Comparar niveles'),'compare=!compare;totals()','wide')+'<p class=row>'+btn(tr('Cihaza kaydet','Save locally','Guardar aquí'),'storePlan()')+btn('PDF / '+tr('Yazdır','Print','Imprimir'),'printPlan()')+'</p>'+btn(tr('Planımla teklif iste','Request an estimate with this plan','Solicitar presupuesto con este plan'),'requestEstimate()','wide go')+btn(tr('Tuana’ya e-posta hazırla','Draft email to Tuana','Preparar correo a Tuana'),'mail()','wide go'):'')+'<p><small>'+note()+'</small></p>'
 totals()
 }
-function totals(){
+function totals(){document.querySelectorAll("[data-design]").forEach(b=>b.hidden=!!room().items[b.dataset.design]);if(R.some(r=>r.galleryId)&&!new URLSearchParams(location.search).has("plan"))save();
 let all=rows(),p=sum(all),lo=0,hi=0,plus=false
 for(let {i,t,q} of all){let [l,h,b]=gradeRates[i][t];lo+=l*q;hi+=h*q;plus||=b}
 let range=money(lo)+' – '+money(hi)+(plus?'+':'')
@@ -207,11 +207,39 @@ try{let o=JSON.parse(localStorage.getItem('tuanaRooms1'));if(o){R=o.R;budget=o.b
 function language(l){L=l;$('lang').setAttribute('aria-label',tr('Dil','Language','Idioma'));for(let b of $('lang').children)b.setAttribute('aria-pressed',String(b.lang===['tr','en','es'][L]));document.documentElement.lang=['tr','en','es'][L];localized();search='';msg='';render()}
 const requestLang=['tr','en','es'].indexOf(new URLSearchParams(location.search).get('lang'));if(requestLang>=0)L=requestLang;else if(location.protocol==='https:'&&!R.some(r=>Object.keys(r.items).length))L=1;
 const galleryMap={"1": [0, 1], "8": [0, 2], "4": [1, 1], "11": [1, 2], "5": [2, 1], "10": [2, 2], "2": [3, 1], "9": [3, 2], "155": [3, 1], "157": [3, 2], "158": [3, 2], "160": [3, 2], "7": [4, 2], "139": [4, 2], "140": [4, 2], "0": [5, 1], "12": [5, 2], "146": [5, 2], "148": [5, 2], "149": [5, 2], "150": [5, 2], "151": [5, 1], "3": [6, 1], "13": [6, 2], "124": [6, 2], "125": [6, 2], "128": [6, 2], "129": [6, 2], "130": [6, 2], "132": [6, 1], "134": [6, 2], "135": [6, 2], "136": [6, 2], "42": [7, 1], "43": [7, 1], "44": [7, 2], "45": [7, 2], "46": [7, 2], "47": [7, 2], "48": [7, 2], "57": [8, 1], "58": [8, 1], "59": [8, 1], "60": [8, 2], "61": [8, 2], "62": [8, 2], "63": [8, 2], "71": [9, 1], "72": [9, 1], "73": [9, 1], "74": [9, 2], "75": [9, 2], "76": [9, 2], "84": [10, 1], "85": [10, 1], "86": [10, 1], "87": [10, 2], "88": [10, 2], "89": [10, 2], "97": [11, 1], "98": [11, 1], "99": [11, 1], "100": [11, 2], "101": [11, 2], "102": [11, 2], "109": [12, 1], "110": [12, 1], "111": [12, 1], "112": [12, 1], "113": [12, 2], "114": [12, 2], "115": [12, 2]},homes=["Colleyville", "Dallas I", "Lewisville", "Dallas II", "Fairview", "Plano I", "McKinney", "Benbrook", "Heath", "Garland I", "Denton", "Garland II", "Plano II"],photoCache={}
+const designs={"0": [25, 28, 33, 37, 71, 67, 38, 32], "1": [25, 28, 33, 37, 71, 67, 38, 32], "2": [25, 29, 37, 85, 78], "3": [25, 28, 71, 67, 38, 78], "132": [25, 28, 71, 67, 38, 78], "4": [25, 28, 29, 32, 37, 71, 67, 88], "5": [25, 28, 29, 38, 37, 71, 67], "42": [25, 28, 29, 33, 37, 71, 67, 32], "43": [33, 28, 71, 67, 38], "57": [25, 28, 33, 71, 67, 32, 29], "58": [25, 28, 33, 71, 67, 32, 29], "59": [25, 28, 33, 78], "86": [25, 28, 33, 78], "71": [25, 28, 29, 71, 67, 88, 32], "72": [25, 28, 29, 71, 67, 88, 32], "73": [25, 28, 29, 37, 88], "84": [25, 28, 33, 37, 71, 67, 78], "85": [25, 28, 33, 37, 71, 67, 78], "97": [25, 28, 33, 78], "98": [25, 28, 33, 78], "99": [25, 28, 33, 78], "109": [25, 28, 29, 348, 78], "110": [25, 28, 29, 348, 78], "111": [71, 67, 28], "112": [348, 29, 25], "151": [25, 28, 37, 78], "155": [25, 29, 38, 71, 67, 28], "7": [60, 61, 67], "47": [60, 61, 67], "75": [60, 61, 67], "102": [60, 61, 67], "114": [60, 61, 67], "136": [60, 61, 67], "140": [60, 61, 67], "150": [60, 61, 67], "157": [60, 61, 67], "8": [69, 54, 59, 60, 67, 78], "9": [52, 53, 54, 55, 191, 60, 61, 67], "10": [61, 67, 59, 54, 191], "11": [60, 61, 67, 69, 59, 54], "12": [52, 53, 54, 55, 56, 59, 189], "146": [52, 53, 54, 55, 56, 59, 189], "13": [60, 61, 67, 69, 54, 189], "89": [60, 61, 67, 69, 54, 189], "100": [60, 61, 67, 69, 54, 189], "134": [60, 61, 67, 69, 54, 189], "44": [69, 59, 54, 60, 61, 67, 219], "45": [69, 59, 54, 60, 61, 67, 219], "60": [69, 59, 54, 60, 61, 67, 219], "61": [69, 59, 54, 60, 61, 67, 219], "46": [59, 54, 60, 61, 67], "63": [59, 54, 60, 61, 67], "48": [193, 54, 60, 61, 67], "87": [193, 54, 60, 61, 67], "62": [59, 54, 56, 66, 60, 61, 67, 219], "74": [54, 55, 60, 61, 67, 189], "76": [54, 189, 66], "88": [60, 61, 67, 219, 66], "101": [52, 53, 54, 55, 189], "148": [52, 53, 54, 55, 189], "158": [52, 53, 54, 55, 189], "113": [69, 54, 189, 66], "115": [59, 54, 60, 61, 67, 189], "124": [69, 59, 54, 78], "125": [69, 59, 54, 78], "128": [69, 59, 54, 78], "130": [69, 59, 54, 78], "129": [59, 54, 191, 69], "135": [69, 54, 68], "139": [60, 61, 67, 59, 54], "149": [244], "160": [69, 54, 67]}
+function designItems(id){
+ const quantities={25:18,28:42,29:28,32:18,33:6,52:100,54:90,55:15,78:4,88:12}
+ if(['43','111'].includes(id))quantities[28]=id==='43'?20:8
+ if(['10','88','140'].includes(id))quantities[67]=2
+ if(['10','140'].includes(id))quantities[61]=2
+ return Object.fromEntries(designs[id].map(i=>[i,{q:quantities[i]||1,t:1,auto:false}]))
+}
+function designOptions(info,id,action){
+ const example=designItems(id),r=room()
+ const list=document.createElement('details'),head=document.createElement('summary')
+ head.textContent=tr('Fotoğrafa göre örnek işler','Suggested work for this photo','Trabajos sugeridos para esta foto')+' ('+designs[id].length+')'
+ head.style.cursor='pointer';list.append(head)
+ for(const i of designs[id]){
+ const line=document.createElement('div');line.style.cssText='padding:5px 0;font-size:14px'
+ line.textContent=name(i)+' · '+example[i].q+' '+unit(i)
+ const b=document.createElement('button');b.textContent='＋';b.setAttribute('aria-label','+ '+name(i))
+ b.onclick=()=>{if(r.items[i]||conflict(i))return;r.items[i]=example[i];fold.delete(a);undo=null;render()}
+ b.dataset.design=i;b.hidden=!!r.items[i];line.append(b)
+ list.append(line)
+ }
+ info.append(list)
+ if(JSON.stringify(r.items)===JSON.stringify(example)){
+ action(tr('Boş listeyle başla','Start with a blank list','Empezar con una lista vacía'),()=>{if(JSON.stringify(r.items)!==JSON.stringify(example)&&!confirm(tr('Bu odanın işleri silinsin mi?','Clear this room’s items?','¿Borrar los trabajos de esta habitación?')))return;r.items={};undo=null;render()})
+ }else action(tr('Örnek listeyi uygula','Apply sample list','Usar lista de ejemplo'),()=>{
+ if(Object.keys(r.items).length&&!confirm(tr('Bu odadaki işler örnek listeyle değiştirilsin mi?','Replace the work in this room with the sample list?','¿Reemplazar los trabajos de esta habitación con la lista de ejemplo?')))return
+ r.items=example;fold.delete(a);undo=null;render()})
+}
 let incoming=new URLSearchParams(location.search).get('inspiration')
 if(!Object.hasOwn(galleryMap,incoming))incoming=null
 function applyPhoto(j){
  const id=incoming,k=galleryMap[id][1]
- if(j<0){create(k);j=a}
+ if(j<0){create(k);j=a;R[j].items=designItems(id)}
  R[j].galleryId=id
  incoming=null
  history.replaceState(null,'',location.pathname+'?lang='+document.documentElement.lang)
@@ -230,6 +258,22 @@ function inspiration(){
  if(incoming!==null){
  action(tr('Yeni oda ekle','Add a new room','Agregar habitación'),()=>applyPhoto(-1))
  R.forEach((r,j)=>{if(r.k===k)action(tr('Fotoğrafı kullan','Use photo','Usar foto')+' · '+title(r),()=>applyPhoto(j))})
+ }
+ if(incoming===null){
+ const note=document.createElement('p');note.style.fontSize='13px'
+ note.textContent=tr('Malzemeler ve miktarlar örnektir. Tutar yalnızca seçili işleri kapsar.','Materials and quantities are examples. Only selected work is priced.','Los materiales y las cantidades son ejemplos. El cálculo solo incluye los trabajos seleccionados.')
+ const style=[
+ ['0 1 42 43 57 58 59','Açık renk ada','Light kitchen island','Isla de tonos claros'],
+ ['84 85 86','Kontrast renkli ada','Contrasting island','Isla en contraste'],
+ ['3 132','Koyu renk dolaplar','Dark cabinetry','Gabinetes oscuros'],
+ ['7 9 10 74 75 100 114 115 139 140 150 157','Yuvarlak veya oval ayna','Round or oval mirror','Espejo redondo u ovalado'],
+ ['8 44 45 61 125 128 129 130 160','Bağımsız küvet','Freestanding tub','Bañera independiente'],
+ ['12 146','Yatay desenli duş duvarı','Horizontal shower wall pattern','Pared de ducha con diseño horizontal'],
+ ['149','Sürgülü ahşap kapı','Sliding wood door','Puerta corrediza de madera'],
+ ['111','Siyah armatür','Black faucet','Grifo negro']
+ ].find(v=>v[0].split(' ').includes(String(id)))
+ if(style){const caption=document.createElement('div');caption.textContent=tr(...style.slice(1));info.append(caption)}
+ info.append(note);designOptions(info,id,action)
  }
  action(incoming!==null?tr('Vazgeç','Cancel','Cancelar'):tr('Fotoğrafı kaldır','Remove photo','Quitar foto'),()=>{if(incoming===null)delete room().galleryId;incoming=null;history.replaceState(null,'',location.pathname+'?lang='+document.documentElement.lang);save();render()})
  $('top').prepend(box)
