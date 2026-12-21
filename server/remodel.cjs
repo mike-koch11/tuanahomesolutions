@@ -1,16 +1,30 @@
 const base='https://taumjnvcmtekrebmgsyd.supabase.co';
 const stages=['Yeni başvuru','İlk görüşme','Keşif','Teklif','Onay','Uygulama','Teslim','Beklemede','Kapalı'];
 const uuid=s=>typeof s==='string'&&/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(s);
-async function api(path,method='GET',data,userToken){
- const key=process.env.TUANA_REMODEL_SERVER_KEY;
- if(!key)throw Error('config');
- const headers={apikey:key,'content-type':'application/json',Prefer:'return=representation'};
- if(userToken||!key.startsWith('sb_secret_'))headers.Authorization='Bearer '+(userToken||key);
- const r=await fetch(base+path,{method,headers,body:data&&JSON.stringify(data),redirect:'error',signal:AbortSignal.timeout(7000)});
- if(!r.ok)throw Error('db');return r.json()
+async function api(path,method,data,userToken){
+ const key='sb_publishable_hJjmJz2mZ2JBQ9aKV5Xi_A_3FVIKtq3';
+ const r=await fetch(base+path,{method,headers:{apikey:key,Authorization:'Bearer '+userToken},redirect:'error',signal:AbortSignal.timeout(7000)});
+ if(!r.ok)throw Error('user');return r.json()
 }
-const rest=(p,...args)=>api('/rest/v1/remodel_'+p,...args);
+function db(req){
+ return async(path,method='GET',data)=>{
+ const token=req.headers['x-vercel-oidc-token']||process.env.VERCEL_OIDC_TOKEN;
+ if(!token)throw Error('identity');
+ const r=await fetch(base+'/functions/v1/tuana-remodel',{method:'POST',headers:{'x-tuana-identity':token,'content-type':'application/json'},body:JSON.stringify({path,method,data}),redirect:'error',signal:AbortSignal.timeout(11000)});
+ if(!r.ok)throw Error('bridge '+r.status);
+ return r.json()
+ }
+}
+async function health(req,res){
+ try{
+ const rest=db(req);
+ const [a,b]=await Promise.all([rest('cost_book?select=id&id=eq.1'),rest('jobs?select=id&limit=0')]);
+ if(a[0]?.id===1&&Array.isArray(b))return res.json({ready:true})
+ }catch(e){console.warn('Remodel check',e.message?.startsWith('bridge ')?e.message:'unavailable')}
+ return res.status(503).json({ready:false})
+}
 async function intake(req,res){
+ const rest=db(req);
  const data=req.body?.fields||{},id=req.body?.id;
  const field=(s,n=180)=>typeof data[s]==='string'?data[s].trim().slice(0,n):'';
  const email=field('email',320).toLowerCase(),customer=(field('first_name')+' '+field('last_name')).trim();
@@ -27,7 +41,8 @@ async function intake(req,res){
  try{await rest('jobs','POST',{id,customer,email,owner_id,scope,phone:field('phone'),city:field('project_city'),service:field('service'),message:field('message',9000),locale:field('locale',2)})}catch{console.warn('Remodel CRM copy unavailable, recover from Formspree',id)}
  return res.json({ok:true})
 }
-async function admin(b,res){
+async function admin(b,res,req){
+ const rest=db(req);
  const bad=()=>res.status(400).json({ok:false});
  if(b?.op==='book'||b?.op==='saveBook'){
  const path='cost_book?id=eq.1',rates=require('./rates.json');
@@ -61,4 +76,4 @@ async function admin(b,res){
  }
  return bad()
 }
-module.exports={intake,admin}
+module.exports={intake,admin,health}
