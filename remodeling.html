@@ -472,7 +472,9 @@ display:grid;place-items:center;position:absolute;z-index:3;left:0;top:2%;width:
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 25000);
         try {
+          const scope=window.getTuanaQuote?.();
           const internal=location.origin==='https://www.tuanahomesolutions.com';
+          if(scope&&!internal){alert(({'en':'Preview only. Your plan was not sent.','tr':'Önizleme. Planınız gönderilmedi.','es':'Vista previa. No se envió el plan.'})[document.documentElement.lang]);return}
           const headers={'Accept':'application/json'};
           let payload=data;
           if(internal){
@@ -484,13 +486,13 @@ display:grid;place-items:center;position:absolute;z-index:3;left:0;top:2%;width:
               if(!session||session.user.email.toLowerCase()!==String(data.get('email')).trim().toLowerCase()){alert(document.getElementById('connectProject').title);throw Error('Account required')}
               headers.Authorization='Bearer '+session.access_token;
             }
-            payload=JSON.stringify({action:'remodel-intake',id:crypto.randomUUID(),fields:{...Object.fromEntries(data),locale:document.documentElement.lang.slice(0,2)}})
+            payload=JSON.stringify({action:'remodel-intake',scope,id:crypto.randomUUID(),fields:{...Object.fromEntries(data),locale:document.documentElement.lang.slice(0,2)}})
           }
           const response = await fetch(internal?'/api/staff':form.action,{method:'POST',body:payload,signal:controller.signal,headers});
           if (!response.ok) throw new Error('Submission failed');
           if (response.ok) {
             success.style.display = 'block';
-            form.reset();
+            form.reset();window.clearTuanaQuote?.();
           }
         } catch (err) {
           document.getElementById('form-error').hidden = false;
@@ -523,6 +525,6 @@ display:grid;place-items:center;position:absolute;z-index:3;left:0;top:2%;width:
  const msg="I would like something similar"+' · '+names[home]+' · https://www.tuanahomesolutions.com/gallery?project='+home+'&photo='+Number(id);
  if(!field.value.includes(msg))field.value=(field.value?field.value+'\n':'')+msg;
 })();
-</script></body>
+</script><script src="/plan-attachment.js"></script></body>
 </html>
 

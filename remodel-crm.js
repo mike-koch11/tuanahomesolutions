@@ -31,8 +31,48 @@ function open(j){
  if(type==='number'){x.min=0;x.step=k==='progress'?1:.01;if(k==='progress')x.max=100}
  if(k==='visit'&&j.visit){let d=new Date(j.visit);x.value=new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,16)}else x.value=j[k]??'';
  x.oninput=()=>dirty=true;l.append(x);fields.append(l)}
+ let pricing;
+ if(j.scope?.lines?.length){
+ const scope=j.scope,block=el('section'),table=el('div'),out=el('p'),costs=[];
+ block.className='calc';table.className='scopeList';
+ block.append(el('h2','Müşterinin planı'),el('p',scope.lines.length+' kalem · Tahmin '+money(scope.total)+(scope.budget!=null?' · Hedef '+money(scope.budget):' · Hedef paylaşılmadı')),el('b','Şirket içi birim maliyetler'),table);
+ function num(n,label,max=999999999){let x=el('input');x.type='number';x.setAttribute('aria-label',label);x.placeholder='Birim maliyet';x.min=0;x.max=max;x.step='.01';x.value=n??'';x.oninput=()=>{dirty=true;calc()};return x}
+ scope.lines.forEach((l,k)=>{
+ let row=el('div'),name=el('div',l.name),x=num(j.pricing?.costs[k],l.name+' birim maliyeti');
+ name.append(el('small',l.room+' · '+['Economy','Standard','Premium'][l.t]+' · '+l.q+' '+l.unit+' × '+money(l.price)+' = '+money(l.amount)));
+ costs.push(x);row.append(name,x);table.append(row)
+ });
+ let extra=num(j.pricing?.extra??0,'Ek maliyet'),margin=num(j.pricing?.margin??0,'Brüt marj',99.99),pair=el('div');pair.className='pair';
+ for(let [v,x] of [['Ek maliyet ($)',extra],['Hedef brüt marj (%)',margin]]){let lab=el('label',v);lab.append(x);pair.append(lab)}
+ const use=el('button','Teklif tutarına aktar'),print=el('button','Müşteri teklifini yazdır / PDF');
+ let target;
+ function calc(){
+ const missing=costs.filter(x=>!x.value).length;
+ use.disabled=true;
+ if(missing||![...costs,margin,extra].every(x=>x.value!==''&&x.validity.valid)){out.textContent=missing?missing+' kalemin maliyeti eksik.':'Tutarları ve marjı kontrol edin.';return}
+ const cost=costs.reduce((a,x,k)=>a+Math.round(scope.lines[k].q*Number(x.value)*100),Math.round(Number(extra.value)*100))/100;
+ target=Math.round(cost*100/(1-Number(margin.value)/100))/100;
+ use.disabled=target>=1e10||target===0;
+ out.textContent='Maliyet '+money(cost)+' · Önerilen teklif '+money(target)+' · Brüt kâr '+money(target-cost);
+ if(input.quote.valueAsNumber>0)out.textContent+='\nMevcut teklifin brüt marjı %'+((1-cost/input.quote.valueAsNumber)*100).toFixed(2)
+ }
+ input.quote.addEventListener('input',calc);
+ use.onclick=()=>{input.quote.value=target.toFixed(2);dirty=true;calc();say('Teklif alanı güncellendi. Kaydetmeyi unutmayın.')};
+ pricing=()=>({costs:costs.map(x=>x.value===''?null:+x.value),margin:+margin.value,extra:+extra.value});
+ print.onclick=()=>{
+ if(!(input.quote.valueAsNumber>0&&input.quote.validity.valid))return say('Önce geçerli bir teklif tutarı girin.');
+ const paper=el('section');paper.id='clientQuote';
+ const T=(en,tr,es)=>({tr,es})[j.locale]||en;
+ const title=el('h1','TUANA');title.append(el('small','HOME SOLUTIONS'));
+ paper.append(title,el('h2',T('Remodeling estimate','Tadilat teklifi','Presupuesto de remodelación')),el('p',j.customer+' · '+j.city+' · '+new Date().toISOString().slice(0,10)),el('b',T('Estimated total','Teklif tutarı','Total estimado')+'   '+money(input.quote.valueAsNumber)),el('p',T('Subject to site verification.','Yerinde inceleme ile kesinleşir.','Sujeto a verificación en sitio.')));
+ for(const l of scope.lines)paper.append(el('div',l.room+' · '+(l.localized||l.name)+' · '+['Economy','Standard','Premium'][l.t]+' · '+l.q+' '+(l.localUnit||l.unit)));
+ document.body.append(paper);try{window.print()}finally{paper.remove()}
+ };
+ block.append(pair,out,use,print);c.insertBefore(block,fields);calc()
+ }
+
  const save=el('button','Kaydet');save.className='primary';c.append(save);
- act(save,async()=>{const body={op:'save',id:j.id,revision:j.revision};
+ act(save,async()=>{if([...c.querySelectorAll('.calc input')].some(x=>!x.reportValidity()))return;const body={pricing:pricing?.(),op:'save',id:j.id,revision:j.revision};
  for(let [k,x] of Object.entries(input)){if(!x.reportValidity())return;body[k]=x.type==='number'?x.value===''&&k==='quote'?null:+x.value:k==='visit'?x.value?new Date(x.value).toISOString():null:x.value}
  Object.assign(j,await request(body));if(selected===j)open(j);say('Kaydedildi.');});
  if(!j.owner_id){c.append(el('p','Misafir başvurusu. Doğrulanmış portal hesabına bağlı değil.'));return}

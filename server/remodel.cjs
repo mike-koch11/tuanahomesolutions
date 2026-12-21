@@ -15,14 +15,16 @@ async function intake(req,res){
  const field=(s,n=180)=>typeof data[s]==='string'?data[s].trim().slice(0,n):'';
  const email=field('email',320).toLowerCase(),customer=(field('first_name')+' '+field('last_name')).trim();
  if(!uuid(id)||!customer||!/^\S+@\S+\.\S+$/.test(email))return res.status(400).json({ok:false});
+ let scope=null;
+ try{scope=require('./scope.cjs')(req.body.scope,field("locale",2))}catch{return res.status(400).json({ok:false})}
  let owner_id=null;
  if(req.headers.authorization?.startsWith('Bearer ')){
  const user=await api('/auth/v1/user','GET',null,req.headers.authorization.slice(7));
  if(user.email_confirmed_at&&user.email?.toLowerCase()===email&&uuid(user.id))owner_id=user.id
  }
- const sent=await fetch('https://formspree.io/f/mykqwore',{method:'POST',headers:{Accept:'application/json','Content-Type':'application/json'},body:JSON.stringify({first_name:field('first_name'),last_name:field('last_name'),email,phone:field('phone'),project_city:field('project_city'),service:field('service'),message:field('message',9000),reference:id}),redirect:'error',signal:AbortSignal.timeout(12000)});
+ const sent=await fetch('https://formspree.io/f/mykqwore',{method:'POST',headers:{Accept:'application/json','Content-Type':'application/json'},body:JSON.stringify({first_name:field('first_name'),last_name:field('last_name'),email,phone:field('phone'),project_city:field('project_city'),service:field('service'),message:field('message',9000),reference:id,...(scope?{plan:JSON.stringify(scope)}:{})}),redirect:'error',signal:AbortSignal.timeout(12000)});
  if(!sent.ok)return res.status(502).json({ok:false});
- try{await rest('jobs','POST',{id,customer,email,owner_id,phone:field('phone'),city:field('project_city'),service:field('service'),message:field('message',9000),locale:field('locale',2)})}catch{console.warn('Remodel CRM copy unavailable, recover from Formspree',id)}
+ try{await rest('jobs','POST',{id,customer,email,owner_id,scope,phone:field('phone'),city:field('project_city'),service:field('service'),message:field('message',9000),locale:field('locale',2)})}catch{console.warn('Remodel CRM copy unavailable, recover from Formspree',id)}
  return res.json({ok:true})
 }
 async function admin(b,res){
@@ -35,8 +37,10 @@ async function admin(b,res){
  const path='jobs?id=eq.'+b.id;
  if(b.op==='save'){
  const {stage,quote,paid,visit,notes,progress}=b;
+ const pricing=b.pricing;
+ if(pricing!==undefined&&(!pricing||!Array.isArray(pricing.costs)||pricing.costs.length>700||!pricing.costs.every(x=>x===null||Number.isFinite(x)&&x>=0&&x<1e9)||!Number.isFinite(pricing.margin)||pricing.margin<0||pricing.margin>=100||!Number.isFinite(pricing.extra)||pricing.extra<0||pricing.extra>=1e10))return bad();
  if(!uuid(b.revision)||!stages.includes(stage)||typeof notes!=='string'||notes.length>6000||![quote,paid].every(x=>x===null||Number.isFinite(x)&&x>=0&&x<1e10)||!Number.isInteger(progress)||progress<0||progress>100||visit!==null&&(typeof visit!=='string'||!Number.isFinite(Date.parse(visit))))return bad();
- const rows=await rest(path+'&revision=eq.'+b.revision,'PATCH',{stage,quote,paid,visit,notes,progress,revision:require('node:crypto').randomUUID()});
+ const rows=await rest(path+'&revision=eq.'+b.revision,'PATCH',{stage,quote,paid,visit,notes,progress,pricing:pricing&&{costs:pricing.costs,margin:pricing.margin,extra:pricing.extra},revision:require('node:crypto').randomUUID()});
  return rows.length?res.json(rows[0]):res.status(409).json({ok:false})
  }
  const [job]=await rest(path);
