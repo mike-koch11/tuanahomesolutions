@@ -1,14 +1,15 @@
 // Build with the dedicated customer's publishable config. Never set a service key.
-window.tuanaCustomer={url:'',key:'',providers:[]};
+window.tuanaCustomer={url:'https://taumjnvcmtekrebmgsyd.supabase.co',key:'sb_publishable_hJjmJz2mZ2JBQ9aKV5Xi_A_3FVIKtq3',providers:[]};
 window.customerPanel=async function({mast,ui,tab,btn,el,tr,notice,read,store,draw}){
- const cfg=window.tuanaCustomer;if(!cfg.url||!cfg.key)return;
+ const cfg=window.tuanaCustomer;if(!cfg.url||!cfg.key||location.protocol!=='https:')return;
  const box=el('div',null,'rowT');ui.prepend(box);
  const warn=()=>notice.textContent=tr('Unable to complete this action. Refresh and retry.','İşlem tamamlanamadı. Yenileyip tekrar deneyin.','No se pudo completar. Actualiza e inténtalo de nuevo.');
  const action=(txt,fn)=>btn(txt,async e=>{e.currentTarget.disabled=true;let b=e.currentTarget;try{await fn()}catch{warn()}finally{b.disabled=false}});
  try{
  const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2.57.4?bundle');
+ if(!mast.isConnected)return;
  const db=window.myCustomerClient??=createClient(cfg.url,cfg.key,{auth:{storageKey:'my-tuana-auth-v1',flowType:'pkce',storage:localStorage}});
- const back=location.origin+location.pathname+'?lang='+document.documentElement.lang+'#my-tuana';
+ const back=location.origin+location.pathname+'?lang='+document.documentElement.lang;
  const {data:{session}}=await db.auth.getSession();
  if(!session){
  const login=btn(tr('Save across devices','Cihazlarımda kullan','Usar en mis dispositivos'),()=>{
@@ -41,7 +42,9 @@ window.customerPanel=async function({mast,ui,tab,btn,el,tr,notice,read,store,dra
  const v=read('myTuanaV1',{plans:[],photos:[]});v.plans.push(...plans.filter(p=>!v.plans.some(a=>a.id===p.id)));
  store('myTuanaV1',v);store('tuanaSaved',[...new Set([...read('tuanaSaved',[]),...favs])]);location.reload()
  }));
- box.append(action(tr('Sign out','Çıkış yap','Cerrar sesión'),async()=>{const {error}=await db.auth.signOut({scope:'local'});if(error)throw error;location.reload()}));
+ box.append(action(tr('Sign out','Çıkış yap','Cerrar sesión'),async()=>{const {error}=await db.auth.signOut({scope:'local'});if(error)throw error;
+ if(confirm(tr('Also clear My Tuana favorites, drafts, plans and photos on this browser?','Bu tarayıcıdaki My Tuana favorileri, taslakları, planları ve fotoğrafları da silinsin mi?','¿Borrar también favoritos, borradores, planes y fotos de My Tuana de este navegador?')))for(const key of ['tuanaSaved','tuanaRooms1','myTuanaV1'])localStorage.removeItem(key);
+ location.reload()}));
  if(tab>=3){
  const {data,error}=await db.from('remodel_updates').select('details').eq('owner_id',user.id).eq('kind',['estimate','appointment','progress'][tab-3]).order('created_at',{ascending:false});if(error)throw error;
  ui.lastChild.remove();if(!data.length)ui.append(el('p',tr('No records yet.','Henüz kayıt yok.','Sin registros.')));for(const x of data)ui.append(el('div',x.details,'itemT'))
