@@ -21,3 +21,9 @@
 #myT [hidden]{display:none!important}
 body:has(#myT[open]){overflow:hidden}
 @media print{.myOpen,#myT{display:none!important}}
+#myT .accessT{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px;background:#eaf1eb;border-radius:10px;width:100%;margin:0;overflow-wrap:anywhere}
+#myT .accessT label,#myT .accessT small{flex:0 0 100%;margin:0;text-transform:none;letter-spacing:normal}
+#myT .accessT label{font:600 16px Arial;color:#143b33}
+#myT .accessT input{flex:1 1 180px;min-width:0;color:#143b33;background:white;margin:0}
+#myT .accessT small:empty{display:none}
+@media(max-width:560px){#myT .accessT button,#myT .accessT input{width:100%;flex-basis:100%}}
