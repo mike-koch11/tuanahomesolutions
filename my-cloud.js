@@ -1,0 +1,76 @@
+// Build with the dedicated customer's publishable config. Never set a service key.
+window.tuanaCustomer={url:'https://taumjnvcmtekrebmgsyd.supabase.co',key:'sb_publishable_hJjmJz2mZ2JBQ9aKV5Xi_A_3FVIKtq3',providers:[]};
+window.customerPanel=async function({mast,ui,tab,btn,el,tr,notice,read,store,draw}){
+ const cfg=window.tuanaCustomer;if(!cfg.url||!cfg.key||location.protocol!=='https:')return;
+ const box=el('div',null,'rowT');ui.prepend(box);
+ const warn=()=>notice.textContent=tr('Unable to complete this action. Refresh and retry.','İşlem tamamlanamadı. Yenileyip tekrar deneyin.','No se pudo completar. Actualiza e inténtalo de nuevo.');
+ const action=(txt,fn)=>btn(txt,async e=>{e.currentTarget.disabled=true;let b=e.currentTarget;try{await fn()}catch{warn()}finally{b.disabled=false}});
+ try{
+ const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2.57.4?bundle');
+ if(!mast.isConnected)return;
+ const db=window.myCustomerClient??=createClient(cfg.url,cfg.key,{auth:{storageKey:'my-tuana-auth-v1',flowType:'pkce',storage:localStorage}});
+ const back=location.origin+location.pathname+'?lang='+document.documentElement.lang;
+ const {data:{session}}=await db.auth.getSession();
+ if(!session){
+ const login=btn(tr('Save across devices','Cihazlarımda kullan','Usar en mis dispositivos'),()=>{
+ box.replaceChildren();const email=el('input');email.type='email';email.required=true;email.placeholder=tr('Email','E-posta','Correo electrónico');
+ box.append(email,action(tr('Send sign-in link','Giriş bağlantısı gönder','Enviar enlace'),async()=>{
+ if(!email.reportValidity())return;
+ const {error}=await db.auth.signInWithOtp({email:email.value.trim(),options:{emailRedirectTo:back}});
+ if(error)throw error;box.textContent=tr('Open the email link in this browser.','E-postadaki bağlantıyı bu tarayıcıda açın.','Abre el enlace en este navegador.')
+ }));
+ for(const provider of cfg.providers.filter(x=>['google','apple'].includes(x)))box.append(action(provider==='google'?'Google':'Apple',async()=>{const {error}=await db.auth.signInWithOAuth({provider,options:{redirectTo:back}});if(error)throw error}));
+ box.append(btn(tr('Continue as guest','Misafir olarak devam et','Continuar como invitado'),()=>draw()))
+ });box.append(login);return
+ }
+ const {data:{user},error}=await db.auth.getUser();if(error||!user)throw Error();
+ mast.querySelector('small').textContent=user.email+' · '+tr('Only saved plans and favorites sync on request. Photo uploads are optional.','Yalnızca kaydedilen planlar ve favoriler isteğinizle aktarılır. Fotoğraf yüklemek isteğe bağlıdır.','Solo se transfieren planes guardados y favoritos cuando lo solicites. Subir fotos es opcional.');
+ const own=()=>db.from('remodel_plans').select('revision,snapshot').eq('owner_id',user.id).maybeSingle();
+ const {data:existing,error:err}=await own();if(err)throw err;
+ const confirmSync=()=>confirm(tr('Replace the cloud copy with this browser’s saved plans and favorites?','Buluttaki kopya bu tarayıcıdaki kayıtlı plan ve favorilerle değiştirilsin mi?','¿Reemplazar la copia en la nube con los planes y favoritos de este navegador?'));
+ box.append(action(tr('Save to account','Hesaba kaydet','Guardar en la cuenta'),async()=>{
+ if(!confirmSync())return;
+ let snapshot={plans:read('myTuanaV1',{}).plans||[],favs:read('tuanaSaved',[])},revision=crypto.randomUUID();
+ const query=existing?db.from('remodel_plans').update({revision,snapshot}).eq('owner_id',user.id).eq('revision',existing.revision):db.from('remodel_plans').insert({owner_id:user.id,revision,snapshot});
+ const {data,error}=await query.select('revision').single();if(error||data.revision!==revision)throw Error();
+ draw();alert(tr('Saved','Kaydedildi','Guardado'))
+ }));
+ if(existing)box.append(action(tr('Import to this browser','Bu tarayıcıya aktar','Importar al navegador'),async()=>{
+ if(!confirm(tr('Merge into this browser? Imported copies remain after sign-out.','Bu tarayıcıdaki kayıtlarla birleştirilsin mi? Aktarılan kopyalar çıkıştan sonra da kalır.','¿Combinar con este navegador? Las copias permanecerán tras cerrar sesión.')))return;
+ const {favs,plans}=existing.snapshot;
+ if(!Array.isArray(favs)||!favs.every(i=>Number.isInteger(i)&&i>=0&&i<=160)||!Array.isArray(plans)||!plans.every(p=>typeof p.name==='string'&&Number.isFinite(p.total)&&Array.isArray(p.R)&&p.R.length&&p.R.every(r=>Number.isInteger(r.k)&&r.k>=0&&r.k<=18&&Object.entries(r.items).every(([k,x])=>/^[1-9]\d{0,2}$/.test(k)&&+k<=350&&Number.isFinite(x.q)&&[0,1,2].includes(x.t)))))throw Error();
+ const v=read('myTuanaV1',{plans:[],photos:[]});v.plans.push(...plans.filter(p=>!v.plans.some(a=>a.id===p.id)));
+ store('myTuanaV1',v);store('tuanaSaved',[...new Set([...read('tuanaSaved',[]),...favs])]);location.reload()
+ }));
+ box.append(action(tr('Sign out','Çıkış yap','Cerrar sesión'),async()=>{const {error}=await db.auth.signOut({scope:'local'});if(error)throw error;
+ if(confirm(tr('Also clear My Tuana favorites, drafts, plans and photos on this browser?','Bu tarayıcıdaki My Tuana favorileri, taslakları, planları ve fotoğrafları da silinsin mi?','¿Borrar también favoritos, borradores, planes y fotos de My Tuana de este navegador?')))for(const key of ['tuanaSaved','tuanaRooms1','myTuanaV1'])localStorage.removeItem(key);
+ location.reload()}));
+  if(tab===2){
+ const gallery=el('div',null,'picsT');ui.append(el('h3',tr('Account photos','Hesap fotoğrafları','Fotos de la cuenta')),el('small',tr('Only shared photos are visible to the remodeling team.','Tadilat ekibi yalnızca paylaştığınız hesap fotoğraflarını görebilir.','El equipo solo ve las fotos que compartes.')),gallery);
+ const {data:photos,error}=await db.from('remodel_photos').select('slot,image,shared,photo_id').eq('owner_id',user.id).order('slot');
+ if(error)throw error;
+ for(const row of photos){
+ const div=el('div'),im=el('img');im.src=row.image;im.alt='My Tuana '+row.slot;
+ div.append(im,action(row.shared?tr('Stop sharing','Paylaşımı durdur','Dejar de compartir'):tr('Share with Tuana','Tuana ile paylaş','Compartir con Tuana'),async()=>{
+ const {error}=await db.from('remodel_photos').update({shared:!row.shared}).eq('owner_id',user.id).eq('photo_id',row.photo_id).select('slot').single();if(error)throw error;draw()
+ }),action(tr('Delete from account','Hesaptan sil','Eliminar de la cuenta'),async()=>{
+ if(!confirm(tr('Delete account copy?','Hesaptaki kopya silinsin mi?','¿Eliminar la copia de la cuenta?')))return;
+ const {error}=await db.from('remodel_photos').delete().eq('owner_id',user.id).eq('photo_id',row.photo_id);if(error)throw error;draw()
+ }));gallery.append(div)
+ }
+ const local=read('myTuanaV1',{}).photos||[];
+ for(const [k,photo] of local.entries()){
+ const cell=ui.querySelector('.picsT').children[k];if(!cell||photos.some(r=>r.image===photo.src))continue;
+ cell.append(action(tr('Save privately','Hesabıma özel kaydet','Guardar en privado'),async()=>{
+ const slot=Array.from({length:12},(_,j)=>j+1).find(n=>!photos.some(p=>p.slot===n));if(!slot||photo.src.length>420000){notice.textContent=tr('Limit: 12 photos, 300 KB each.','Sınır 12 fotoğraf, her biri 300 KB.','Máximo 12 fotos de 300 KB.');return}
+ const {error}=await db.from('remodel_photos').insert({owner_id:user.id,slot,image:photo.src,shared:false});if(error)throw error;draw()
+ }))
+ }
+ }
+
+ if(tab>=3){
+ const {data,error}=await db.from('remodel_updates').select('details').eq('owner_id',user.id).eq('kind',['estimate','appointment','progress'][tab-3]).order('created_at',{ascending:false});if(error)throw error;
+ ui.lastChild.remove();if(!data.length)ui.append(el('p',tr('No records yet.','Henüz kayıt yok.','Sin registros.')));for(const x of data)ui.append(el('div',x.details,'itemT'))
+ }
+ }catch{warn()}
+};

@@ -133,6 +133,7 @@ const groupsToCheck=[[1,2,3,4,5,6,7,8,144,145],[25,26,27,39,40,171],[28,30,165,1
 
 function render(){
 $('hero').innerHTML='<small style="color:#ebce99;letter-spacing:2px">DALLAS – FORT WORTH &nbsp; / &nbsp; USD</small><h1>'+tr('Tadilatım ne kadara mal olur?','What will my remodel cost?','¿Cuánto costará mi remodelación?')+'</h1>'+btn(tr('Oda oda planla','Plan by room','Planear por habitación'),'selectRoom(a,true)',pick||a?'on':'')+btn(tr('İşleri tek tek seç','Choose individual services','Elegir trabajos uno por uno'),'selectRoom(0)',!pick&&!a?'on':'')
+$('hero').insertAdjacentHTML('beforeend',' <button class="myOpen" onclick="myTuana(1)">My Tuana ↗</button>')
 let r=room()
 $('top').innerHTML='<div class=rooms>'+R.map((v,j)=>btn(j?esc(title(v)):tr("İşleri tek tek seç","Choose individual services","Elegir trabajos uno por uno"), 'selectRoom('+j+')',!pick&&a===j?'on':'')).join('')+'</div>'+(pick?'<h2 style="margin-top:20px">'+tr('Hangi alanı ekleyelim?','Which space would you like to add?','¿Qué espacio desea agregar?')+'</h2><small>'+concept()+'</small><div class=grid>'+types[L].slice(1).map((n,j)=>btn(photo(j)+'<span>'+String(j+1).padStart(2,'0')+'</span>'+n,'create('+(j+1)+')')).join('')+'</div>':(a?measureBox(r)+starterBox():'')+compareLook()+'<input class=wide id=q type=search value="'+esc(search)+'" placeholder="'+tr('350 iş içinde ara','Search 350 services','Buscar entre 350 servicios')+'" oninput="search=this.value;catalog()">')
 $('tools').innerHTML='<div class=row><h2>'+tr('Projem','My project','Mi proyecto')+'</h2>'+btn(tr('Temizle','Clear','Borrar'),'resetAll()','link')+'</div><label>'+tr('Hedef bütçe · isteğe bağlı','Target budget · optional','Presupuesto · opcional')+' <input style="width:115px" type=number min=0 placeholder="USD" value="'+(budget||'')+'" oninput="budget=Math.max(0,+this.value);totals()"></label>'
@@ -167,7 +168,7 @@ function qty(el,j,i){if(!el.validity.valid||!el.value){el.value=R[j].items[i].q;
 function panel(){
 let all=rows()
 $('groups').innerHTML=R.map((r,j)=>{let list=all.filter(x=>x.j===j);return list.length?'<details '+(fold.has(j)?'':'open')+' ontoggle="if(this.isConnected)this.open?fold.delete('+j+'):fold.add('+j+')"><summary>'+esc(title(r))+' · '+money(sum(list))+'</summary>'+list.map(({i,q,t})=>'<div class=line><button title="'+name(i)+'" onclick="edit('+j+','+i+')">'+name(i)+'</button><input aria-label="'+name(i)+'" type=number required min="'+(['ft²','fit','saat'].includes(data[i][2])?'.01" step="any':'1" step="1')+'" max=100000 id=q'+j+'_'+i+' value="'+q+'" oninput="live(this)" onchange="qty(this,'+j+','+i+')"><small>'+unit(i)+'</small><b>'+money(q*mid(i,t))+'</b><button aria-label="'+tr('Sil','Remove','Quitar')+'" onclick="remove('+j+','+i+')">×</button></div>').join('')+'</details>':''}).join('')
-$('foot').innerHTML='<div class=row>'+btn(tr('+ Oda','+ Room','+ Habitación'),'selectRoom(a,true)')+btn(tr('+ İş ekle','+ Add service','+ Agregar trabajo'),'selectRoom(0)')+'</div>'+(all.length?'<details><summary>'+tr('Tahmini süreler','Estimated times','Plazos estimados')+'</summary>'+times(all).map(esc).join('<br>')+'</details>'+btn(tr('Seviyeleri karşılaştır','Compare tiers','Comparar niveles'),'compare=!compare;totals()','wide')+'<p class=row>'+btn(tr('Cihaza kaydet','Save locally','Guardar aquí'),'storePlan()')+btn('PDF / '+tr('Yazdır','Print','Imprimir'),'printPlan()')+'</p>'+btn(tr('Tuana’ya e-posta hazırla','Draft email to Tuana','Preparar correo a Tuana'),'mail()','wide go'):'')+'<p><small>'+note()+'</small></p>'
+$('foot').innerHTML='<div class=row>'+btn(tr('+ Oda','+ Room','+ Habitación'),'selectRoom(a,true)')+btn(tr('+ İş ekle','+ Add service','+ Agregar trabajo'),'selectRoom(0)')+'</div>'+(all.length?'<details><summary>'+tr('Tahmini süreler','Estimated times','Plazos estimados')+'</summary>'+times(all).map(esc).join('<br>')+'</details>'+btn(tr('Seviyeleri karşılaştır','Compare tiers','Comparar niveles'),'compare=!compare;totals()','wide')+'<p class=row>'+btn(tr('Cihaza kaydet','Save locally','Guardar aquí'),'storePlan()')+btn('PDF / '+tr('Yazdır','Print','Imprimir'),'printPlan()')+'</p>'+btn(tr('Planımla teklif iste','Request an estimate with this plan','Solicitar presupuesto con este plan'),'requestEstimate()','wide go')+btn(tr('Tuana’ya e-posta hazırla','Draft email to Tuana','Preparar correo a Tuana'),'mail()','wide go'):'')+'<p><small>'+note()+'</small></p>'
 totals()
 }
 function totals(){
@@ -187,6 +188,17 @@ function report(){let all=rows();return ['DFW · '+money(sum(all))+'   /   '+$('
 function printPlan(){printed();window.print()}
 window.onbeforeprint=()=>printed()
 function mail(){let m=$('modal');m.innerHTML='<h3>Tuana Home Solutions</h3><textarea></textarea><p>mike@tuanahomesolutions.com</p>'+btn(tr('Kapat','Close','Cerrar'),'document.getElementById(\'modal\').close()')+btn(tr('E-posta uygulamasını aç','Open mail app','Abrir correo'),'compose()','go');m.querySelector('textarea').value=report();m.showModal()}
+function requestEstimate(){
+ const lines=rows().map(({i,j,t,q})=>({i,t,q,room:j?title(R[j]).slice(0,80):tr('Genel','General','General'),name:name(i),unit:unit(i),price:mid(i,t)}));
+ if(!lines.length)return;
+ if(lines.length>700){alert(tr('En fazla 700 satır ekleyebilirsiniz.','Limit of 700 lines.','Máximo de 700 líneas.'));return}
+ const plan={lines,total:sum(rows()),budget};
+ try{
+ const key=crypto.randomUUID();sessionStorage.setItem('tuanaQuote:'+key,JSON.stringify(plan));
+ location.assign(returnUrl()+'?planRef='+key+'#contact')
+ }catch{alert(tr('Tarayıcı depolaması kapalı. PDF olarak kaydedin.','Storage unavailable. Save a PDF.','Almacenamiento no disponible. Guarda un PDF.'))}
+}
+
 function compose(){let url='mailto:mike@tuanahomesolutions.com?subject=DFW%20Remodel&body='+encodeURIComponent($('modal').querySelector('textarea').value);if(url.length>1950){$('modal').querySelector('textarea').select();alert(tr('Uzun projeyi kopyalayıp e-postaya yapıştırın.','Copy the selected project into your email.','Copie el proyecto seleccionado en su correo.'));return}location.href=url}
 function storePlan(){undo=null;msg=save()?tr('Bu tarayıcıya kaydedildi.','Saved in this browser.','Guardado en este navegador.'):tr('Kayıt engellendi. PDF kullanın.','Storage blocked. Use PDF.','Guardado bloqueado. Use PDF.');totals()}
 function resetAll(){if(confirm(tr('Projeyi temizle?','Clear project?','¿Borrar el proyecto?'))){R=[{k:0,items:{}}];budget=0;fold.clear();save();selectRoom(0,true)}}
@@ -195,4 +207,12 @@ try{let o=JSON.parse(localStorage.getItem('tuanaRooms1'));if(o){R=o.R;budget=o.b
 function language(l){L=l;$('lang').setAttribute('aria-label',tr('Dil','Language','Idioma'));for(let b of $('lang').children)b.setAttribute('aria-pressed',String(b.lang===['tr','en','es'][L]));document.documentElement.lang=['tr','en','es'][L];localized();search='';msg='';render()}
 const requestLang=['tr','en','es'].indexOf(new URLSearchParams(location.search).get('lang'));if(requestLang>=0)L=requestLang;else if(location.protocol==='https:'&&!R.some(r=>Object.keys(r.items).length))L=1;
 language(L)
-</script></html>
+const requestedRoom=Number(new URLSearchParams(location.search).get('room'));
+if([1,2,3,4,5,6,7,10,11,14,15].includes(requestedRoom)&&R.length===1&&!R[0].k&&!Object.keys(R[0].items).length)create(requestedRoom)
+
+window.plannerT={take:()=>({R:structuredClone(R),budget,total:sum(rows())}),load:p=>{
+ if(rows().length&&!confirm(tr('Mevcut taslak değiştirilsin mi?','Replace current draft?','¿Reemplazar el borrador actual?')))return false;
+ R=structuredClone(p.R);budget=p.budget;fold.clear();selectRoom(R.length-1);return true
+}};
+try{let id=new URLSearchParams(location.search).get('plan'),p=JSON.parse(localStorage.myTuanaV1).plans.find(v=>v.id===id);if(p)plannerT.load(p)}catch{}
+</script><link rel="stylesheet" href="/my-tuana.css"><script defer src="/my-cloud.js"></script><script defer src="/my-tuana.js"></script></html>

@@ -1,0 +1,43 @@
+.page-hero,#feature{display:none!important}
+.gallery-page{padding-top:38px!important}
+#folio,#tour{--g:#143d34;color:var(--g);font:15px/1.5 Inter,Arial,sans-serif;text-align:left;letter-spacing:normal}
+#folio *,#tour *{box-sizing:border-box}
+#folio button,#tour button,#folio a,#tour a{background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-decoration:none;padding:0}
+#folio .lead{display:grid;grid-template-columns:3fr 2fr;background:var(--g);color:#fff}
+#folio img,#tour img{display:block;width:100%;height:100%;object-fit:cover}
+#folio .cover{height:clamp(340px,34vw,495px);overflow:hidden}
+#folio .intro{padding:clamp(24px,3.2vw,58px);align-self:center}
+#folio small,#tour small{font:600 11px Arial;letter-spacing:2px;color:#edd09c}
+#folio h1,#tour h2,#folio h2{font:normal clamp(36px,4vw,66px)/1.03 'Cormorant Garamond',Georgia,serif;color:inherit;margin:16px 0;letter-spacing:-.03em}
+#folio h2,#tour h2{font-size:36px}
+#folio .facts{border-block:1px solid #ffffff40;padding:14px 0;margin:22px 0;font-size:14px}
+#folio .go,#tour .go{display:inline-block;padding:12px 17px;background:#edd5aa;color:#12352c;border-radius:3px;font-weight:600}
+#folio .bar,#tour .bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0}
+#folio .bar button,#folio .bar a,#tour .bar button,#tour .bar a{padding:8px 13px;border:1px solid #c9d3cf;border-radius:24px;font-size:14px}
+#folio .bar button[aria-pressed=true],#folio .bar button:hover,#tour .bar button:hover{color:white;background:var(--g)}
+#folio .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 18px;margin:20px 0 44px}
+#folio .tile{position:relative;min-width:0}
+#folio .tile>button:first-child{text-align:left;width:100%}
+#folio .shot{display:block;aspect-ratio:1.45;overflow:hidden;background:#e8e7df;margin-bottom:10px}
+#folio .shot img{transition:transform .35s}
+#folio .tile:hover img{transform:scale(1.035)}
+#folio .heart{position:absolute;right:10px;top:10px;background:white;border-radius:50%;width:39px;height:39px;font-size:23px}
+#folio strong{font:normal 26px Georgia}
+#folio .sub{display:block;font-size:13px;color:#52655f;margin-top:4px}
+#folio .line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:20px}
+#tour{padding:0;width:min(1150px,97vw);max-width:97vw;max-height:95dvh;margin:auto;background:#fcfbf7;border:0}
+#tour::backdrop{background:#081916ed}
+#tour .bar{padding:0 16px}
+#tour .stage{display:flex;background:#101d19;height:54vh;position:relative}
+#tour .stage img{object-fit:contain;min-width:0}
+#tour .story{padding:14px 22px}
+#tour h2{margin:0 0 6px}
+#tour .strip{display:flex;gap:5px;overflow:auto;padding:7px 14px}
+#tour .strip button{flex:none;width:72px;height:52px;opacity:.65}
+#tour .strip [aria-current=true]{opacity:1;outline:3px solid #bb8d41}
+#tour .pair{width:50%;position:relative}
+#tour .pair b{position:absolute;left:8px;top:8px;background:#12382fee;color:white;padding:5px 10px}
+#tour .bar a:first-of-type{background:var(--g);color:white}
+body:has(#tour[open]){overflow:hidden}
+@media(max-width:800px){#folio .cards{grid-template-columns:repeat(2,1fr)}#folio .lead{grid-template-columns:1fr}#folio .cover{height:260px}#tour .stage{height:40vh}#tour .stage.duo{height:56vh;flex-direction:column}#tour .pair{width:100%;height:50%}#folio .bar button,#tour .bar button{padding:8px 10px}#folio strong{font-size:21px}#folio .cards{gap:20px 10px}#folio .shot{aspect-ratio:1.1}#folio .heart{right:5px;top:5px}#folio .line h2{font-size:29px}}
+.gallery-page{padding-top:108px!important}#tour[open]{display:block}#tour .stage img{max-height:none}#folio .tile .shot{display:block}#tour .strip button{min-width:0}
