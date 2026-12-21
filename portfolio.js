@@ -107,6 +107,7 @@ document.addEventListener('click',e=>{
  else if('photo'in v&&popup.contains(b)){popup.close();show(+v.photo,true)}
 })
 
+const pairName=i=>[t('Living room','Salon','Sala'),cat[1],t('Pool & deck','Havuz ve teras','Piscina y terraza')][Math.floor((i-122)/2)]
 function draw(){
  const f=q('#filters'),cards=q('#folio .cards');cards.replaceChildren();f.replaceChildren();
  [all,...cat,like+' ('+fav.size+')'].forEach((v,k)=>{let b=document.createElement('button');b.textContent=v;b.setAttribute('aria-pressed',k-1===mode);b.onclick=()=>{mode=k-1;draw();f.children[k].focus({preventScroll:true})};f.append(b)});
@@ -114,7 +115,9 @@ function draw(){
  let ids=mode===6?[...fav]:mode===5?[123,125,127]:mode===-1?order.map(h=>cover[h]):order.flatMap(h=>groups[h].filter(i=>rooms[i]===mode));
  q('#result').textContent=mode===6&&!ids.length?t('Tap ♡ on a photo to save it here.','Beğendiğiniz fotoğraftaki ♡ simgesine dokunun.','Pulsa ♡ para guardar una foto.'):mode===5?t('Different angles, paired by space.','Aynı alanı farklı açılardan karşılaştırın.','Compara cada espacio desde distintos ángulos.'):mode>=0?ids.length+' '+photos:'';
  if(mode===6&&ids.length){const a=document.createElement('a');a.className='go';a.textContent=t('Draft email to Tuana','Tuana’ya e-posta hazırla','Preparar correo para Tuana');a.href='mailto:mike@tuanahomesolutions.com?subject='+encodeURIComponent(like+' · Tuana')+'&body='+encodeURIComponent(ids.map(i=>names[owner(i)]+' · '+label(i)+' '+site+prefix+'/gallery?project='+owner(i)+'&photo='+i).join('\n'));f.append(a)}
- ids.forEach(i=>{let h=owner(i),el=document.createElement('div');el.className='tile';el.innerHTML='<button><span class="shot">'+tag(i)+'</span><strong>'+names[h]+' ↗</strong><span class="sub">'+(mode===-1?groups[h].length+' '+photos:label(i))+'</span></button>'+heart(i);el.firstChild.onclick=()=>show(i);el.lastChild.onclick=()=>toggle(i);actions(el,i);cards.append(el)})
+ cards.classList.toggle('paired',mode===5)
+ ids.forEach(i=>{let h=owner(i),el=document.createElement('div');el.className='tile';el.innerHTML='<button><span class="shot">'+tag(i)+'</span><strong>'+names[h]+' ↗</strong><span class="sub">'+(mode===-1?groups[h].length+' '+photos:label(i))+'</span></button>'+heart(i);if(mode===5)el.firstChild.innerHTML='<span class="pairThumb">'+[i-1,i].map(j=>'<span>'+tag(j)+'<b>'+(j===i?after:before)+'</b></span>').join('')+'</span><strong>'+pairName(i)+' ↗</strong><span class="sub">'+names[h]+' · TX</span>'
+ el.firstChild.onclick=()=>show(i);el.lastChild.onclick=()=>toggle(i);actions(el,i);cards.append(el)})
  f.insertAdjacentHTML('beforeend','<button data-viewcmp></button>');syncCompare();fill(cards)
 }
 function show(i,whole=false){
@@ -129,6 +132,20 @@ function paint(){
  <div class="story"><h2>${names[h]} · ${label(i)}</h2>${notes[l][h]}<div class="bar">${heart(i)}<button id="homeTour">${open}</button><a href="${base}/remodeling-cost-calculator?lang=${lang}&room=${room}${room===1||room===2?'&inspiration='+i:''}">${plan} →</a><a href="${base+prefix}/remodeling#contact">${contact}</a></div></div>`;
  const interest=document.createElement('button');interest.className='myOpen';interest.textContent=t('I want something like this','Ben de böyle bir şey istiyorum','Quiero algo así');
 const bar=q('#tour .story .bar');bar.before(interest);
+if(pair(i)){
+ const first=i-i%2,stage=q('#tour .stage'),switcher=document.createElement('div')
+ switcher.className='bar pairSwitch'
+ stage.before(switcher)
+ function switchView(v){
+ stage.classList.toggle('duo',v===1)
+ stage.innerHTML=(v===1?[first,first+1]:[first+(v===2?1:0)]).map(j=>'<div class="pair">'+tag(j)+'<b>'+(j===first?before:after)+'</b></div>').join('')
+ Array.from(switcher.children).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===v)))
+ fill(stage)
+ }
+ ;[before,t('Side by side','Birlikte gör','Ver ambas'),after].forEach((txt,v)=>{const b=document.createElement('button');b.textContent=txt;b.onclick=()=>switchView(v);switcher.append(b)})
+ switchView(duo?1:i%2?2:0)
+ q('#tour .story h2').textContent=names[h]+' · '+pairName(i)
+}
 if(scopes[i])bar.querySelector('a').textContent=cost+' →';
 if(related(i).length)bar.insertAdjacentHTML('beforeend','<button data-related="'+i+'">'+similar+'</button>');
 if(scopes[i])bar.insertAdjacentHTML('beforeend','<button data-compare="'+i+'"></button><button data-viewcmp></button>');
@@ -152,5 +169,6 @@ d.onkeydown=e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)}
 d.onclick=e=>{if(e.target===d)d.close()};
 d.ontouchstart=e=>touch=e.target.closest('.stage')&&e.touches.length===1?e.touches[0]:null;
 d.ontouchend=e=>{if(!touch)return;let x=e.changedTouches[0],dx=x.clientX-touch.clientX;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(x.clientY-touch.clientY))move(dx<0?1:-1);touch=null};
+if(query.get('view')==='before-after'){mode=5;requestAnimationFrame(()=>q('#filters').scrollIntoView({block:'start'}))}
 draw();let p=query.get('project'),h=p==='mckinney'?6:Number(p),i=Number(query.get('photo'));if(p&&groups[h])show(query.has('photo')&&groups[h].includes(i)?i:cover[h],true)
 })();
