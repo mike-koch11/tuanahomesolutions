@@ -1,0 +1,8 @@
+.project-notes{margin:34px 0;padding:28px;border:1px solid #d8dfd5;background:#f7f6ef;color:#173c33}
+.project-notes h2{font:600 34px/1.15 'Cormorant Garamond',Georgia,serif;margin:0 0 20px}
+.project-notes .project-note-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.project-notes h3{font:600 25px/1.2 'Cormorant Garamond',Georgia,serif;margin:0 0 12px}
+.project-notes p{font:14px/1.7 Inter,Arial,sans-serif;margin:0 0 14px;max-width:70ch}
+.project-notes a{color:#173c33;text-decoration:underline;text-underline-offset:4px;font:600 14px/1.5 Inter,Arial,sans-serif}
+.project-notes a:focus-visible{outline:2px solid #926735;outline-offset:4px}
+@media(max-width:700px){.project-notes{padding:20px}.project-notes .project-note-grid{grid-template-columns:1fr}}

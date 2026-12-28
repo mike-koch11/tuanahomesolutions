@@ -159,7 +159,7 @@ let estimate=document.createElement('button');estimate.textContent=plan;estimate
 if(local){ask.onclick=e=>{e.preventDefault();const note=document.createElement('p');note.textContent=t('Preview only. No request was sent.','Önizleme. Görüşme talebi gönderilmedi.','Vista previa. No se envió la solicitud.')+' · '+names[h]+' · '+label(i)+' (#'+i+')';bar.after(note)}}
 if(local&&window.calc){
  const button=bar.querySelector('a');
- button.onclick=e=>{e.preventDefault();const w=window.open('','_blank');if(!w){location.href=button.href;return}w.document.open();w.document.write(window.calc.replace('<html lang=en>', '<html lang=en><base href="https://www.tuanahomesolutions.com/">').replaceAll('new URLSearchParams(location.search)',"new URLSearchParams('lang="+lang+"&room="+room+"')"));w.document.close()}
+ button.onclick=e=>{e.preventDefault();const w=window.open('','_blank');if(!w){location.href=button.href;return}w.document.open();w.document.write(window.calc.replace('<head>', '<head><base href="https://www.tuanahomesolutions.com/">').replaceAll('new URLSearchParams(location.search)',"new URLSearchParams('lang="+lang+"&room="+room+"')"));w.document.close()}
  }
  if(h===6&&!duo){const cmp=document.createElement('button');cmp.textContent=cat[5];cmp.onclick=()=>{list=[123,125,127];idx=pair(i)?Math.floor((i-122)/2):room===2?1:room===15?2:0;paint()};q('#homeTour').after(cmp)}
  q('#prev').onclick=()=>move(-1);q('#next').onclick=()=>move(1);q('#exit').onclick=()=>d.close();q('#homeTour').onclick=()=>{list=groups[h];idx=list.indexOf(i);paint()};
