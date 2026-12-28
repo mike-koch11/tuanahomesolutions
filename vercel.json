@@ -21,6 +21,30 @@
       "source": "/portfolio",
       "destination": "/gallery",
       "statusCode": 301
+    },
+    {
+      "source": "/remodeling-cost-calculator",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "tr"
+        }
+      ],
+      "destination": "/tr/remodeling-cost-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/remodeling-cost-calculator",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "es"
+        }
+      ],
+      "destination": "/es/remodeling-cost-calculator",
+      "permanent": true
     }
   ],
   "headers": [
@@ -52,4 +76,3 @@
     }
   ]
 }
-
