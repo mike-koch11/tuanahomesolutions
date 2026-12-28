@@ -8,20 +8,45 @@ try{fav=new Set(JSON.parse(localStorage.tuanaSaved||'[]').filter(x=>Number.isInt
 const specific={15:10,33:15,34:15,35:15,39:15,131:5,141:11,142:7,143:6,144:10,154:6,159:6};
 const custom={5:t('Walk-in closet','Giyinme odası','Vestidor'),6:t('Laundry room','Çamaşır odası','Lavandería'),7:t('Dining room','Yemek odası','Comedor'),10:t('Stairs','Merdiven','Escaleras'),11:t('Entry','Giriş','Entrada'),15:t('Pool','Havuz','Piscina')};
 const cover=[1,4,5,14,137,17,123,43,64,72,91,103,111],order=[4,6,7,8,0,3,5,1,2,9,10,11,12],owner=i=>groups.findIndex(g=>g.includes(i)),pair=i=>i>=122&&i<=127,label=i=>custom[specific[i]]||(pair(i)?[cat[2],cat[1],t('Pool','Havuz','Piscina')][Math.floor((i-122)/2)]+' · '+(i%2?after:before):cat[rooms[i]]),tag=i=>'<img data-p="'+i+'" alt="'+names[owner(i)]+' · '+label(i)+'">';
+async function bundle(h){
+ const url='/dfw-'+String(h).padStart(2,'0')+'.txt';
+ for(let attempt=0;attempt<3;attempt++){
+  const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),[9000,18000,35000][attempt]);
+  try{
+   const r=await fetch(url,{signal:controller.signal,cache:attempt?'reload':'default'});
+   if(!r.ok)throw Error(r.status);
+   const data=await r.json();
+   if(!groups[h].every(i=>i>127||/^data:image\//.test(data[i])))throw Error('Incomplete album');
+   return data
+  }catch(err){if(attempt===2)throw err}
+  finally{clearTimeout(timer)}
+ }
+}
+async function loadPhoto(im){
+ const i=+im.dataset.p,h=owner(i);
+ const fail=()=>{im.alt+=' · '+t('Reload','Yeniden yükleyin','Recargar')};
+ im.onerror=fail;
+ if(window.pics){im.src=window.pics[i];return}
+ if(i>127){
+  let [s,n]=i<137?['mckinney-extra-',127]:i<145?['fairview-local',136]:i<152?['plano-i',144]:['dallas-ii',151];
+  const url=base+'/'+s+'%20-%20'+(i-n)+'.jpeg';
+  im.onerror=()=>{im.onerror=fail;im.src=url+'?retry=1'};
+  im.src=url;return
+ }
+ const request=cache[h]??=bundle(h);
+ try{im.src=(await request)[i]}catch{if(cache[h]===request)delete cache[h];fail()}
+}
+const observer=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+ for(const e of entries)if(e.isIntersecting){observer.unobserve(e.target);loadPhoto(e.target)}
+},{rootMargin:'220px'}):null;
 function fill(el){
  for(const im of el.querySelectorAll('[data-p]')){
- let i=+im.dataset.p,h=owner(i);
- if(i>127&&!window.pics&&el!==d)im.loading='lazy'; im.onerror=()=>{im.alt+=' · '+t('Image unavailable','Fotoğraf yüklenemedi','Foto no disponible')};
- if(window.pics)im.src=window.pics[i];
- else if(i>127){let [s,n]=i<137?['mckinney-extra-',127]:i<145?['fairview-local',136]:i<152?['plano-i',144]:['dallas-ii',151];im.src=base+'/'+s+'%20-%20'+(i-n)+'.jpeg'}
-
- else observer.observe(im)
- }}
-const observer=new IntersectionObserver(entries=>entries.forEach(async e=>{
- if(!e.isIntersecting)return;
- const im=e.target,i=+im.dataset.p,h=owner(i);observer.unobserve(im);
- try{cache[h]??=fetch('/dfw-'+String(h).padStart(2,'0')+'.txt').then(r=>r.json());im.src=(await cache[h])[i]}catch{delete cache[h];im.alt+=' · '+t('Reload','Yeniden yükleyin','Recargar')}
-}),{rootMargin:'220px'});
+  if(im.dataset.started)continue;
+  im.dataset.started='1';
+  if(!observer||window.pics||el===d||im.closest('.cover,.stage,.strip'))loadPhoto(im);
+  else observer.observe(im)
+ }
+}
 root.innerHTML=`<div class="lead"><button class="cover" aria-label="Fairview">${tag(15)}</button><div class="intro"><small>FAIRVIEW, TX &nbsp; / &nbsp; DFW</small><h1>${t('A whole home, reimagined','Fairview’de evin tamamını yeniledik','Una casa renovada por completo')}</h1><div class="facts">4,416 ft² &nbsp; · &nbsp; $150,000 ${t('budget','bütçe','de presupuesto')} &nbsp; · &nbsp; ${t('10 weeks','10 hafta','10 semanas')}</div><button class="go">${open} &nbsp; →</button></div></div>
 <div class="line"><h2>${t('Explore our work','Projeleri keşfet','Explora los proyectos')}</h2>13 ${t('homes','ev','casas')} · 161 ${photos}</div><div class="bar" id="filters"></div><div id="result" aria-live="polite"></div><div class="cards"></div>`;
 const hub=document.createElement('button');hub.className='myOpen';hub.textContent='My Tuana ↗';hub.onclick=()=>myTuana(0);q('#folio .line').append(hub);
