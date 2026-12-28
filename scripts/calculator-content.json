@@ -1,7 +1,7 @@
 {
   "en": {
     "title": "DFW Remodeling Cost Calculator | Tuana Home Solutions",
-    "description": "Build a Dallas–Fort Worth remodeling budget by room or individual service. Compare Economy, Standard and Premium estimates for kitchens, bathrooms, flooring and more.",
+    "description": "Plan your DFW remodel by room or service. Compare Economy, Standard and Premium estimates for kitchens, bathrooms, flooring and more with Tuana Home Solutions.",
     "heading": "What will my remodel cost?",
     "back": "Remodeling services",
     "intro": "Plan a Dallas–Fort Worth renovation by room or choose individual services. Adjust quantities and compare Economy, Standard and Premium planning estimates in USD.",
@@ -12,12 +12,18 @@
     "scope": "The total includes only the work and quantities you select. Example room packages are starting scopes; review their contents before adding other items so the same work is not counted twice. Economy, Standard and Premium are planning scenarios, and some tier prices are modeled. Design illustrations are AI-generated references, not completed Tuana projects or promises of included materials.",
     "quoteTitle": "Can I use this as a final quote?",
     "quote": "This calculator provides a planning estimate, not a binding quote. Existing conditions, structural changes, utility relocation, permits and material choices can change the scope and price. A site visit and a defined written scope are needed for a project-specific estimate in Dallas–Fort Worth.",
-    "links": ["Kitchen remodeling", "Bathroom remodeling", "Room additions", "DFW planning guide", "Request an estimate"],
+    "links": [
+      "Kitchen remodeling",
+      "Bathroom remodeling",
+      "Room additions",
+      "DFW planning guide",
+      "Request an estimate"
+    ],
     "nojs": "The interactive calculator requires JavaScript. You can still review the planning guidance below and request a project-specific estimate."
   },
   "tr": {
     "title": "DFW Tadilat Bütçesi Hesaplama | Tuana Home Solutions",
-    "description": "Dallas–Fort Worth tadilat bütçenizi oda oda veya iş seçerek planlayın. Mutfak, banyo, zemin ve diğer işler için Economy, Standard ve Premium tahminlerini karşılaştırın.",
+    "description": "DFW tadilat bütçenizi oda oda veya iş seçerek planlayın. Tuana ile mutfak, banyo ve zemin için Economy, Standard ve Premium tahminlerini karşılaştırın.",
     "heading": "Tadilatım ne kadara mal olur?",
     "back": "Tadilat hizmetleri",
     "intro": "Dallas–Fort Worth’taki tadilatınızı oda oda planlayın veya işleri tek tek seçin. Miktarları düzenleyerek Economy, Standard ve Premium seviyelerindeki tahmini USD tutarlarını karşılaştırın.",
@@ -28,12 +34,18 @@
     "scope": "Toplam yalnızca seçtiğiniz işleri ve miktarları kapsar. Örnek oda paketleri başlangıç kapsamlarıdır; aynı işin iki kez hesaplanmaması için ekleme yapmadan önce içeriklerini inceleyin. Economy, Standard ve Premium planlama senaryolarıdır; bazı seviye fiyatları modellenmiştir. Tasarım görselleri yapay zekâ ile oluşturulmuş örneklerdir; tamamlanmış Tuana projeleri veya fiyata dahil malzeme taahhüdü değildir.",
     "quoteTitle": "Bu hesap kesin teklif yerine geçer mi?",
     "quote": "Araç, bağlayıcı teklif değil, ön bütçe tahmini sunar. Mevcut yapının durumu, taşıyıcı sistem değişiklikleri, tesisat taşıma, izinler ve malzeme tercihleri kapsamı ve fiyatı değiştirebilir. Dallas–Fort Worth’taki projenize özel teklif için keşif ve yazılı iş kapsamı gerekir.",
-    "links": ["Mutfak tadilatı", "Banyo tadilatı", "Oda ilavesi", "DFW planlama rehberi", "Teklif isteyin"],
+    "links": [
+      "Mutfak tadilatı",
+      "Banyo tadilatı",
+      "Oda ilavesi",
+      "DFW planlama rehberi",
+      "Teklif isteyin"
+    ],
     "nojs": "Etkileşimli hesaplama için JavaScript gerekir. Aşağıdaki planlama bilgilerini okuyabilir ve projenize özel teklif isteyebilirsiniz."
   },
   "es": {
     "title": "Calculadora de Remodelación en DFW | Tuana Home Solutions",
-    "description": "Planifique su presupuesto de remodelación en Dallas–Fort Worth por habitación o trabajo. Compare estimaciones Economy, Standard y Premium para cocina, baño, pisos y más.",
+    "description": "Planifique su remodelación en DFW por habitación o trabajo. Compare estimaciones Economy, Standard y Premium para cocina, baño, pisos y más con Tuana.",
     "heading": "¿Cuánto costará mi remodelación?",
     "back": "Servicios de remodelación",
     "intro": "Planifique su remodelación en Dallas–Fort Worth por habitación o elija trabajos individuales. Ajuste cantidades y compare estimaciones en USD para los niveles Economy, Standard y Premium.",
@@ -44,7 +56,13 @@
     "scope": "El total incluye únicamente los trabajos y las cantidades que seleccione. Los paquetes de ejemplo son alcances iniciales: revise su contenido antes de agregar partidas para evitar contar el mismo trabajo dos veces. Economy, Standard y Premium son escenarios de planificación; algunos precios por nivel son modelados. Las ilustraciones de diseño se generaron con IA y no representan proyectos terminados de Tuana ni materiales incluidos garantizados.",
     "quoteTitle": "¿Se puede usar como cotización final?",
     "quote": "La calculadora ofrece una estimación para planificar, no una cotización vinculante. Las condiciones existentes, los cambios estructurales, la reubicación de instalaciones, los permisos y los materiales pueden modificar el alcance y el precio. Para una estimación específica de su proyecto en Dallas–Fort Worth se necesita una visita y un alcance por escrito.",
-    "links": ["Remodelación de cocinas", "Remodelación de baños", "Ampliaciones", "Guía de planificación en DFW", "Solicitar un presupuesto"],
+    "links": [
+      "Remodelación de cocinas",
+      "Remodelación de baños",
+      "Ampliaciones",
+      "Guía de planificación en DFW",
+      "Solicitar un presupuesto"
+    ],
     "nojs": "La calculadora interactiva requiere JavaScript. Puede consultar la guía de planificación a continuación y solicitar un presupuesto para su proyecto."
   }
 }
