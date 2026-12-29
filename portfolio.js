@@ -7,7 +7,8 @@ let fav=new Set(),mode=-1,current=0,idx=0,list=[],cache={},touch;
 try{fav=new Set(JSON.parse(localStorage.tuanaSaved||'[]').filter(x=>Number.isInteger(x)&&x>=0&&x<=160))}catch{}
 const specific={15:10,33:15,34:15,35:15,39:15,131:5,141:11,142:7,143:6,144:10,154:6,159:6};
 const custom={5:t('Walk-in closet','Giyinme odası','Vestidor'),6:t('Laundry room','Çamaşır odası','Lavandería'),7:t('Dining room','Yemek odası','Comedor'),10:t('Stairs','Merdiven','Escaleras'),11:t('Entry','Giriş','Entrada'),15:t('Pool','Havuz','Piscina')};
-const cover=[1,4,5,14,137,17,123,43,64,72,91,103,111],order=[4,6,7,8,0,3,5,1,2,9,10,11,12],owner=i=>groups.findIndex(g=>g.includes(i)),pair=i=>i>=122&&i<=127,label=i=>custom[specific[i]]||(pair(i)?[cat[2],cat[1],t('Pool','Havuz','Piscina')][Math.floor((i-122)/2)]+' · '+(i%2?after:before):cat[rooms[i]]),tag=i=>'<img data-p="'+i+'" alt="'+names[owner(i)]+' · '+label(i)+'">';
+groups[6]=groups[6].filter(i=>i!==124) // Keep the original bathroom in Before & After only.
+const cover=[1,4,5,14,137,17,123,43,64,72,91,103,111],order=[4,6,7,8,0,3,5,1,2,9,10,11,12],owner=i=>i===124?6:groups.findIndex(g=>g.includes(i)),pair=i=>i>=122&&i<=127,label=i=>custom[specific[i]]||(pair(i)?[cat[2],cat[1],t('Pool','Havuz','Piscina')][Math.floor((i-122)/2)]+' · '+(i%2?after:before):cat[rooms[i]]),tag=i=>'<img data-p="'+i+'" alt="'+names[owner(i)]+' · '+label(i)+'">';
 async function bundle(h){
  const url='/dfw-'+String(h).padStart(2,'0')+'.txt';
  for(let attempt=0;attempt<3;attempt++){
@@ -48,7 +49,7 @@ function fill(el){
  }
 }
 root.innerHTML=`<div class="lead"><button class="cover" aria-label="Fairview">${tag(15)}</button><div class="intro"><small>FAIRVIEW, TX &nbsp; / &nbsp; DFW</small><h1>${t('A whole home, reimagined','Fairview’de evin tamamını yeniledik','Una casa renovada por completo')}</h1><div class="facts">4,416 ft² &nbsp; · &nbsp; $150,000 ${t('budget','bütçe','de presupuesto')} &nbsp; · &nbsp; ${t('10 weeks','10 hafta','10 semanas')}</div><button class="go">${open} &nbsp; →</button></div></div>
-<div class="line"><h2>${t('Explore our work','Projeleri keşfet','Explora los proyectos')}</h2>13 ${t('homes','ev','casas')} · 161 ${photos}</div><div class="bar" id="filters"></div><div id="result" aria-live="polite"></div><div class="cards"></div>`;
+<div class="line"><h2>${t('Explore our work','Projeleri keşfet','Explora los proyectos')}</h2>13 ${t('homes','ev','casas')} · ${groups.flat().length} ${photos}</div><div class="bar" id="filters"></div><div id="result" aria-live="polite"></div><div class="cards"></div>`;
 const hub=document.createElement('button');hub.className='myOpen';hub.textContent='My Tuana ↗';hub.onclick=()=>myTuana(0);q('#folio .line').append(hub);
 window.portfolioT={tag,fill,name:i=>names[owner(i)]+' · '+label(i),open:i=>show(i,true),remove:i=>{if(fav.has(i))toggle(i)},plan:id=>{
  let qs='lang='+lang+'&plan='+encodeURIComponent(id);
@@ -68,7 +69,7 @@ const usd=x=>new Intl.NumberFormat(['en-US','tr-TR','es-US'][l],{style:'currency
 function related(i){
  const a=scopes[i]?.[1]||{}
  const score=j=>{const b=scopes[j]?.[1]||{};return Object.keys(a).filter(k=>k in b).length/Math.max(1,Object.keys({...a,...b}).length)}
- return Array.from({length:161},(_,n)=>n).filter(j=>j!==i&&(scopes[i]?scopes[j]?.[0]===scopes[i][0]:label(j)===label(i))).sort((x,y)=>score(y)-score(x)||Number(owner(x)===owner(i))-Number(owner(y)===owner(i)))
+ return Array.from({length:161},(_,n)=>n).filter(j=>j!==124&&j!==i&&(scopes[i]?scopes[j]?.[0]===scopes[i][0]:label(j)===label(i))).sort((x,y)=>score(y)-score(x)||Number(owner(x)===owner(i))-Number(owner(y)===owner(i)))
 }
 function choose(i){
  if(selected.includes(i))selected.splice(selected.indexOf(i),1)
@@ -146,6 +147,7 @@ function draw(){
  f.insertAdjacentHTML('beforeend','<button data-viewcmp></button>');syncCompare();fill(cards)
 }
 function show(i,whole=false){
+ if(i===124){list=[123,125,127];idx=1;d.showModal();paint();return}
  current=owner(i);list=whole||mode===-1?groups[current]:mode===6?[...fav]:mode===5?[123,125,127]:groups[current].filter(j=>rooms[j]===mode);idx=list.indexOf(i);d.showModal();paint()
 }
 function move(n){idx=(idx+n+list.length)%list.length;paint()}
